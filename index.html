@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imperium Fractum — 1328 Historical Grand Strategy &amp; Multi-Agent Engineering Showcase</title>
+  <meta name="description" content="Live browser sandbox, interactive WebGL 3D assets, Opus-verified Vulkan strategy map showcase, and open-source multi-agent verification tooling for Imperium Fractum.">
+  <meta property="og:title" content="Imperium Fractum — Living 1328 3D Strategy Map &amp; Open Demo">
+  <meta property="og:description" content="Zero-mana historical grand strategy in Godot 4.3 Vulkan: 510 sculpted 3D VAT2 unit variants, 21 regional architectural kits, organic botanical forests, GPU living world, and interactive browser sandbox.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/media/03_paris_diorama_hero.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-crest" aria-hidden="true">IF</span>
+        <span>Imperium Fractum</span>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-hide-sm"><a href="#before-after">Before / After</a></li>
+        <li><a href="#sandbox">1328 Sandbox</a></li>
+        <li><a href="#turntable">3D Turntable</a></li>
+        <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
+        <li class="nav-hide-sm"><a href="#architecture">Grok Build &amp; Open Tooling</a></li>
+        <li>
+          <a class="nav-pill" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">
+            GitHub Repo ↗
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-media">
+        <img
+          src="./assets/media/03_paris_diorama_hero.webp"
+          alt="Imperium Fractum live Vulkan 3D strategy map centered on walled medieval Paris along the Seine with river barges, merchant carriages, strip-furlong fields, and organic woodland groves"
+          width="1600"
+          height="933"
+          fetchpriority="high"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Godot 4.3 Vulkan Forward+ · Built with Multi-Agent AI &amp; Grok Build</span>
+        </div>
+        <h1 id="heroTitle">A Living 1328 Europe Built Without Magic Mana</h1>
+        <p class="hero-lead">
+          <strong>Imperium Fractum</strong> is an indie grand-strategy and real-time medieval warfare engine set on 1 January 1328—combining real feudal fiscal constraints, unified road/river/sea logistics, 510 sculpted 3D HEMA VAT2 unit variants, and a GPU-driven living 3D map verified by independent cold-context blind gates.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sandbox">Play 1328 Browser Sandbox</a>
+          <a class="btn btn-secondary" href="#turntable">Spin Live 3D Assets (WebGL)</a>
+          <a class="btn btn-secondary" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">View Open Repo &amp; Tooling ↗</a>
+        </div>
+
+        <div class="metrics-strip" aria-label="Verified engineering benchmarks">
+          <div class="metric-item">
+            <span class="metric-value">11.04 ms</span>
+            <span class="metric-label">RTX 5060 Vulkan median (7.50 ms / 133 FPS close zoom)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">510 / 510</span>
+            <span class="metric-label">Sculpted 3D VAT2 unit variants across 102 medieval units</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">21 Kits</span>
+            <span class="metric-label">Plinthless regional 3D town &amp; farm modules (13.8 MiB total)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">17,994</span>
+            <span class="metric-label">Zero-ball organic Thomas-cluster trees + 8×8 impostors</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">1,010+</span>
+            <span class="metric-label">GPU-spline farmers, carriages, barges, Cogs &amp; Cochas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BEFORE / AFTER ==================== -->
+    <section class="section" id="before-after" aria-labelledby="compareHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 · Visual &amp; Rendering Leap</span>
+            <h2 id="compareHeading">From Solid-Ball Trees to a Living Illuminated Map</h2>
+            <p class="section-desc">
+              Drag the divider across the exact same camera pose (Paris &amp; Seine at <code>ortho = 7.0</code>). Replacing opaque ellipsoid clumps, invisible farmland, and single capital stamps with RGBA alpha-scissor foliage, unified organic density fields, 3-layer walled towns, and GPU spline traffic—while cutting frame time via shader fast-paths and BasisU texture embedding.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-shell reveal-on-scroll">
+          <div class="compare-stage" id="compareStage">
+            <img
+              src="./assets/media/paris_before_ortho7.webp"
+              alt="Before: baseline strategy map showing solid-ball trees, invisible fields, and a single small stamp under Paris banner"
+              width="1600"
+              height="933"
+              loading="lazy"
+            >
+            <img
+              class="compare-after"
+              src="./assets/media/paris_after_ortho7.webp"
+              alt="After: upgraded living 3D strategy map with walled Paris, strip-furlong farmland, mossy oak groves, Seine river barges, and merchant carriages"
+              width="1600"
+              height="933"
+              loading="lazy"
+            >
+            <span class="compare-badge left">BEFORE · Baseline</span>
+            <span class="compare-badge right">AFTER · Opus-Verified Living Map</span>
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-handle">↔</div>
+            </div>
+            <label class="sr-only" for="compareRange">Before and after comparison position</label>
+            <input
+              id="compareRange"
+              class="compare-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Slide to compare before and after strategy map renders"
+            >
+          </div>
+          <div class="compare-caption">
+            <span><strong>Exact Camera Match:</strong> Paris basin, Rouen, Melun &amp; Orléans · Godot 4.3 Vulkan Forward+ (MSAA 4X + FXAA)</span>
+            <span><strong>Cold Opus Blind Gate:</strong> <code>VERDICT: PASS (0 BLOCKERS)</code> · 0 Fog-of-War Leaks</span>
+          </div>
+        </div>
+
+        <div id="youtubeShowcaseSlot">
+          <div class="video-banner">
+            <div>
+              <strong style="color:var(--gold-bright);">Live 60 FPS Comparison Footage</strong>
+              <p style="margin:0.2rem 0 0;font-size:0.88rem;color:var(--ink-secondary);">
+                In-engine Vulkan flyover video slot ready—set <code>youtubeVideoId</code> in <code>site-config.js</code> to embed directly here with zero layout shift.
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="#gallery">Browse Vulkan, Unit &amp; QA Gallery (18) ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLAYABLE 1328 BROWSER SANDBOX ==================== -->
+    <section class="section" id="sandbox" aria-labelledby="sandboxHeading">
+      <div class="container sandbox-container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 · Open Playable Browser Demo</span>
+            <h2 id="sandboxHeading">1328 Western Europe Causal Sandbox</h2>
+            <p class="section-desc">
+              A clean, standalone browser simulation mirroring Imperium Fractum’s real core locks: <strong>two historical taxes only</strong> (Direct Hearth Tax &amp; Indirect Customs), one unified road/river/sea logistics graph, seasonal harvest/march friction, Fog of War scouting, and calm wall-clock ambient barges, Northern Cogs, Mediterranean Cochas, and highway carriages that keep breathing while paused.
+            </p>
+          </div>
+          <div class="filter-tabs">
+            <button type="button" class="btn btn-ghost" id="fogToggleBtn" aria-pressed="true">Fog of War: ON</button>
+            <button type="button" class="btn btn-ghost" id="pauseToggleBtn" aria-pressed="false">Play Sim</button>
+            <button type="button" class="btn btn-primary" id="stepSeasonBtn">Next Season →</button>
+          </div>
+        </div>
+
+        <div class="sandbox-grid reveal-on-scroll">
+          <div class="panel-card">
+            <div class="sandbox-toolbar">
+              <label for="sandboxRealm" style="font-size:0.86rem;font-weight:600;color:var(--ink-secondary);">
+                Playable Court:
+                <select id="sandboxRealm" style="margin-left:0.4rem;padding:0.35rem 0.6rem;border-radius:6px;background:var(--bg-surface-elevated);color:var(--ink-primary);border:1px solid var(--gold-dim);font-family:var(--font-body);">
+                  <option value="france">Kingdom of France</option>
+                  <option value="england">Kingdom of England</option>
+                  <option value="flanders">County of Flanders</option>
+                  <option value="venice">Republic of Venice</option>
+                </select>
+              </label>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost" id="raiseHostBtn">+350 Retainers (180 lt)</button>
+                <button type="button" class="btn btn-ghost" id="resetSandboxBtn">Reset 1328</button>
+              </div>
+            </div>
+
+            <div class="sandbox-canvas-wrap">
+              <canvas id="sandboxCanvas" aria-label="Interactive 1328 Western Europe logistics and trade sandbox map"></canvas>
+              <div class="sandbox-hud-top">
+                <span class="hud-chip" id="hudDate"><strong>April 1328</strong> · Spring</span>
+                <span class="hud-chip" id="hudTreasury">Treasury <strong>1,450 lt</strong></span>
+                <span class="hud-chip" id="hudClockState"><strong>PAUSED</strong> (ambient live)</span>
+              </div>
+            </div>
+
+            <div class="sandbox-legend">
+              <span><i class="legend-dot" style="background:#6bb5d8;"></i>Navigable River (Barges)</span>
+              <span><i class="legend-dot" style="background:#7a6042;"></i>Medieval Highway (Carriages)</span>
+              <span><i class="legend-dot" style="background:#f2cf7e;"></i>Maritime Trade Lane (Cogs / Cochas)</span>
+              <span>Click any connected province to march your host along real supply routes.</span>
+            </div>
+          </div>
+
+          <aside class="panel-card" aria-label="Fiscal ledger and province inspector">
+            <div class="control-group">
+              <div class="control-label">
+                <label for="hearthTaxSlider">Direct Hearth Tax (Fouage)</label>
+                <output id="hearthTaxOut" for="hearthTaxSlider">24%</output>
+              </div>
+              <input id="hearthTaxSlider" class="range-slider" type="range" min="8" max="42" value="24">
+              <p style="margin:0.25rem 0 0;font-size:0.78rem;color:var(--ink-muted);">
+                Immediate cash from rural &amp; burgh hearths; rates above 22% steadily erode provincial loyalty.
+              </p>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <label for="customsTaxSlider">Indirect Customs &amp; Excise (Tonlieu)</label>
+                <output id="customsTaxOut" for="customsTaxSlider">14%</output>
+              </div>
+              <input id="customsTaxSlider" class="range-slider" type="range" min="4" max="38" value="14">
+              <p style="margin:0.25rem 0 0;font-size:0.78rem;color:var(--ink-muted);">
+                Taxes river, highway &amp; maritime trade flow; excessive tolls trigger Laffer trade-volume contraction.
+              </p>
+            </div>
+
+            <div class="control-group">
+              <span style="font-size:0.78rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--gold-primary);">Quarterly Causal Ledger</span>
+              <div class="ledger-grid">
+                <div class="ledger-cell">
+                  <span>Hearth Tax</span>
+                  <strong id="ledgerHearth">+0 lt</strong>
+                </div>
+                <div class="ledger-cell">
+                  <span>Customs Flow</span>
+                  <strong id="ledgerCustoms">+0 lt</strong>
+                </div>
+                <div class="ledger-cell">
+                  <span>Host Upkeep</span>
+                  <strong id="ledgerUpkeep">-0 lt</strong>
+                </div>
+                <div class="ledger-cell">
+                  <span>Realm Loyalty</span>
+                  <strong id="ledgerLoyalty">78%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="province-inspector">
+                <h3 id="provTitle">Paris (Île-de-France)</h3>
+                <div id="provDetails"></div>
+              </div>
+              <ul class="chronicle-log" id="chronicleLog" aria-label="Sandbox chronicle events"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVE WEBGL 3D ASSET TURNTABLE ==================== -->
+    <section class="section" id="turntable" aria-labelledby="turntableHeading">
+      <div class="container turntable-container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 · Live WebGL GLB Inspector</span>
+            <h2 id="turntableHeading">Inspect Real Strategy-Map 3D Assets in Your Browser</h2>
+            <p class="section-desc">
+              Every model below is an actual lightweight, plinthless, watertight <code>LOD0</code> GLB (<code>98–145 KiB</code> each, Cycles OPTIX baked albedo + packed ORM) straight from our Blender baking pipeline—drag to orbit 360° or toggle wireframe topology.
+            </p>
+          </div>
+          <div class="filter-tabs">
+            <button type="button" class="btn btn-ghost" id="autoRotateBtn" aria-pressed="true">Auto-Rotate</button>
+            <button type="button" class="btn btn-ghost" id="wireframeBtn" aria-pressed="false">Wireframe</button>
+          </div>
+        </div>
+
+        <div class="turntable-layout reveal-on-scroll">
+          <div class="panel-card" style="padding:0.85rem;">
+            <div class="turntable-stage">
+              <canvas id="turntableCanvas" aria-label="Interactive Three.js WebGL 3D asset turntable"></canvas>
+              <div class="turntable-status" id="turntableStatus">Scroll into view to initialize WebGL…</div>
+            </div>
+            <p id="turntableNote" style="margin:0.75rem 0 0;font-size:0.86rem;color:var(--ink-secondary);"></p>
+          </div>
+
+          <div class="panel-card">
+            <span style="display:block;font-family:var(--font-mono);font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold-primary);margin-bottom:0.65rem;">
+              Select Sample Strategy-Map Kit (6 GLBs · 785 KiB total)
+            </span>
+            <div class="model-list" id="modelList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPUS-VERIFIED GALLERY ==================== -->
+    <section class="section" id="gallery" aria-labelledby="galleryHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 · Verified Visual Evidence</span>
+            <h2 id="galleryHeading">Vulkan 3D Map, 510 Unit Variants &amp; Baking Proofs</h2>
+            <p class="section-desc">
+              Click any capture to inspect full-resolution detail in a native light-dismiss lightbox (<code>&lt;dialog closedby="any"&gt;</code>). All strategy-map shots were re-captured and visually verified by an independent cold Claude Opus 5.5 High session (<code>fork: none</code>).
+            </p>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filter gallery by category">
+            <button type="button" class="btn btn-ghost is-active" data-filter="all" aria-pressed="true">All (18)</button>
+            <button type="button" class="btn btn-ghost" data-filter="map" aria-pressed="false">Living 3D Map (10)</button>
+            <button type="button" class="btn btn-ghost" data-filter="units" aria-pressed="false">510 Unit Variants (4)</button>
+            <button type="button" class="btn btn-ghost" data-filter="qa" aria-pressed="false">3D Asset QA Sheets (4)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- MAP SHOTS -->
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/03_paris_diorama_hero.webp" data-title="Paris &amp; Seine Diorama (ortho 4.5 · 7.50 ms / 133 FPS)" data-caption="Closest diorama zoom showing Notre-Dame &amp; 10-sided curtain walls, medieval strip-furlong fields, mossy Thomas-cluster groves, Seine river barges, linen-tilt merchant carriages, and paused royal retinue banners.">
+              <img src="./assets/media/03_paris_diorama_hero.webp" alt="Paris and Seine diorama close-up" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Living Map · ortho 4.5</span>
+              <h3>Paris &amp; Seine Diorama (133 FPS)</h3>
+              <p>3-layer walled capital, strip furlongs, Seine barges, road carriages &amp; field farmers.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/04_flanders_cogs_farmers.webp" data-title="Flanders Coast, Northern Cogs &amp; Field Farmers (ortho 5.0)" data-caption="Six Northern clinker Cogs trailing soft sea-foam V-wakes off Calais and Middelburg, walled Lille/Arras/Brussels/Cambrai, coastal polder grain, and seasonal farmer work-party vignettes.">
+              <img src="./assets/media/04_flanders_cogs_farmers.webp" alt="Flanders coast with Northern Cogs and farmers" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Living Map · ortho 5.0</span>
+              <h3>Flanders, Channel Cogs &amp; Farmers</h3>
+              <p>Aft sea-foam V-wakes, walled Flemish cloth burghs &amp; seasonal farmer vignettes.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/05_rhine_organic_forests.webp" data-title="Rhine Valley &amp; Vosges Organic Forests (ortho 10.0)" data-caption="Unified density-field D + Thomas mother-child clustered mossy woodland groves, dappled broken-edge woodland floors, 3-arch stone bridges, river barges, and regional Rhineland towns.">
+              <img src="./assets/media/05_rhine_organic_forests.webp" alt="Rhine Valley organic forests and bridges" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Living Map · ortho 10.0</span>
+              <h3>Rhine Valley Organic Forests</h3>
+              <p>Zero-ball clustered mossy groves, dappled woodland floors &amp; river traffic.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/06_venice_cochas_alps.webp" data-title="Venice, Po Valley &amp; Mediterranean Cochas (ortho 12.0)" data-caption="Snow-dusted Alpine passes descending into irrigated Po Valley strip fields, Northern Italian terracotta cities, and twin-lateen Mediterranean Cochas sailing coast-avoiding Adriatic and Ligurian lanes.">
+              <img src="./assets/media/06_venice_cochas_alps.webp" alt="Venice, Po Valley, Alps and Mediterranean lateen Cochas" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Living Map · ortho 12.0</span>
+              <h3>Venice, Alps &amp; Lateen Cochas</h3>
+              <p>Terracotta Po Valley cities paired with lateen-rigged Mediterranean trade ships.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/13_burgundy_autumn.webp" data-title="Burgundy &amp; Jura Autumn Harvest (ortho 6.0)" data-caption="Walled Dijon and Besançon surrounded by golden autumn harvest furlongs, mossy Jura slopes, Saône river barges, and harvest farmer vignettes.">
+              <img src="./assets/media/13_burgundy_autumn.webp" alt="Burgundy and Jura in autumn harvest season" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Living Map · Autumn</span>
+              <h3>Burgundy &amp; Jura Autumn Harvest</h3>
+              <p>Seasonal terrain &amp; farmer posture transition across Dijon, Beaune &amp; Saône.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/08_caen_active_siege.webp" data-title="Caen Active Siege &amp; Paused Idle Animation (ortho 8.0)" data-caption="Active Normandy siege featuring the articulated 3-part Pack C2 counterweight trebuchet, striped medieval bell-tent camp, campfire embers, and coastal Cogs—with gentle idle motion while paused.">
+              <img src="./assets/media/08_caen_active_siege.webp" alt="Caen active siege with counterweight trebuchet and bell-tent camp" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Living Map · Active Siege</span>
+              <h3>Counterweight Trebuchet Siege Camp</h3>
+              <p>3-part articulated trebuchet, striped pavilions &amp; calm paused idle campfires.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/07_granada_maghreb.webp" data-title="Granada, Strait of Gibraltar &amp; Maghreb (ortho 12.0)" data-caption="Regional Andalusian &amp; Maghreb kasbah architecture, olive groves, and date palms harmonized into arid Iberian/North African terrain via map_prop_grade.gdshaderinc.">
+              <img src="./assets/media/07_granada_maghreb.webp" alt="Granada, Gibraltar and Maghreb regional architecture and palms" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Living Map · Regional Kits</span>
+              <h3>Granada, Gibraltar &amp; Maghreb</h3>
+              <p>Regional kasbahs, Andalusian settlements &amp; palm/olive groves.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/14_tree_lod_strip.webp" data-title="3-Tier Forest LOD Continuity (ortho 10 → 20 → 32)" data-caption="Side-by-side verification of seamless woodland handoff: RGBA alpha-scissor branch-card LOD0 (left), 8×8 hemi-octahedral impostor LOD1 (center), and painted D canopy mass (right) inside a 3.35 MiB VRAM budget.">
+              <img src="./assets/media/14_tree_lod_strip.webp" alt="Tree LOD transition across ortho 10, 20, and 32" width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Tech Proof · 3.35 MiB VRAM</span>
+              <h3>Seamless 3-Tier Forest LOD Handoff</h3>
+              <p>Branch-card LOD0 → 8×8 hemi-octahedral impostor LOD1 → painted canopy mass.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/09_selection_orders.webp" data-title="Map Selection &amp; Order Visualization (ortho 14.0)" data-caption="Sub-texel gilt province selection double-rule, breathing ArmyRing, and road connectivity preserved intact over upgraded living terrain.">
+              <img src="./assets/media/09_selection_orders.webp" alt="Province selection gilt rule and order visuals over France" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Gameplay UX · Selection</span>
+              <h3>Gilt Selection &amp; Order Readability</h3>
+              <p>Crisp cartographic selection double-rule &amp; army ring over upgraded relief.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/01_europe_overview.webp" data-title="Continental Europe Overview (ortho 65.0 · 10.85 ms)" data-caption="Painted parchment-and-relief European overview preserved at 90+ FPS via an overview shader fast-path, with trade guide threads hidden in default Political mode.">
+              <img src="./assets/media/01_europe_overview.webp" alt="Full Western Europe strategic overview map" width="1600" height="933" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Overview · 10.85 ms</span>
+              <h3>Painted European Strategic Overview</h3>
+              <p>Parchment relief texture preserved at 90+ FPS with clean decluttered seas.</p>
+            </div>
+          </article>
+
+          <!-- UNIT VARIANTS -->
+          <article class="shot-card" data-category="units">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/unit_lc_knight_mounted.webp" data-title="Flemish Mounted Knights — 5 Sculpted VAT2 Variants" data-caption="Part of the 102-unit × 5-variant = 510 GPU-instanced battle roster with real HEMA kinematics, zero limb-tear gates across 348 animation frames, and LOD0/1/2 mesh parity.">
+              <img src="./assets/media/unit_lc_knight_mounted.webp" alt="Five sculpted Flemish mounted knight variants" width="1400" height="817" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">510 VAT2 Roster · Cavalry</span>
+              <h3>Low Countries Mounted Knights (5 Variants)</h3>
+              <p>1328–1360 mail, surcoats, couched lances &amp; 348-frame GPU VAT2 animation.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="units">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/unit_br_knight_mounted.webp" data-title="Breton Mounted Knights — 5 Sculpted VAT2 Variants" data-caption="Heraldic ermine &amp; regional plate/surcoat variation baked cleanly into LOD0/1/2 bundles audited at 460/460 zero-tear PASS.">
+              <img src="./assets/media/unit_br_knight_mounted.webp" alt="Five sculpted Breton mounted knight variants" width="1400" height="817" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">510 VAT2 Roster · Cavalry</span>
+              <h3>Breton Mounted Knights (5 Variants)</h3>
+              <p>Distinct ermine heraldry and zero-pop LOD0 → LOD1 → LOD2 transitions.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="units">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/unit_sc_schiltron.webp" data-title="Scottish Schiltron Pikemen — 5 Sculpted VAT2 Variants" data-caption="Authentic mid-14th-century Scottish schiltron infantry with lengthened spears, woven wool surcoats, and rigid weapon-prop vertex preservation.">
+              <img src="./assets/media/unit_sc_schiltron.webp" alt="Five sculpted Scottish schiltron infantry variants" width="1400" height="817" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">510 VAT2 Roster · Infantry</span>
+              <h3>Scottish Schiltron Infantry (5 Variants)</h3>
+              <p>Rigid weapon-shaft VAT baking with zero deformation bend across melee clips.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="units">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/unit_ib_jinete_mounted.webp" data-title="Iberian Light Cavalry Jinetes — 5 Sculpted VAT2 Variants" data-caption="Distinct Andalusian/Castilian adarga leather shields, riding a la jineta posture, and period light lances.">
+              <img src="./assets/media/unit_ib_jinete_mounted.webp" alt="Five sculpted Iberian jinete light cavalry variants" width="1400" height="817" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">510 VAT2 Roster · Light Horse</span>
+              <h3>Iberian Jinetes (5 Variants)</h3>
+              <p>Regional adarga shields &amp; authentic 14th-century Mediterranean horse tack.</p>
+            </div>
+          </article>
+
+          <!-- ASSET QA SHEETS -->
+          <article class="shot-card" data-category="qa">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/qa_pack_a_flora.webp" data-title="Pack A QA — Zero-Ball Flora &amp; 8×8 Hemi-Octahedral Impostor Atlas" data-caption="45° 3/4 and 85° zenith pitch audit of all 10 botanical species plus RGBA8 branch atlas and 8×8 hemi-octahedral impostor albedo/normal sheets (3.354 MiB compressed VRAM).">
+              <img src="./assets/media/qa_pack_a_flora.webp" alt="Pack A flora QA sheet showing 10 non-ball species and impostor atlas" width="1600" height="1550" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Asset Pipeline · Pack A</span>
+              <h3>Zero-Ball Flora &amp; 8×8 Impostor QA</h3>
+              <p>10 botanical species verified at 45° and 85° top-down pitch (3.35 MiB VRAM).</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="qa">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/qa_pack_b_regions.webp" data-title="Pack B QA — All 21 Plinth-Free Regional Towns &amp; Farmsteads" data-caption="Batch Blender bisect-plane plinth removal, fused mill-sail cleanup, QEM decimation, and OPTIX 512² baking across all 21 Western European &amp; Maghreb macro-regions (168 GLBs = 9.935 MiB).">
+              <img src="./assets/media/qa_pack_b_regions.webp" alt="Pack B QA sheet showing 21 regional medieval towns and farmsteads" width="1600" height="1768" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Asset Pipeline · Pack B</span>
+              <h3>21 Regional Architecture &amp; Farm Kits</h3>
+              <p>168 watertight plinth-free LOD0/LOD1 GLBs in just 9.935 MiB total.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="qa">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/qa_pack_c1_traffic.webp" data-title="Pack C1 QA — Living World Ships, Barges, Carriages &amp; Farmers" data-caption="Northern Cog, Med lateen Cocha, river chaland barge, horse-drawn merchant carriage, and 3 seasonal farmer vignettes with binary-verified vertex-color sway weights (11 GLBs = 994 KiB).">
+              <img src="./assets/media/qa_pack_c1_traffic.webp" alt="Pack C1 QA sheet showing ships, river barge, carriage, and seasonal farmers" width="1600" height="1036" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Asset Pipeline · Pack C1</span>
+              <h3>Ships, Barges, Carriages &amp; Farmers</h3>
+              <p>11 watertight living-world GLBs (994 KiB) with GPU sway vertex gradients.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="qa">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/qa_pack_c2_siege.webp" data-title="Pack C2 QA — Watchtower, Siege Camp, Wagon &amp; Articulated Trebuchet" data-caption="Border watchtower, striped pavilion siege camp, baggage wagon, and 3-part articulated counterweight trebuchet verified at cocked (-0.78 rad) and release (+0.68 rad) poses (14 GLBs = 962 KiB).">
+              <img src="./assets/media/qa_pack_c2_siege.webp" alt="Pack C2 QA sheet showing watchtower, siege camp, wagon, and trebuchet poses" width="1600" height="1519" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Asset Pipeline · Pack C2</span>
+              <h3>Fortifications &amp; Articulated Trebuchet</h3>
+              <p>14 military/siege GLBs (962 KiB) with verified cocked &amp; release rig pivots.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GROK BUILD & OPEN-SOURCE TOOLING ==================== -->
+    <section class="section" id="architecture" aria-labelledby="archHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05 · Engineering &amp; Open-Source Tooling</span>
+            <h2 id="archHeading">How We Build &amp; Verify With Grok Build + Multi-Agent Pipelines</h2>
+            <p class="section-desc">
+              While the core commercial Godot game repository stays private, this public repository open-sources the clean engineering patterns and standalone audit scripts we use daily to ship 500+ PRs with deterministic physics, zero hardcoded faction logic, and strict cold-context blind verification.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-grid reveal-on-scroll">
+          <article class="arch-card">
+            <h3>1. Role-Separated Multi-Agent Coding</h3>
+            <p>
+              Our production workflow separates historical research, architecture planning, <strong>Grok Build</strong> implementation lanes, headless Blender OPTIX asset baking, and independent <strong>cold-context blind gates (<code>fork: none</code>)</strong>—authors never self-verify or edit tests to pass.
+            </p>
+            <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/cold_blind_gate_harness.py" target="_blank" rel="noopener noreferrer">
+              open-tooling/cold_blind_gate_harness.py ↗
+            </a>
+          </article>
+
+          <article class="arch-card">
+            <h3>2. Zero-Hardcoded-IDs Data Linter</h3>
+            <p>
+              Historical rules must apply identically to every polity via real physical &amp; fiscal parameters—never scripted dates or faction branches. Our standalone linter scans codebases against JSON entity books and fails CI closed on literal leaks.
+            </p>
+            <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/no_hardcoded_ids_linter.py" target="_blank" rel="noopener noreferrer">
+              open-tooling/no_hardcoded_ids_linter.py ↗
+            </a>
+          </article>
+
+          <article class="arch-card">
+            <h3>3. Binary glTF &amp; VRAM Budget Gate</h3>
+            <p>
+              Zero-dependency Python validator that parses binary <code>.glb</code> JSON/vertex chunks and texture atlases to enforce strict triangle caps, watertight bounds, and compressed BC1/BC3 VRAM ceilings in CI (runs live on our 6 WebGL models here!).
+            </p>
+            <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/gltf_budget_audit.py" target="_blank" rel="noopener noreferrer">
+              open-tooling/gltf_budget_audit.py ↗
+            </a>
+          </article>
+        </div>
+
+        <div class="bench-table-wrap reveal-on-scroll">
+          <table class="bench-table">
+            <caption class="sr-only">Verified Vulkan performance, memory, and governance gates</caption>
+            <thead>
+              <tr>
+                <th scope="col">Verification Gate</th>
+                <th scope="col">Measured Result (Cold Opus 5.5 High)</th>
+                <th scope="col">Budget / Rule</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RTX 5060 Vulkan Pooled Frame Time (6 zoom tiers)</td>
+                <td class="mono">11.04 ms med / 15.77 ms p95</td>
+                <td class="mono">&lt;= 14.0 / 16.7 ms</td>
+                <td><span class="pass-pill">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Closest Diorama Zoom (<code>ortho = 4.5</code>)</td>
+                <td class="mono">7.50 ms med (~133 FPS)</td>
+                <td class="mono">&lt;= 14.0 ms</td>
+                <td><span class="pass-pill">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Total Strategy + Flora 3D GLB Footprint</td>
+                <td class="mono">13.836 MiB (233 BasisU GLBs)</td>
+                <td class="mono">&lt;= 40.0 MiB</td>
+                <td><span class="pass-pill">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Flora Branch + 8×8 Hemi-Octahedral Impostor VRAM</td>
+                <td class="mono">3.354 MiB (BC3/BC1 measured)</td>
+                <td class="mono">&lt;= 4.0 MiB</td>
+                <td><span class="pass-pill">PASS</span></td>
+              </tr>
+              <tr>
+                <td>GPU Spline Ambient Life LUT (1,010+ live agents)</td>
+                <td class="mono">836 KiB (0.0 ms CPU loop)</td>
+                <td class="mono">&lt;= 1,024 KiB</td>
+                <td><span class="pass-pill">PASS</span></td>
+              </tr>
+              <tr>
+                <td>Fog-of-War (#512) &amp; Hardcoded-ID Lint</td>
+                <td class="mono">0 leaks · 0 new hardcoded IDs</td>
+                <td class="mono">Strict fail-closed</td>
+                <td><span class="pass-pill">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--ink-primary);font-family:var(--font-display);letter-spacing:0.05em;">IMPERIUM FRACTUM</strong>
+        <p style="margin:0.25rem 0 0;">
+          Independent 1328 Grand-Strategy Project · Built by <a href="https://github.com/nullisecundusinoriente" target="_blank" rel="noopener noreferrer">@nullisecundusinoriente</a> · Showcase &amp; Open Tooling MIT Licensed.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
+        <a id="xProfileLink" href="#" target="_blank" rel="noopener noreferrer" hidden>X Profile</a>
+        <a href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">Source &amp; Open Tooling (GitHub)</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native light-dismiss modal lightbox (light-dismiss-a-dialog + animate-to-from-top-layer + prevent-page-scroll-under-modal-dialog) -->
+  <dialog id="lightboxDialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <h2 id="lightboxTitle">Showcase Capture</h2>
+        <button type="button" class="btn btn-ghost" id="lightboxCloseBtn">Close (Esc)</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img id="lightboxImage" src="" alt="">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

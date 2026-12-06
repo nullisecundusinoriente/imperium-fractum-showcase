@@ -1,0 +1,164 @@
+import { SITE_CONFIG } from "./site-config.js";
+import { initSandbox1328 } from "./demo/sandbox-1328.js";
+import { initTurntable3D } from "./demo/turntable-3d.js";
+
+/* ---------- Modern Top-Layer Exit Feature Detection (animate-to-from-top-layer) ---------- */
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  // Intentional shorthand probe per modern-web-guidance: browsers that do not
+  // animate display drop it immediately, catching Firefox bug 1882408.
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialog) {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 450)),
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  dialog.close();
+}
+
+/* ---------- Before / After Slider ---------- */
+function initCompareSlider() {
+  const stage = document.getElementById("compareStage");
+  const range = document.getElementById("compareRange");
+  if (!stage || !range) return;
+
+  const update = () => {
+    const val = Math.max(0, Math.min(100, Number(range.value)));
+    stage.style.setProperty("--split", `${val}%`);
+  };
+  range.addEventListener("input", update);
+  update();
+}
+
+/* ---------- YouTube Video Slot & Profile Config ---------- */
+function initSiteConfigBindings() {
+  const xLink = document.getElementById("xProfileLink");
+  if (xLink) {
+    if (SITE_CONFIG.xHandle) {
+      xLink.href = `https://x.com/${SITE_CONFIG.xHandle.replace(/^@/, "")}`;
+      xLink.textContent = `@${SITE_CONFIG.xHandle.replace(/^@/, "")} on X`;
+      xLink.hidden = false;
+    } else {
+      xLink.hidden = true;
+    }
+  }
+
+  const videoSlot = document.getElementById("youtubeShowcaseSlot");
+  if (videoSlot && SITE_CONFIG.youtubeVideoId) {
+    const vid = encodeURIComponent(SITE_CONFIG.youtubeVideoId.trim());
+    videoSlot.innerHTML = `
+      <div class="video-embed-wrap">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${vid}?rel=0"
+          title="Imperium Fractum 3D Strategy Map Live Comparison Showcase"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    `;
+  }
+}
+
+/* ---------- Filterable Gallery + Light-Dismiss Native <dialog> Lightbox ---------- */
+function initGalleryAndLightbox() {
+  const tabs = document.querySelectorAll("[data-filter]");
+  const cards = document.querySelectorAll(".shot-card");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-filter");
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-pressed", String(active));
+      });
+      cards.forEach((card) => {
+        const cat = card.getAttribute("data-category");
+        card.hidden = target !== "all" && cat !== target;
+      });
+    });
+  });
+
+  const dialog = document.getElementById("lightboxDialog");
+  const imgEl = document.getElementById("lightboxImage");
+  const titleEl = document.getElementById("lightboxTitle");
+  const captionEl = document.getElementById("lightboxCaption");
+  const closeBtn = document.getElementById("lightboxCloseBtn");
+  if (!dialog || !imgEl || !titleEl || !captionEl) return;
+
+  document.querySelectorAll(".shot-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const src = trigger.getAttribute("data-full-src");
+      const title = trigger.getAttribute("data-title") || "Showcase Capture";
+      const caption = trigger.getAttribute("data-caption") || "";
+      imgEl.src = src || "";
+      imgEl.alt = title;
+      titleEl.textContent = title;
+      captionEl.textContent = caption;
+      dialog.removeAttribute("data-closing");
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener("click", () => {
+    closeTopLayer(dialog);
+  });
+
+  // Route native cancel (Esc / closedby light dismiss) through top-layer exit helper
+  dialog.addEventListener("cancel", (event) => {
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      closeTopLayer(dialog);
+    }
+  });
+
+  // MANDATORY Safari fallback for <dialog closedby="any"> per light-dismiss-a-dialog guide
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (inside) return;
+      closeTopLayer(dialog);
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initSiteConfigBindings();
+  initCompareSlider();
+  initGalleryAndLightbox();
+  initSandbox1328();
+  initTurntable3D();
+});
