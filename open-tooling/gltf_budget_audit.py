@@ -5,7 +5,8 @@ Reads binary glTF 2.0 JSON and POSITION vertex data directly (no Blender/trimesh
   1. Per-file triangle counts & vertex counts against configurable LOD caps.
   2. Total GLB bundle footprint in MiB.
   3. Ground/waterline origin sanity (y_min close to 0.0 for plinthless map props),
-     calculated from actual vertices after applying glTF node transforms.
+     calculated from referenced vertices (all POSITION vertices for non-indexed primitives)
+     after applying glTF node transforms.
      Missing, unreadable, or unsupported POSITION data fails the audit.
 
 Usage:
@@ -190,6 +191,65 @@ def _read_positions(gltf: dict, prim: dict, binary: bytes | None):
     return vertices
 
 
+def _read_indices(gltf: dict, prim: dict, binary: bytes | None, vertex_count: int) -> list[int]:
+    acc = _item(gltf.get("accessors", []), prim["indices"], "indices accessor")
+    formats = {5121: "<B", 5123: "<H", 5125: "<I"}
+    component = acc.get("componentType")
+    if (
+        isinstance(component, bool)
+        or not isinstance(component, int)
+        or component not in formats
+        or acc.get("type") != "SCALAR"
+        or acc.get("normalized", False)
+    ):
+        raise ValueError("unsupported indices format; expected unnormalized unsigned SCALAR indices")
+    if "sparse" in acc:
+        raise ValueError("sparse indices accessors are not supported")
+    count = _nonnegative_int(acc.get("count"), "indices count")
+    if count == 0 or count % 3:
+        raise ValueError("indices count must contain complete triangles")
+    if "bufferView" not in acc:
+        raise ValueError("indices accessor has no readable bufferView")
+    if binary is None:
+        raise ValueError("GLB has no binary chunk for indices data")
+
+    view = _item(gltf.get("bufferViews", []), acc["bufferView"], "indices bufferView")
+    view_ext = view.get("extensions", {})
+    if "EXT_meshopt_compression" in view_ext or "KHR_meshopt_compression" in view_ext:
+        raise ValueError("compressed indices buffer is not supported")
+    buf_index = _nonnegative_int(view.get("buffer"), "indices buffer")
+    if buf_index != 0:
+        raise ValueError("indices data in an external buffer is not supported")
+    buf = _item(gltf.get("buffers", []), buf_index, "indices buffer")
+    if "uri" in buf:
+        raise ValueError("indices data in an external buffer is not supported")
+    buf_len = _nonnegative_int(buf.get("byteLength"), "buffer byteLength")
+    if buf_len > len(binary):
+        raise ValueError("GLB binary chunk is shorter than its declared buffer")
+
+    fmt = formats[component]
+    size = struct.calcsize(fmt)
+    view_off = _nonnegative_int(view.get("byteOffset", 0), "indices bufferView byteOffset")
+    view_len = _nonnegative_int(view.get("byteLength"), "indices bufferView byteLength")
+    if view_off + view_len > buf_len:
+        raise ValueError("indices bufferView exceeds the binary buffer")
+    acc_off = _nonnegative_int(acc.get("byteOffset", 0), "indices byteOffset")
+    stride = _nonnegative_int(view.get("byteStride", size), "indices byteStride")
+    if stride < size or ("byteStride" in view and (stride < 4 or stride > 252 or stride % 4 or stride % size)):
+        raise ValueError("invalid indices byteStride")
+    if view_off % size or acc_off % size:
+        raise ValueError("misaligned indices byteOffset")
+    if acc_off + (count - 1) * stride + size > view_len:
+        raise ValueError("indices data exceeds its bufferView")
+
+    start = view_off + acc_off
+    indices = [struct.unpack_from(fmt, binary, start + i * stride)[0] for i in range(count)]
+    for index in indices:
+        if index >= vertex_count:
+            raise ValueError(f"index {index} is outside the POSITION accessor ({vertex_count} vertices)")
+    return indices
+
+
 def inspect_glb(path: Path) -> dict[str, object]:
     data = path.read_bytes()
     if len(data) < 20 or data[:4] != GLB_MAGIC:
@@ -226,7 +286,6 @@ def inspect_glb(path: Path) -> dict[str, object]:
     if not isinstance(gltf, dict):
         raise ValueError(f"{path.name}: GLB JSON is not an object")
 
-    accessors = gltf.get("accessors", [])
     total_tris = 0
     total_verts = 0
     min_y: float | None = None
@@ -244,18 +303,20 @@ def inspect_glb(path: Path) -> dict[str, object]:
             vertices = _read_positions(gltf, prim, binary)
             vcount = len(vertices)
             total_verts += vcount
-            for x, y, z in vertices:
+            if "indices" in prim:
+                indices = _read_indices(gltf, prim, binary, vcount)
+                referenced = (vertices[i] for i in sorted(set(indices)))
+                total_tris += len(indices) // 3
+            else:
+                referenced = iter(vertices)
+                total_tris += vcount // 3
+            for x, y, z in referenced:
                 point = _transform_point(world, x, y, z)
                 if not all(math.isfinite(c) for c in point):
                     raise ValueError("transformed POSITION contains a non-finite value")
                 wy = point[1]
                 min_y = wy if min_y is None else min(min_y, wy)
                 max_y = wy if max_y is None else max(max_y, wy)
-            if "indices" in prim:
-                idx_acc = _item(accessors, prim["indices"], "indices accessor")
-                total_tris += int(idx_acc.get("count", 0)) // 3
-            else:
-                total_tris += vcount // 3
 
     if min_y is None:
         raise ValueError(f"{path.name}: no readable POSITION vertices in the scene")
@@ -272,7 +333,7 @@ def inspect_glb(path: Path) -> dict[str, object]:
     }
 
 
-def _fixture_glb(vertices, node=None, mutate=None) -> bytes:
+def _fixture_glb(vertices, node=None, mutate=None, indices=None, index_type=5123, strided=False) -> bytes:
     binary = b"".join(struct.pack("<3f", *v) for v in vertices)
     gltf = {
         "asset": {"version": "2.0"},
@@ -291,6 +352,30 @@ def _fixture_glb(vertices, node=None, mutate=None) -> bytes:
             "max": [max(v[i] for v in vertices) for i in range(3)],
         }],
     }
+    if indices is not None:
+        fmt = {5121: "<B", 5123: "<H", 5125: "<I"}[index_type]
+        size = struct.calcsize(fmt)
+        stride = 8 if strided else size
+        view_off = len(binary)
+        index_data = bytearray(4)
+        for i, index in enumerate(indices):
+            index_data.extend(struct.pack(fmt, index))
+            if i < len(indices) - 1:
+                index_data.extend(bytes(stride - size))
+        binary += index_data
+        view = {"buffer": 0, "byteOffset": view_off, "byteLength": len(index_data)}
+        if strided:
+            view["byteStride"] = stride
+        gltf["bufferViews"].append(view)
+        gltf["accessors"].append({
+            "bufferView": 1,
+            "byteOffset": 4,
+            "componentType": index_type,
+            "count": len(indices),
+            "type": "SCALAR",
+        })
+        gltf["meshes"][0]["primitives"][0]["indices"] = 1
+        gltf["buffers"][0]["byteLength"] = len(binary)
     if mutate:
         mutate(gltf)
     raw = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
@@ -337,6 +422,12 @@ def _self_test() -> int:
         ("reversed bounds", _fixture_glb(grounded, mutate=reversed_bounds), 1, None),
         ("missing POSITION data", _fixture_glb(grounded, mutate=missing_positions), 1, None),
         ("unsupported POSITION data", _fixture_glb(grounded, mutate=unsupported_positions), 1, None),
+        ("indexed floating triangle with unused ground vertex",
+         _fixture_glb([(0.0, 0.0, 2.0), (0.0, 1.0, 0.0), (0.0, 1.0, 1.0), (-1.0, 2.0, 0.0)],
+                      indices=[1, 2, 3], index_type=5121), 1, 1.0),
+        ("indexed grounded triangle with unused sunken vertex",
+         _fixture_glb([(0.0, -5.0, 2.0)] + grounded,
+                      indices=[1, 2, 3], index_type=5123), 0, 0.0),
     ]
 
     # The rotated fixture is meaningful only if its bounding-box corner reaches ground.
