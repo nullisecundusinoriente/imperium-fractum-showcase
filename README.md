@@ -124,7 +124,7 @@ For 3D content, the general flow is to gather historical references, prepare con
 
 The soundtrack was developed in two ways.
 
-**Procedural soundtrack — the four tracks included here.** The first version asked Google Gemini for structured medieval score and instrument parameters, then synthesized short loops in Python. The longer tracks in this showcase were produced by a later Python composition and synthesis pipeline using NumPy and SciPy. It composes 14th-century-inspired modal polyphony and synthesizes the instruments directly: plucked strings use Karplus–Strong synthesis, alongside modeled bowed strings, wooden flute, organ, brass, bells, and drums. Small timing variations and stereo hall reverb make the result less mechanical. The output is mastered as 44.1 kHz stereo Ogg Vorbis loops, with checks for levels and continuity at loop boundaries, followed by independent audio tests.
+**Procedural soundtrack — the four tracks included here.** The 7 November first version used the generator's built-in `ars_nova_baseline_v1` score profile and synthesized three short mono loops in Python. The script could ask Gemini for score parameters, but the saved first profile is that built-in baseline, not a Gemini-written score. The longer tracks in this showcase were produced by a later Python composition and synthesis pipeline using NumPy and SciPy. It composes 14th-century-inspired modal polyphony and synthesizes the instruments directly: plucked strings use Karplus–Strong synthesis, alongside modeled bowed strings, wooden flute, organ, brass, bells, and drums. Small timing variations and stereo hall reverb make the result less mechanical. The output is mastered as 44.1 kHz stereo Ogg Vorbis loops, with checks for levels and continuity at loop boundaries, followed by independent audio tests.
 
 **Later generative vocal music.** Claude coordinated a separate experiment with **Google Lyria 3.5** aimed at regionally distinct sung music. The first pilot sounded pleasant but historically inaccurate, so the process was revised:
 
@@ -134,8 +134,84 @@ The soundtrack was developed in two ways.
 4. Run pronunciation checks, then have **Antigravity** and **Astra** listen independently to neutrally labeled audio.
 5. Make the final decision by human listening, and master only approved takes for the game.
 
-Later experiments continued with Gemini, using the same anonymous listening comparisons. None of those later generative tracks are included in the four samples above.
+Later experiments continued with Gemini, using the same anonymous listening comparisons. The later generative tracks are compared in the evolution section below. They are not part of the four in-game procedural samples.
 
+
+
+## Audio and Historical-Phonetic Evolution (1 November – 15 December)
+
+The soundtrack moved from short procedural loops to longer procedural scores, then to sung regional experiments. The useful record is the failure and the correction, not a claim that every later take was shipped. The four procedural tracks already on this page remain the in-game November soundtrack. The later sung candidates were selected one by one and were not recorded as a wholesale replacement of those four tracks.
+
+| When | What was produced | What the listening found |
+|---|---|---|
+| 1 November | Runtime battlefield cues, synthesized in memory. Sound effects, not music. | The game still had almost no soundtrack. |
+| 7 November | Three 16-bit mono 22,050 Hz WAV loops, about 11–13 seconds, from the built-in `ars_nova_baseline_v1` profile. | Short prototype loops. |
+| 8 November | A separate shortlist of existing CC0 tracks. | Not a generated score, and not a listening-approved final. |
+| 20 November | Four longer 44.1 kHz stereo procedural tracks, including a plague/crisis cue. | Cleared a demo bar. A later blind machine listener still described these as MIDI-like, and called the peace loop point jarring. |
+| 11 December | Six Lyria tracks from one-sentence prompts. | Pleasant, but historically wrong: modern flute and harpsichord, a film-score opening, late-Renaissance or Baroque colour, and one wrong scale. |
+| 11–12 December | Researched prompts, then newly written period-language lyrics. Existing medieval poems were refused by the recitation filter. | Most instrumental attempts still came back Baroque, modern, or cinematic. One Middle High German sung take scored well; repeating the same prompt failed, so several takes were screened blind. |
+| 12 December | Cross-language phonetic carrier spellings. | Lyria followed spelling more than pronunciation instructions. Middle English was sung with modern, post-Great Vowel Shift vowels. |
+| 12–13 December | Covered straight-tone voice, solo-singer framing, hybrid carrier spellings, blind review. | A previously approved Old French take was later heard as too modern and withdrawn. Automated reviews rejected 20 of 23 clips, including both human keepers, so machine listeners were made advisory. |
+| 13–15 December | Further regional takes, then local score-locked harp and recorder performances. | Text prompts invented melodies. Score-locked rendering produced 56 pieces across 28 categories, two timbres each. Remaining unfinished drafts were put on hold on 15 December. |
+
+### Phonetic carriers
+
+The English song was first heard as modern English. A respelling in English letters improved some target words, but *bright* and *night* stayed only half right. The later proposal was to spell Middle English the way a Dutch or Flemish reader would pronounce it, because that spelling still carries sounds English lost in the Great Vowel Shift.
+
+Blind scoring of eight target words, by two listeners:
+
+| Spelling | Take 1 | Take 2 |
+|---|---:|---:|
+| Original English take | 0/8 | — |
+| English-letter respelling, covered voice | 3/8 | 4/8 |
+| Netherlands Dutch spelling | 3/8 | 4/8 |
+| Flemish spelling | 6/8 | 7/8 |
+| German spelling | 7/8 | 6/8 |
+
+The Flemish take 2 was the one kept as the English template. Hybrid carriers were used later, including a Flemish base with German `ü` and German `g` for a Latin text. A solo documentary framing helped some Latin chant and caused narration or extra voices elsewhere, so the instruction became one singer alone. The voice target was a straight-tone, covered chant voice, not a modern vibrato and not a later operatic cover.
+
+### Listening samples
+
+These are comparison clips, compressed to MP3 for the page. They are not presented as the shipped game soundtrack.
+
+| Sample | File | What it is |
+|---|---|---|
+| 7 November baseline | [early peace loop](./assets/audio/evolution/01_early_peace_loop_7nov.mp3) | The short mono procedural peace loop, 12.6 seconds. |
+| Failed pronunciation | [English Lyria take](./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3) | `E1_1`, recorded as a failed pronunciation check. |
+| Flemish-carrier keeper | [English keeper](./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3) | `NLc_2`, the Flemish-spelling English take kept as the template. |
+| Mastered title | [title candidate](./assets/audio/evolution/04_title_mastered.mp3) | `title_v1`, a 49-second mastered title candidate cut from a hybrid Latin take. |
+
+## 3D Asset Generation, Repair, and Baking Pipeline
+
+The unit and map-asset path is a chain of generation, repair, baking, and inspection. A delivered file is not treated as visually approved.
+
+```mermaid
+flowchart LR
+  A[Historical reference and concept image] --> B[3D mesh generation]
+  B --> C[Geometry and anatomy repair]
+  C --> D[Multi-angle close-up inspection]
+  D --> E[Blender bake, LOD, and VAT]
+  E --> F[Budget audit and QA sheets]
+  F --> G[Godot capture]
+  D -->|defect remains| C
+```
+
+**Generation.** Historical reference and concept images come first. Mesh generation then produces the model. The recorded unit path is concept image, then 3D generation, then Blender refinement. The battle roster documented for this pipeline is 102 units and 510 variants. Regional strategy-map kits are shown on the QA sheets already published here, including 21 regional town and farmstead kits.
+
+**Repair.** December animation work found defects that only show up in close inspection: a crossbow wrist facing the wrong direction, a forearm that needed to move forward, broken wrists and elbows, joints twisted past a possible range, and guards that intersected the chest. Corrections were checked again on the rendered pose. A helmet comparison in the repair set shows the same kind of before-and-after close-up review. Delivery checks also separated structural validity from visual approval: a delivered mesh could be complete as a file and still fail on faceting, gaps, detached foliage, or coarse detail.
+
+**Baking and budgets.** Animation for the battle units is baked into vertex animation textures, with LOD meshes, so many instances can read precomputed poses. The documented VAT2 bake covers 102 units, 20 clips and 348 frames, plus lighter map-scale animation sets. Forest level of detail is shown in the LOD strip. [`gltf_budget_audit.py`](./open-tooling/gltf_budget_audit.py) checks triangle count, file size, and ground origin. It does not itself certify watertightness or texture memory; those are reviewed separately, including on the QA contact sheets.
+
+![Forest level-of-detail strip](./assets/media/14_tree_lod_strip.webp)
+
+## Evaluation Findings from Production-Scale Work
+
+The same habits show up in map, model, and music work.
+
+- **Blind comparison.** Map changes were judged on matched gameplay cameras. Music takes were judged under neutral labels. A repeated prompt could score well once and fail the next time, so one success was not treated as a stable method.
+- **Human and machine listeners disagree.** Automated music review rejected 20 of 23 clips, including both takes kept by ear. Those machine reviews were demoted to advisory. An outside visual opinion could name a map problem, but it could not prove that a later edit had fixed it.
+- **Rules need a source.** On the map, a two-attempt limit written for one round was later applied across earlier rounds and blocked land from a new reconstruction. The correction separated a direct directive, historical evidence, an engineering assumption, and a temporary constraint. A rule written into a handover or a script was not treated as proof of the original decision.
+- **Scale changes the method.** Settlement-by-settlement map repair did not cover the world. The later plan used 1,036 settlement sectors and 7,360 rural grids. The unit pipeline was organized around 102 units and 510 variants. The later music collector held 1,085 audio files. Small pilots were measured before a wider batch: one four-region land pilot redistributed about 0.13% of the analysed land.
 
 ## Map-Making Methodology Evolution & Visual Progression
 
@@ -205,7 +281,7 @@ These results were recorded for the December 2026 captures in this showcase:
 |---|---|
 | [`index.html`](./index.html), [`styles.css`](./styles.css), [`app.js`](./app.js) | Static showcase site with a before/after slider, filterable gallery, lightbox, and audio players |
 | [`demo/`](./demo/) | WebGL turntable and standalone browser sandbox |
-| [`assets/`](./assets/) | Compressed WebP renders, six sample GLB models, and four MP3 music tracks |
+| [`assets/`](./assets/) | Compressed WebP renders, six sample GLB models, and four procedural MP3 music tracks and evolution comparison clips |
 | [`open-tooling/`](./open-tooling/) | Standalone Python verification tools |
 | [`site-config.js`](./site-config.js) | Optional links for a showcase video and X profile |
 

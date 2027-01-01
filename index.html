@@ -37,6 +37,7 @@
         <li><a href="#turntable">3D Turntable</a></li>
         <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
         <li class="nav-hide-sm"><a href="#soundtrack">Soundtrack</a></li>
+        <li class="nav-hide-sm"><a href="#audio-evolution">Audio Evolution</a></li>
         <li class="nav-hide-sm"><a href="#architecture">Grok Build &amp; Open Tooling</a></li>
         <li class="nav-hide-sm"><a href="#map-methodology">Map Method</a></li>
         <li>
@@ -584,6 +585,135 @@
               <source src="./assets/audio/battle_tactical_clash.mp3" type="audio/mpeg">
               <a href="./assets/audio/battle_tactical_clash.mp3">Download Tactical Battle (MP3)</a>
             </audio>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="audio-evolution" aria-labelledby="audioEvoHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05b · Audio Evolution</span>
+            <h2 id="audioEvoHeading">Audio and Historical-Phonetic Evolution</h2>
+            <p class="section-desc">
+              From 1 November to 15 December the soundtrack moved from short procedural loops to longer procedural scores, then to sung regional experiments. These clips are comparison samples, not a claim that the later sung candidates replaced the four in-game tracks.
+            </p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <article class="arch-card">
+            <h3>7 November baseline</h3>
+            <p>Short mono procedural peace loop, from the built-in <code>ars_nova_baseline_v1</code> profile. About 13 seconds.</p>
+            <audio controls preload="none" aria-label="7 November early peace loop" style="width:100%;">
+              <source src="./assets/audio/evolution/01_early_peace_loop_7nov.mp3" type="audio/mpeg">
+              <a href="./assets/audio/evolution/01_early_peace_loop_7nov.mp3">Download early peace loop</a>
+            </audio>
+          </article>
+          <article class="arch-card">
+            <h3>Failed pronunciation check</h3>
+            <p>English Lyria take <code>E1_1</code>, recorded as a failed pronunciation check. Middle English was being sung with modern vowels.</p>
+            <audio controls preload="none" aria-label="English Lyria take that failed pronunciation" style="width:100%;">
+              <source src="./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3" type="audio/mpeg">
+              <a href="./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3">Download failed pronunciation take</a>
+            </audio>
+          </article>
+          <article class="arch-card">
+            <h3>Flemish-carrier English keeper</h3>
+            <p><code>NLc_2</code>, the Flemish-spelling English take kept as the template after blind scoring rose from 0/8 to 7/8.</p>
+            <audio controls preload="none" aria-label="Flemish carrier English keeper" style="width:100%;">
+              <source src="./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3" type="audio/mpeg">
+              <a href="./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3">Download Flemish-carrier keeper</a>
+            </audio>
+          </article>
+          <article class="arch-card">
+            <h3>Mastered title candidate</h3>
+            <p><code>title_v1</code>, a 49-second mastered title candidate cut from a hybrid Latin take.</p>
+            <audio controls preload="none" aria-label="Mastered title candidate" style="width:100%;">
+              <source src="./assets/audio/evolution/04_title_mastered.mp3" type="audio/mpeg">
+              <a href="./assets/audio/evolution/04_title_mastered.mp3">Download mastered title candidate</a>
+            </audio>
+          </article>
+        </div>
+        <div class="bench-table-wrap" style="margin-top:1.25rem;">
+          <table class="bench-table">
+            <caption class="sr-only">Blind pronunciation scores for Middle English carrier spellings</caption>
+            <thead>
+              <tr><th scope="col">Spelling</th><th scope="col">Take 1</th><th scope="col">Take 2</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Original English take</td><td>0/8</td><td>—</td></tr>
+              <tr><td>English-letter respelling, covered voice</td><td>3/8</td><td>4/8</td></tr>
+              <tr><td>Netherlands Dutch spelling</td><td>3/8</td><td>4/8</td></tr>
+              <tr><td>Flemish spelling</td><td>6/8</td><td>7/8</td></tr>
+              <tr><td>German spelling</td><td>7/8</td><td>6/8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-desc" style="margin-top:1rem;">
+          Lyria followed spelling more than pronunciation instructions. A covered straight-tone chant voice was fixed so spelling could be compared. Automated reviews rejected 20 of 23 clips, including both takes kept by ear, so machine listeners were made advisory. On 15 December, local score-locked harp and recorder rendering produced 56 pieces across 28 categories.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="asset-pipeline" aria-labelledby="assetPipeHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05c · 3D Pipeline</span>
+            <h2 id="assetPipeHeading">3D Asset Generation, Repair, and Baking Pipeline</h2>
+            <p class="section-desc">
+              Historical reference and concept images, then mesh generation, close-up repair, Blender baking, and budget checks. A delivered file is not treated as visually approved.
+            </p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <article class="arch-card">
+            <h3>Generation</h3>
+            <p>Concept images precede 3D generation and Blender refinement. The documented battle roster is 102 units and 510 variants. The regional QA sheet shows 21 town and farmstead kits.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Repair</h3>
+            <p>Close inspection caught a crossbow wrist facing the wrong way, forearm placement errors, broken wrists and elbows, impossible joint twists, and guards intersecting the chest. Corrected poses were rendered and checked again.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Baking and budgets</h3>
+            <p>Battle animation is baked into vertex animation textures. The documented VAT2 bake covers 102 units, 20 clips and 348 frames. The public glTF audit checks triangles, file size, and ground origin. Watertightness and texture memory are reviewed separately on the QA sheets.</p>
+          </article>
+        </div>
+        <figure style="margin-top:1.25rem;">
+          <img src="./assets/media/14_tree_lod_strip.webp" alt="Forest level-of-detail strip" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+          <figcaption>Forest level-of-detail strip: close branch cards, mid-distance impostors, and a distant canopy.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="evaluation-findings" aria-labelledby="evalHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05d · Evaluation</span>
+            <h2 id="evalHeading">Evaluation Findings from Production-Scale Work</h2>
+            <p class="section-desc">Map, model, and music work used the same checks: matched or blind comparison, a separate reviewer, and a recorded source for each rule.</p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <article class="arch-card">
+            <h3>Blind comparison</h3>
+            <p>Map changes were judged on matched gameplay cameras. Music takes were judged under neutral labels. The same prompt could pass once and fail on the next take.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Human and machine listeners</h3>
+            <p>Automated music review rejected 20 of 23 clips, including both takes kept by ear, and was demoted to advisory. An outside visual opinion could name a map problem without proving the later fix.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Rule provenance</h3>
+            <p>A two-attempt limit meant for one round was later applied across earlier rounds. Rules were then separated into a direct directive, historical evidence, an engineering assumption, and a temporary constraint.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Scale</h3>
+            <p>The later map plan used 1,036 settlement sectors and 7,360 rural grids. The unit pipeline used 102 units and 510 variants. The later music collector held 1,085 audio files. One four-region land pilot redistributed about 0.13% of the analysed land.</p>
           </article>
         </div>
       </div>
