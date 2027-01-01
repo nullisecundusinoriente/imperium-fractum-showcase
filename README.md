@@ -31,6 +31,16 @@ Both Vulkan captures use the same camera position. The earlier version used simp
 |---|---|
 | ![Paris before: baseline Vulkan capture](./assets/media/paris_before_ortho7.webp) | ![Paris after: independently verified Vulkan capture](./assets/media/paris_after_ortho7.webp) |
 
+### In-engine review recordings
+
+Three review captures are embedded on the [live demonstration page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#youtubeShowcaseSlot).
+
+| Clip | What the recording checks | File |
+|---|---|---|
+| Longbow formation march | Fifteen English longbowmen marching on an inspection ground, used to check appearance variants during movement. 5.0 s. | [assets/video/longbow-formation-review.mp4](./assets/video/longbow-formation-review.mp4) |
+| Summer map-tour review | Summer camera tour from a map-reconstruction review, from the political map into terrain. Tentative campaign UI is visible. 38.4 s. | [assets/video/summer-map-review.mp4](./assets/video/summer-map-review.mp4) |
+| Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Tentative campaign UI is visible. 38.3 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
+
 ### Asset QA and units
 
 | Flora QA sheet | Regional architecture QA sheet |

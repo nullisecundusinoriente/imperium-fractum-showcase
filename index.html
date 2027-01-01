@@ -191,15 +191,30 @@
           </div>
         </div>
 
-        <div id="youtubeShowcaseSlot">
-          <div class="video-banner">
-            <div>
-              <strong style="color:var(--gold-bright);">Live 60 FPS Comparison Footage</strong>
-              <p style="margin:0.2rem 0 0;font-size:0.88rem;color:var(--ink-secondary);">
-                In-engine Vulkan flyover video slot ready—set <code>youtubeVideoId</code> in <code>site-config.js</code> to embed directly here with zero layout shift.
-              </p>
-            </div>
-            <a class="btn btn-secondary" href="#gallery">Browse Vulkan, Unit &amp; QA Gallery (18) ↓</a>
+        <div id="youtubeShowcaseSlot" class="review-demo">
+          <div class="review-demo-head">
+            <strong>In-engine review recordings</strong>
+            <p>Native playback of review captures recorded in Godot. The longbow clip is an inspection-ground march. The summer and winter clips are seasonal map-tour reviews; the campaign interface in those two clips is tentative.</p>
+          </div>
+          <div class="review-demo-grid">
+            <figure class="review-demo-card">
+              <video controls playsinline muted preload="metadata" poster="assets/video/longbow-formation-review.webp">
+                <source src="assets/video/longbow-formation-review.mp4" type="video/mp4">
+              </video>
+              <figcaption><strong>Longbow formation march.</strong> Five-second review of fifteen English longbowmen on an inspection ground, used to check that appearance variants stay consistent while the formation moves. 1280×566, 5.0 s.</figcaption>
+            </figure>
+            <figure class="review-demo-card">
+              <video controls playsinline muted preload="metadata" poster="assets/video/summer-map-review.webp">
+                <source src="assets/video/summer-map-review.mp4" type="video/mp4">
+              </video>
+              <figcaption><strong>Summer map-tour review.</strong> Seasonal camera tour from a map-reconstruction review, starting on the political map and moving into summer terrain. Tentative campaign UI remains visible. 1280×720, 38.4 s.</figcaption>
+            </figure>
+            <figure class="review-demo-card">
+              <video controls playsinline muted preload="metadata" poster="assets/video/winter-map-review.webp">
+                <source src="assets/video/winter-map-review.mp4" type="video/mp4">
+              </video>
+              <figcaption><strong>Winter map-tour review.</strong> The matching winter tour from the same map-reconstruction review, recorded to compare seasonal ground cover against the summer pass. Tentative campaign UI remains visible. 1280×720, 38.3 s.</figcaption>
+            </figure>
           </div>
         </div>
       </div>
