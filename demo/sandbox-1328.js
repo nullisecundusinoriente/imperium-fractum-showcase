@@ -287,15 +287,47 @@ export function initSandbox1328() {
     };
   }
 
+  // One displayed season is seven simulated days, so a 4-day march finishes inside
+  // the season and an 11-day march is still travelling when the season turns.
+  const DAYS_PER_SEASON = 7;
+  const SEASON_SECONDS = 4.2;
+
+  function arriveArmy(a) {
+    const arrivedProv = getProvince(a.dest);
+    a.prov = a.dest;
+    a.dest = null;
+    a.progress = 0;
+    a.daysTotal = 0;
+    a.daysTravelled = 0;
+    if (a.owner === state.playerRealm && arrivedProv) {
+      pushLog(`${a.name} (${a.men} men) arrived in ${arrivedProv.name} via supply corridor.`);
+    }
+  }
+
+  function advanceMarches(days) {
+    for (const a of state.armies) {
+      if (!a.dest) continue;
+      const total = Math.max(1, a.daysTotal || 1);
+      a.daysTravelled = (a.daysTravelled || 0) + days;
+      a.progress = Math.min(1, a.daysTravelled / total);
+      if (a.daysTravelled + 1e-9 >= total) arriveArmy(a);
+    }
+  }
+
   function advanceSeason() {
     state.seasonIdx = (state.seasonIdx + 1) % SEASONS.length;
-    if (state.seasonIdx === 0) state.year += 1;
+    // Winter is January, the first month of the next calendar year.
+    if (SEASONS[state.seasonIdx].month === "January") state.year += 1;
     const season = SEASONS[state.seasonIdx];
+
+    // Snapshot the player's books before loyalty drift or march arrival can change them.
+    const playerBefore = state.realms[state.playerRealm].treasury;
+    const playerEcon = computeEconomics(state.playerRealm);
 
     // Update each realm treasury & province loyalty causally
     for (const rId of Object.keys(state.realms)) {
       const r = state.realms[rId];
-      const econ = computeEconomics(rId);
+      const econ = rId === state.playerRealm ? playerEcon : computeEconomics(rId);
       r.treasury = Math.max(-500, r.treasury + econ.net);
       for (const p of state.provinces) {
         if (p.owner !== rId) continue;
@@ -305,20 +337,12 @@ export function initSandbox1328() {
       }
     }
 
-    // Resolve marching armies along graph edges
-    for (const a of state.armies) {
-      if (!a.dest) continue;
-      const arrivedProv = getProvince(a.dest);
-      a.prov = a.dest;
-      a.dest = null;
-      a.progress = 0;
-      if (a.owner === state.playerRealm && arrivedProv) {
-        pushLog(`${a.name} (${a.men} men) arrived in ${arrivedProv.name} via supply corridor.`);
-      }
-    }
+    // A season covers DAYS_PER_SEASON simulated days. Longer marches keep travelling.
+    advanceMarches(DAYS_PER_SEASON);
 
-    const pe = computeEconomics(state.playerRealm);
-    pushLog(`${season.name} fiscal turn: +${pe.hearthIncome} lt hearth, +${pe.customsIncome} lt customs, -${pe.upkeep} lt upkeep (net ${pe.net >= 0 ? "+" : ""}${pe.net} lt).`);
+    const playerAfter = state.realms[state.playerRealm].treasury;
+    const applied = playerAfter - playerBefore;
+    pushLog(`${season.name} fiscal turn: +${playerEcon.hearthIncome} lt hearth, +${playerEcon.customsIncome} lt customs, -${playerEcon.upkeep} lt upkeep (treasury ${applied >= 0 ? "+" : ""}${applied} lt).`);
     updateUI();
   }
 
@@ -351,14 +375,11 @@ export function initSandbox1328() {
       const isSeen = sighted.has(sel.id);
       const ownerName = state.realms[sel.owner]?.name || sel.owner;
       const localArmies = state.armies.filter((a) => a.prov === sel.id);
-      const hostText = localArmies.length
-        ? localArmies
-            .map((a) => {
-              if (a.owner !== state.playerRealm && !isSeen) return "Unverified frontier report (?)";
-              return `${a.name} (${a.men.toLocaleString()} men)`;
-            })
-            .join(" · ")
-        : "No field host present";
+      const hostText = !isSeen
+        ? "Unknown (under Fog of War)"
+        : localArmies.length
+          ? localArmies.map((a) => `${a.name} (${a.men.toLocaleString()} men)`).join(" · ")
+          : "No field host present";
       provTitle.textContent = `${sel.name} — ${ownerName}`;
       provDetails.innerHTML = `
         <div><strong>Agrarian Regime:</strong> ${sel.regime}</div>
@@ -402,8 +423,9 @@ export function initSandbox1328() {
         const season = SEASONS[state.seasonIdx];
         const days = Math.max(2, Math.round(edge.days * season.marchMult));
         myArmy.dest = hit.id;
-        myArmy.progress = 0.01;
+        myArmy.progress = 0;
         myArmy.daysTotal = days;
+        myArmy.daysTravelled = 0;
         pushLog(`Ordered ${myArmy.name} -> ${hit.name} via ${edge.kind} (${days} march days in ${season.name}).`);
       }
     }
@@ -491,11 +513,7 @@ export function initSandbox1328() {
 
     if (!state.paused) {
       state.simTickAcc += dt;
-      for (const a of state.armies) {
-        if (a.dest) {
-          a.progress = Math.min(1, a.progress + dt * 0.28);
-        }
-      }
+      advanceMarches(dt * (DAYS_PER_SEASON / SEASON_SECONDS));
       if (state.simTickAcc >= 4.2) {
         state.simTickAcc = 0;
         advanceSeason();

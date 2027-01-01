@@ -11,6 +11,5 @@ export const SITE_CONFIG = {
   youtubeVideoId: "",
   // Optional: add your X (Twitter) handle without "@" (e.g. "yourhandle")
   xHandle: "",
-  grokBuildersUrl: "https://grok.com/builders",
   engineBadge: "Godot 4.3 Vulkan Forward+ · Blender Cycles OPTIX · Multi-Agent / Grok Build",
 };

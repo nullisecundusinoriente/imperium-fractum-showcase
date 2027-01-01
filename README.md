@@ -128,13 +128,20 @@ A strategy map moves from a continent-wide view to a close-up diorama, so detail
 
 A model that generated a scene may judge its own result against what it intended to make. To separate those roles, an independent reviewer starts in a clean session without the author's conversation history.
 
-[`cold_blind_gate_harness.py`](./open-tooling/cold_blind_gate_harness.py) is the automation for that review. It records the current Git commit and working-tree status, runs the requested checks, and fails if a check fails or if the commit or working tree changed during the audit. Its JSON receipt ties the results and timings to a specific commit. The reviewer combines these automated results with a visual inspection of fresh Vulkan captures taken from the same camera, such as the Paris before/after pair above.
+[`cold_blind_gate_harness.py`](./open-tooling/cold_blind_gate_harness.py) is the automation for that review. It records the current Git commit and working-tree status, runs the requested checks, and fails if a check fails or if the commit or working tree changed during the audit. Its JSON receipt ties the results and timings to a specific commit. The reviewer combines these automated results with a visual inspection of fresh Vulkan captures taken from the same camera, such as matched-camera captures of the same view.
 
 ### 4. Building with Grok Build and multi-agent verification
 
 `Work-in-Progress Prototype`
 
-Grok Build is used to implement and review engineering changes, while separate verification roles rerun tests and inspect results. The rules are the same regardless of which model is used: authors do not verify their own work, tests are not weakened to make a change pass, and acceptance depends on evidence from the running game. The three Python tools in [`open-tooling/`](./open-tooling/) package these generic checks so they can be reused without the private game code.
+In the early build phase of Imperium Fractum, Grok Build was the primary development workhorse. A standing compute-routing note from 20 October 2026 puts Grok Build on the PC first for coding and pull-request verification, and keeps authors from verifying their own work.
+
+Two recorded examples:
+
+1. **Nightly-audit port fixes, 4 October 2026.** The problem was a set of defects found by the 4 October nightly audit in the JavaScript campaign port, including a host-strength ledger error and a missing levy-raise path that crashed the seed harness. The pull request records that each finding was reviewed read-only before Grok Build implemented it, with one commit per fix and a check script that failed on the old code and passed after. Recorded results include the ledger-strength check moving from 2 failures to 3/3 passing, the battle-wounded check moving from 6 failures to 11/11 passing, and the 20-seed harness, which had crashed on the base, completing with invariants passing.
+2. **Battle-flow build, October 2026.** The problem was to add a multi-step battle-flow change without changing the default game path. The pull request records that it was built with Grok Build on the PC, behind a flag that stayed off by default. A later blind verification round recorded PASS_WITH_NOTES: the battle-flow check reported zero failures, the smoke test passed, and with the flag off the compared battle result matched the base revision.
+
+Separate verification roles rerun tests and inspect results. The rules are the same regardless of which model is used: authors do not verify their own work, tests are not weakened to make a change pass, and acceptance depends on evidence from the running game. The three Python tools in [`open-tooling/`](./open-tooling/) package these generic checks so they can be reused without the private game code.
 
 ## Multi-Model Generation Methodology
 
@@ -147,7 +154,7 @@ Roles changed over the course of development, but the principle stayed the same:
 | **Google Antigravity** | Gemini-based agents generated and refined map, vegetation, and unit content in parallel worktrees, and also served as independent reviewers and music listeners. |
 | **Astra (Codex)** | Coordinated later map-development work, generated and edited concept imagery, and performed independent verification of animations and integration. For music, it acted as a second listening reviewer. |
 | **Claude** | Coordinated production across parallel workstreams, checked historical plausibility, and performed fresh-context visual reviews of the map captures and unit art shown here. Claude also organized the later generative music experiments. |
-| **Grok Build** | Implemented and reviewed engineering changes within the same verification process. |
+| **Grok Build** | Primary development workhorse in the early build phase: PC coding lane, including the 4 October 2026 nightly-audit port fixes and the later October battle-flow build. |
 
 For 3D content, the general flow is to gather historical references, prepare concept images, generate or model the geometry, refine and bake it in Blender, and then capture the result in Godot. A representative asset is taken through the whole chain before the same process is applied to a larger batch. If a reviewer finds a problem, the next revision is checked against the actual corrected result.
 
@@ -405,12 +412,12 @@ python -m http.server 8080
 Run the verification tools with Python 3 (no third-party packages required):
 
 ```bash
-python open-tooling/gltf_budget_audit.py --models-dir assets/models --max-tris 1200 --max-total-mib 2.0
+python open-tooling/gltf_budget_audit.py --self-test
 python open-tooling/no_hardcoded_ids_linter.py --self-test
 python open-tooling/no_hardcoded_ids_linter.py --ids entities.json --scan src/
 
 python open-tooling/cold_blind_gate_harness.py --repo . \
-  --check "python open-tooling/gltf_budget_audit.py --models-dir assets/models" \
+  --check "python open-tooling/gltf_budget_audit.py --self-test" \
   --check "python open-tooling/no_hardcoded_ids_linter.py --self-test"
 ```
 

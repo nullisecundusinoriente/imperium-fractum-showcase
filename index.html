@@ -85,7 +85,7 @@
           </div>
           <div class="metric-item">
             <span class="metric-value">21 Kits</span>
-            <span class="metric-label">Plinthless regional 3D town &amp; farm modules (13.8 MiB total)</span>
+            <span class="metric-label">Plinthless regional 3D town &amp; farm modules (9.935 MiB, 168 GLBs)</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">17,994</span>
@@ -540,7 +540,7 @@
               <span class="wip-badge wip-card-label">Work-in-Progress Prototype</span>
               <span class="shot-tag">Asset Pipeline · Pack B</span>
               <h3>21 Regional Architecture &amp; Farm Kits</h3>
-              <p>168 watertight plinth-free LOD0/LOD1 GLBs in just 9.935 MiB total.</p>
+              <p>168 plinth-free LOD0/LOD1 GLBs for the 21 regional kits, 9.935 MiB total.</p>
             </div>
           </article>
 
@@ -742,7 +742,7 @@
             <div class="wip-section-head"><span class="section-kicker">06 · Engineering &amp; Open-Source Tooling</span><span class="wip-badge">Work-in-Progress Prototype</span></div>
             <h2 id="archHeading">How We Build &amp; Verify With Grok Build + Multi-Agent Pipelines</h2>
             <p class="section-desc">
-              While the core commercial Godot game repository stays private, this public repository open-sources the clean engineering patterns and standalone audit scripts we use daily to ship 500+ PRs with deterministic physics, zero hardcoded faction logic, and strict cold-context blind verification.
+              While the core commercial Godot game repository stays private, this public repository open-sources the clean engineering patterns and standalone audit scripts we use daily across 552 opened pull requests, 461 of them merged, with deterministic physics, zero hardcoded faction logic, and strict cold-context blind verification.
             </p>
           </div>
         </div>
@@ -751,7 +751,7 @@
           <article class="arch-card">
             <h3>1. Role-Separated Multi-Agent Coding</h3>
             <p>
-              Our production workflow separates historical research, architecture planning, <strong>Grok Build</strong> implementation lanes, headless Blender OPTIX asset baking, and independent <strong>cold-context blind gates (<code>fork: none</code>)</strong>—authors never self-verify or edit tests to pass.
+              In the early build phase, <strong>Grok Build</strong> was the primary development workhorse on the PC coding lane. On 4 October 2026 it implemented the nightly-audit fixes for the JavaScript campaign port, after each finding had been reviewed read-only; the recorded checks failed on the old code and passed after the fixes, and a seed harness that had crashed on the base completed. Later in October, the battle-flow build was recorded as built with Grok Build on the PC, behind a default-off flag, and a blind verification recorded <code>PASS_WITH_NOTES</code> with zero failures in the battle-flow check. Authors still do not verify their own work.
             </p>
             <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/cold_blind_gate_harness.py" target="_blank" rel="noopener noreferrer">
               open-tooling/cold_blind_gate_harness.py ↗
@@ -761,7 +761,7 @@
           <article class="arch-card">
             <h3>2. Zero-Hardcoded-IDs Data Linter</h3>
             <p>
-              Historical rules must apply identically to every polity via real physical &amp; fiscal parameters—never scripted dates or faction branches. Our standalone linter scans codebases against JSON entity books and fails CI closed on literal leaks.
+              Historical rules must apply identically to every polity via real physical &amp; fiscal parameters—never scripted dates or faction branches. Our standalone linter scans codebases against JSON entity books and fails closed on literal leaks.
             </p>
             <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/no_hardcoded_ids_linter.py" target="_blank" rel="noopener noreferrer">
               open-tooling/no_hardcoded_ids_linter.py ↗
@@ -769,7 +769,7 @@
           </article>
 
           <article class="arch-card">
-            <h3>3. Binary glTF &amp; VRAM Budget Gate</h3>
+            <h3>3. Binary glTF Budget Gate</h3>
             <p>
               Zero-dependency Python validator that reads binary <code>.glb</code> files and enforces triangle limits, total file-size limits, and ground-origin tolerance. Texture memory and mesh closure are reviewed separately on the art QA sheets.
             </p>
@@ -785,7 +785,7 @@
             <thead>
               <tr>
                 <th scope="col">Verification Gate</th>
-                <th scope="col">Measured Result (Cold Opus 5.5 High)</th>
+                <th scope="col">Measured Result (Cold Blind Gate)</th>
                 <th scope="col">Budget / Rule</th>
                 <th scope="col">Status</th>
               </tr>
@@ -822,7 +822,7 @@
                 <td><span class="pass-pill">PASS</span></td>
               </tr>
               <tr>
-                <td>Fog-of-War (#512) &amp; Hardcoded-ID Lint</td>
+                <td>Fog-of-War &amp; Hardcoded-ID Lint</td>
                 <td class="mono">0 leaks · 0 new hardcoded IDs</td>
                 <td class="mono">Strict fail-closed</td>
                 <td><span class="pass-pill">PASS</span></td>

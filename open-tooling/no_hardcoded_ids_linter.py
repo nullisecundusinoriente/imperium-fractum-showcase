@@ -77,20 +77,40 @@ def main(argv: list[str] | None = None) -> int:
     if not args.ids or not args.scan:
         parser.error("Provide --ids and --scan (or --self-test)")
 
+    if not args.ids.is_file():
+        print(f"[FAIL] identifier list not found: {args.ids}", file=sys.stderr)
+        return 1
     raw_ids = json.loads(args.ids.read_text(encoding="utf-8"))
+    if not isinstance(raw_ids, list):
+        print("[FAIL] identifier list must be a JSON array", file=sys.stderr)
+        return 1
     forbidden = {str(x).strip().lower() for x in raw_ids if str(x).strip()}
+    if not forbidden:
+        print("[FAIL] identifier list is empty", file=sys.stderr)
+        return 1
     exts = {e.strip().lower() for e in args.exts.split(",") if e.strip()}
 
-    total_hits = 0
+    files_to_scan: list[Path] = []
     for target in args.scan:
-        files = [target] if target.is_file() else sorted(p for p in target.rglob("*") if p.suffix.lower() in exts)
-        for f in files:
-            for lineno, token in scan_file(f, forbidden):
-                total_hits += 1
-                print(f"[FAIL] {f}:{lineno} hardcoded entity literal '{token}'", file=sys.stderr)
+        if not target.exists():
+            print(f"[FAIL] scan target not found: {target}", file=sys.stderr)
+            return 1
+        if target.is_file():
+            files_to_scan.append(target)
+        else:
+            files_to_scan.extend(sorted(p for p in target.rglob("*") if p.is_file() and p.suffix.lower() in exts))
+    if not files_to_scan:
+        print("[FAIL] no eligible source files were scanned", file=sys.stderr)
+        return 1
+
+    total_hits = 0
+    for f in files_to_scan:
+        for lineno, token in scan_file(f, forbidden):
+            total_hits += 1
+            print(f"[FAIL] {f}:{lineno} hardcoded entity literal '{token}'", file=sys.stderr)
 
     if total_hits == 0:
-        print(f"[PASS] 0 hardcoded entity literals across {len(args.scan)} target(s)")
+        print(f"[PASS] 0 hardcoded entity literals across {len(files_to_scan)} scanned file(s)")
         return 0
     return 1
 
