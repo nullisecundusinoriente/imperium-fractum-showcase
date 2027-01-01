@@ -764,6 +764,36 @@
       </div>
     </section>
 
+    <section class="section" id="verification-engineering" aria-labelledby="verificationHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05e · Verification</span>
+            <h2 id="verificationHeading">Verification Engineering &amp; Anti-Hallucination Guardrails</h2>
+            <p class="section-desc">Generated content can look plausible and still break a saved campaign, introduce a later institution into 1328, or change the outcome of the simulation. The checks themselves are also audited, because a green exit code can hide a skip.</p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <article class="arch-card">
+            <h3>Headless Verification &amp; Anti-Skip Auditing</h3>
+            <p>The main verification directory holds 539 GDScript files for headless Godot checks and their supporting harnesses. Save-roundtrip checks reload a campaign saved mid-siege, including older save formats. Separate interface audits trace each displayed number back to the simulation value behind it, while skip, allowlist, and waiver audits classify exceptions and record a reason for each. Known bugs were tracked in an explicit allowlist until they were fixed; agents may not edit checks or fixtures to turn a failure into a pass.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Executable Anti-Hallucination &amp; Anachronism Guardrails</h3>
+            <p>Fifty-one Python test files and standalone audit scripts turn historical constraints into executable checks. Tests prevent a crown ruler or castles from being added to a non-monarchical commune, and date gates keep later political factions out of the 1328 opening. Other audits report missing financial evidence and stop placeholders from being silently recorded as sourced facts; schema and succession checks verify that each polity's rulers and heirs agree across its records.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Causal Lever Checks &amp; AI Parity Sweeps</h3>
+            <p>Controlled comparisons change conditions and observe the result: two otherwise matched battles with commanders of different temperaments, or a recruiting test in which an AI court without an army raises one when it must respond to a threat. The same recruiting test checks that a court without the required war situation raises no army and keeps its treasury unchanged. AI validity checks confirm that computer-controlled courts can choose only actions available to them. A behavioural sweep runs 20 seeded campaigns by default and measures frequencies and invariants rather than requiring the same historical events to recur.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Long-Horizon Hybrid Codebase</h3>
+            <p>Multiple agents have worked across a hybrid C++ GDExtension (godot-cpp) and Godot 4.3 codebase through 552 pull requests, 461 of them merged. The current main branch contains 237 runtime GDScript files and six shaders, alongside 317 pipeline and audit scripts and the headless verification suite. Continuous integration compiles the scripts, compares the Godot simulation against a reference implementation, and runs the headless checks in eight parallel shards with isolated user data for each worker.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== GROK BUILD & OPEN-SOURCE TOOLING ==================== -->
     <section class="section" id="architecture" aria-labelledby="archHeading">
       <div class="container">

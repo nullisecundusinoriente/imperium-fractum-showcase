@@ -236,6 +236,26 @@ The same habits show up in map, model, and music work.
 - **Rules need a source.** On the map, a two-attempt limit written for one round was later applied across earlier rounds and blocked land from a new reconstruction. The correction separated a direct directive, historical evidence, an engineering assumption, and a temporary constraint. A rule written into a handover or a script was not treated as proof of the original decision.
 - **Scale changes the method.** Settlement-by-settlement map repair did not cover the world. The later plan used 1,036 settlement sectors and 7,360 rural grids. The unit pipeline was organized around 102 units and 510 variants. The later music collector held 1,085 audio files. Small pilots were measured before a wider batch: one four-region land pilot redistributed about 0.13% of the analysed land.
 
+## Verification Engineering & Anti-Hallucination Guardrails
+
+Generated content can look plausible and still break a saved campaign, introduce a later institution into 1328, or change the outcome of the simulation. The checks themselves are also audited, because a green exit code can hide a skip.
+
+### Headless Verification & Anti-Skip Auditing
+
+The main verification directory holds 539 GDScript files for headless Godot checks and their supporting harnesses. Save-roundtrip checks reload a campaign saved mid-siege, including older save formats. Separate interface audits trace each displayed number back to the simulation value behind it, while skip, allowlist, and waiver audits classify exceptions and record a reason for each. Known bugs were tracked in an explicit allowlist until they were fixed; agents may not edit checks or fixtures to turn a failure into a pass.
+
+### Executable Anti-Hallucination & Anachronism Guardrails
+
+Fifty-one Python test files and standalone audit scripts turn historical constraints into executable checks. Tests prevent a crown ruler or castles from being added to a non-monarchical commune, and date gates keep later political factions out of the 1328 opening. Other audits report missing financial evidence and stop placeholders from being silently recorded as sourced facts; schema and succession checks verify that each polity's rulers and heirs agree across its records.
+
+### Causal Lever Checks & AI Parity Sweeps
+
+Controlled comparisons change conditions and observe the result: two otherwise matched battles with commanders of different temperaments, or a recruiting test in which an AI court without an army raises one when it must respond to a threat. The same recruiting test checks that a court without the required war situation raises no army and keeps its treasury unchanged. AI validity checks confirm that computer-controlled courts can choose only actions available to them. A behavioural sweep runs 20 seeded campaigns by default and measures frequencies and invariants rather than requiring the same historical events to recur.
+
+### Long-Horizon Hybrid Codebase
+
+Multiple agents have worked across a hybrid C++ GDExtension (godot-cpp) and Godot 4.3 codebase through 552 pull requests, 461 of them merged. The current main branch contains 237 runtime GDScript files and six shaders, alongside 317 pipeline and audit scripts and the headless verification suite. Continuous integration compiles the scripts, compares the Godot simulation against a reference implementation, and runs the headless checks in eight parallel shards with isolated user data for each worker.
+
 ## Map-Making Methodology Evolution & Visual Progression
 
 The campaign map was rebuilt across several conversations from late December 2026 into 1 January 2027. The useful change was not a single art pass. It was a change in how the work was specified, reviewed, and scaled. The official playable edition stayed G12 throughout. Later candidates, including G80 and the sector builds that followed it, remained private experiments until a personal artistic decision.
