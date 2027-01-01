@@ -43,7 +43,7 @@ Three review captures are embedded on the [live demonstration page](https://null
 |---|---|---|
 | **Work-in-Progress Prototype**<br>Longbow formation march | Fifteen English longbowmen marching on an inspection ground, used to check appearance variants during movement. 5.0 s. | [assets/video/longbow-formation-review.mp4](./assets/video/longbow-formation-review.mp4) |
 | **Work-in-Progress Prototype**<br>Summer map-tour review | Summer camera tour from a map-reconstruction review, showing summer terrain, forests, and fields. Tentative campaign UI is visible. 28.0 s. | [assets/video/summer-map-review.mp4](./assets/video/summer-map-review.mp4) |
-| **Work-in-Progress Prototype**<br>Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Tentative campaign UI is visible. 28.0 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
+| **Work-in-Progress Prototype**<br>Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Near the beginning and end, an unfinished parchment strip remains along the far right map boundary, and the far-zoom seasonal transition still shows green ground; winter ground cover appears at close zoom. Tentative campaign UI is visible. 28.0 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
 
 ### Asset QA and units
 

@@ -198,6 +198,7 @@ export function initSandbox1328() {
     const prevRealm = keepRealm ? state.playerRealm : "france";
     state.year = 1328;
     state.seasonIdx = 0;
+    state.simTickAcc = 0;
     state.playerRealm = prevRealm;
     state.realms = JSON.parse(JSON.stringify(REALMS));
     state.provinces = INITIAL_PROVINCES.map((p) => ({ ...p }));
@@ -304,12 +305,32 @@ export function initSandbox1328() {
     }
   }
 
-  function advanceMarches(days) {
+  // Playback moves armies through the season, but arrivals are settled only when
+  // the season changes, after fiscal accounts are computed. Manual stepping does
+  // the same. Every march therefore consumes exactly DAYS_PER_SEASON days per season.
+  function moveArmy(a, days) {
+    const total = Math.max(1, a.daysTotal || 1);
+    a.daysTravelled = (a.daysTravelled || 0) + days;
+    a.progress = Math.min(1, a.daysTravelled / total);
+  }
+
+  function animateMarches(days) {
+    for (const a of state.armies) {
+      if (!a.dest) continue;
+      const elapsed = a.seasonDays || 0;
+      const next = Math.min(DAYS_PER_SEASON, elapsed + days);
+      a.seasonDays = next;
+      moveArmy(a, next - elapsed);
+    }
+  }
+
+  function settleMarches() {
     for (const a of state.armies) {
       if (!a.dest) continue;
       const total = Math.max(1, a.daysTotal || 1);
-      a.daysTravelled = (a.daysTravelled || 0) + days;
-      a.progress = Math.min(1, a.daysTravelled / total);
+      const remaining = Math.max(0, DAYS_PER_SEASON - (a.seasonDays || 0));
+      a.seasonDays = 0;
+      moveArmy(a, remaining);
       if (a.daysTravelled + 1e-9 >= total) arriveArmy(a);
     }
   }
@@ -337,8 +358,9 @@ export function initSandbox1328() {
       }
     }
 
-    // A season covers DAYS_PER_SEASON simulated days. Longer marches keep travelling.
-    advanceMarches(DAYS_PER_SEASON);
+    // Finish only the part of this season that playback has not already advanced.
+    settleMarches();
+    state.simTickAcc = 0;
 
     const playerAfter = state.realms[state.playerRealm].treasury;
     const applied = playerAfter - playerBefore;
@@ -426,6 +448,7 @@ export function initSandbox1328() {
         myArmy.progress = 0;
         myArmy.daysTotal = days;
         myArmy.daysTravelled = 0;
+        myArmy.seasonDays = 0;
         pushLog(`Ordered ${myArmy.name} -> ${hit.name} via ${edge.kind} (${days} march days in ${season.name}).`);
       }
     }
@@ -512,11 +535,12 @@ export function initSandbox1328() {
     state.wallTime += dt;
 
     if (!state.paused) {
-      state.simTickAcc += dt;
-      advanceMarches(dt * (DAYS_PER_SEASON / SEASON_SECONDS));
-      if (state.simTickAcc >= 4.2) {
-        state.simTickAcc = 0;
+      const previous = state.simTickAcc;
+      state.simTickAcc = Math.min(SEASON_SECONDS, previous + dt);
+      if (state.simTickAcc + 1e-9 >= SEASON_SECONDS) {
         advanceSeason();
+      } else {
+        animateMarches((state.simTickAcc - previous) * (DAYS_PER_SEASON / SEASON_SECONDS));
       }
     }
 

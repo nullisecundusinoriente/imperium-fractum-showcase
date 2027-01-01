@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Zero-dependency binary glTF (.glb) & media budget gate for 3D strategy-map pipelines.
 
-Parses the binary glTF 2.0 JSON chunk directly (no Blender/trimesh install needed) to audit:
+Reads binary glTF 2.0 JSON and POSITION vertex data directly (no Blender/trimesh install needed) to audit:
   1. Per-file triangle counts & vertex counts against configurable LOD caps.
   2. Total GLB bundle footprint in MiB.
   3. Ground/waterline origin sanity (y_min close to 0.0 for plinthless map props),
-     after applying glTF node transforms. Skinned meshes are rejected.
+     calculated from actual vertices after applying glTF node transforms.
+     Missing, unreadable, or unsupported POSITION data fails the audit.
 
 Usage:
     python open-tooling/gltf_budget_audit.py --self-test
@@ -16,12 +17,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import struct
 import sys
 from pathlib import Path
 
 GLB_MAGIC = b"glTF"
 JSON_CHUNK_TYPE = 0x4E4F534A
+BIN_CHUNK_TYPE = 0x004E4942
 
 
 
@@ -95,19 +98,135 @@ def _mesh_instances(gltf):
     return instances
 
 
+def _nonnegative_int(value, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{name} must be a non-negative integer")
+    return value
+
+
+def _item(items, index, name: str):
+    i = _nonnegative_int(index, name)
+    if not isinstance(items, list) or i >= len(items):
+        raise ValueError(f"{name} references a missing item: {i}")
+    return items[i]
+
+
+def _finite_vector(value, name: str) -> list[float]:
+    if not isinstance(value, list) or len(value) != 3:
+        raise ValueError(f"POSITION {name} bounds are missing or invalid")
+    out = []
+    for v in value:
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            raise ValueError(f"POSITION {name} bounds are missing or invalid")
+        out.append(float(v))
+    return out
+
+
+def _read_positions(gltf: dict, prim: dict, binary: bytes | None):
+    if "extensions" in prim and any(
+        ext in prim["extensions"]
+        for ext in ("KHR_draco_mesh_compression", "EXT_meshopt_compression")
+    ):
+        raise ValueError("compressed POSITION data is not supported")
+    if prim.get("targets"):
+        raise ValueError("morph target POSITION data is not supported")
+    attrs = prim.get("attributes", {})
+    if "POSITION" not in attrs:
+        raise ValueError("primitive is missing POSITION data")
+    acc = _item(gltf.get("accessors", []), attrs["POSITION"], "POSITION accessor")
+    amin = _finite_vector(acc.get("min"), "min")
+    amax = _finite_vector(acc.get("max"), "max")
+    if any(lo > hi for lo, hi in zip(amin, amax)):
+        raise ValueError("POSITION min bounds exceed max bounds")
+
+    if acc.get("type") != "VEC3" or acc.get("componentType") != 5126 or acc.get("normalized", False):
+        raise ValueError("unsupported POSITION format; expected unnormalized FLOAT VEC3")
+    if "sparse" in acc:
+        raise ValueError("sparse POSITION accessors are not supported")
+    count = _nonnegative_int(acc.get("count"), "POSITION count")
+    if count == 0:
+        raise ValueError("POSITION accessor contains no vertices")
+    if "bufferView" not in acc:
+        raise ValueError("POSITION accessor has no readable bufferView")
+    if binary is None:
+        raise ValueError("GLB has no binary chunk for POSITION data")
+
+    view = _item(gltf.get("bufferViews", []), acc["bufferView"], "POSITION bufferView")
+    view_ext = view.get("extensions", {})
+    if "EXT_meshopt_compression" in view_ext or "KHR_meshopt_compression" in view_ext:
+        raise ValueError("compressed POSITION buffer is not supported")
+    buf_index = _nonnegative_int(view.get("buffer"), "POSITION buffer")
+    if buf_index != 0:
+        raise ValueError("POSITION data in an external buffer is not supported")
+    buf = _item(gltf.get("buffers", []), buf_index, "POSITION buffer")
+    if "uri" in buf:
+        raise ValueError("POSITION data in an external buffer is not supported")
+    buf_len = _nonnegative_int(buf.get("byteLength"), "buffer byteLength")
+    if buf_len > len(binary):
+        raise ValueError("GLB binary chunk is shorter than its declared buffer")
+
+    view_off = _nonnegative_int(view.get("byteOffset", 0), "bufferView byteOffset")
+    view_len = _nonnegative_int(view.get("byteLength"), "bufferView byteLength")
+    if view_off + view_len > buf_len:
+        raise ValueError("POSITION bufferView exceeds the binary buffer")
+    acc_off = _nonnegative_int(acc.get("byteOffset", 0), "POSITION byteOffset")
+    stride = _nonnegative_int(view.get("byteStride", 12), "bufferView byteStride")
+    if stride < 12 or ("byteStride" in view and (stride > 252 or stride % 4)):
+        raise ValueError("invalid POSITION byteStride")
+    needed = acc_off + (count - 1) * stride + 12
+    if needed > view_len:
+        raise ValueError("POSITION data exceeds its bufferView")
+
+    start = view_off + acc_off
+    vertices = []
+    for i in range(count):
+        v = struct.unpack_from("<3f", binary, start + i * stride)
+        for axis, value in enumerate(v):
+            if not math.isfinite(value):
+                raise ValueError("POSITION data contains a non-finite vertex")
+            if value < amin[axis] - 1e-5 * max(1.0, abs(value)) or value > amax[axis] + 1e-5 * max(1.0, abs(value)):
+                raise ValueError("POSITION vertex lies outside its declared bounds")
+        vertices.append(v)
+    return vertices
+
+
 def inspect_glb(path: Path) -> dict[str, object]:
     data = path.read_bytes()
     if len(data) < 20 or data[:4] != GLB_MAGIC:
         raise ValueError(f"{path.name}: not a valid binary glTF 2.0 file")
 
-    version, _total_len = struct.unpack_from("<II", data, 4)
-    chunk_len, chunk_type = struct.unpack_from("<II", data, 12)
-    if chunk_type != JSON_CHUNK_TYPE:
-        raise ValueError(f"{path.name}: first chunk is not JSON")
+    version, total_len = struct.unpack_from("<II", data, 4)
+    if version != 2:
+        raise ValueError(f"{path.name}: unsupported GLB version {version}")
+    if total_len != len(data):
+        raise ValueError(f"{path.name}: GLB length does not match its header")
 
-    gltf = json.loads(data[20 : 20 + chunk_len].decode("utf-8"))
+    gltf = None
+    binary = None
+    offset = 12
+    chunk_index = 0
+    while offset < len(data):
+        if offset + 8 > len(data):
+            raise ValueError(f"{path.name}: truncated GLB chunk header")
+        chunk_len, chunk_type = struct.unpack_from("<II", data, offset)
+        start = offset + 8
+        end = start + chunk_len
+        if end > len(data):
+            raise ValueError(f"{path.name}: truncated GLB chunk")
+        if chunk_index == 0:
+            if chunk_type != JSON_CHUNK_TYPE:
+                raise ValueError(f"{path.name}: first chunk is not JSON")
+            gltf = json.loads(data[start:end].decode("utf-8"))
+        elif chunk_type == BIN_CHUNK_TYPE:
+            if chunk_index != 1 or binary is not None:
+                raise ValueError(f"{path.name}: invalid binary chunk position")
+            binary = data[start:end]
+        offset = end
+        chunk_index += 1
+    if not isinstance(gltf, dict):
+        raise ValueError(f"{path.name}: GLB JSON is not an object")
+
     accessors = gltf.get("accessors", [])
-
     total_tris = 0
     total_verts = 0
     min_y: float | None = None
@@ -122,26 +241,24 @@ def inspect_glb(path: Path) -> dict[str, object]:
             mode = int(prim.get("mode", 4))
             if mode != 4:
                 raise ValueError(f"unsupported primitive mode {mode}; only triangles are audited")
-            attrs = prim.get("attributes", {})
-            pos_idx = attrs.get("POSITION")
-            if pos_idx is not None and 0 <= pos_idx < len(accessors):
-                acc = accessors[pos_idx]
-                vcount = int(acc.get("count", 0))
-                total_verts += vcount
-                amin = acc.get("min")
-                amax = acc.get("max")
-                if isinstance(amin, list) and isinstance(amax, list) and len(amin) >= 3 and len(amax) >= 3:
-                    for x in (float(amin[0]), float(amax[0])):
-                        for y in (float(amin[1]), float(amax[1])):
-                            for z in (float(amin[2]), float(amax[2])):
-                                wy = _transform_point(world, x, y, z)[1]
-                                min_y = wy if min_y is None else min(min_y, wy)
-                                max_y = wy if max_y is None else max(max_y, wy)
-                if "indices" in prim:
-                    idx_acc = accessors[int(prim["indices"])]
-                    total_tris += int(idx_acc.get("count", 0)) // 3
-                else:
-                    total_tris += vcount // 3
+            vertices = _read_positions(gltf, prim, binary)
+            vcount = len(vertices)
+            total_verts += vcount
+            for x, y, z in vertices:
+                point = _transform_point(world, x, y, z)
+                if not all(math.isfinite(c) for c in point):
+                    raise ValueError("transformed POSITION contains a non-finite value")
+                wy = point[1]
+                min_y = wy if min_y is None else min(min_y, wy)
+                max_y = wy if max_y is None else max(max_y, wy)
+            if "indices" in prim:
+                idx_acc = _item(accessors, prim["indices"], "indices accessor")
+                total_tris += int(idx_acc.get("count", 0)) // 3
+            else:
+                total_tris += vcount // 3
+
+    if min_y is None:
+        raise ValueError(f"{path.name}: no readable POSITION vertices in the scene")
 
     return {
         "file": path.name,
@@ -149,10 +266,113 @@ def inspect_glb(path: Path) -> dict[str, object]:
         "bytes": len(data),
         "tris": total_tris,
         "verts": total_verts,
-        "min_y": None if min_y is None else round(min_y, 4),
-        "max_y": None if max_y is None else round(max_y, 4),
+        "min_y": round(min_y, 4),
+        "max_y": round(max_y, 4),
         "images": len(gltf.get("images", [])),
     }
+
+
+def _fixture_glb(vertices, node=None, mutate=None) -> bytes:
+    binary = b"".join(struct.pack("<3f", *v) for v in vertices)
+    gltf = {
+        "asset": {"version": "2.0"},
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": [dict({"mesh": 0}, **(node or {}))],
+        "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}],
+        "buffers": [{"byteLength": len(binary)}],
+        "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": len(binary)}],
+        "accessors": [{
+            "bufferView": 0,
+            "componentType": 5126,
+            "count": len(vertices),
+            "type": "VEC3",
+            "min": [min(v[i] for v in vertices) for i in range(3)],
+            "max": [max(v[i] for v in vertices) for i in range(3)],
+        }],
+    }
+    if mutate:
+        mutate(gltf)
+    raw = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
+    raw += b" " * ((4 - len(raw) % 4) % 4)
+    binary += b"\x00" * ((4 - len(binary) % 4) % 4)
+    total = 12 + 8 + len(raw) + 8 + len(binary)
+    return (
+        b"glTF" + struct.pack("<II", 2, total)
+        + struct.pack("<II", len(raw), JSON_CHUNK_TYPE) + raw
+        + struct.pack("<II", len(binary), BIN_CHUNK_TYPE) + binary
+    )
+
+
+def _self_test() -> int:
+    import contextlib
+    import io
+    import tempfile
+
+    grounded = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)]
+    floating = [(0.0, 1.0, 0.0), (0.0, 2.0, 0.0), (-1.0, 2.0, 0.0)]
+    angle = math.pi / 4
+    rotated = {"rotation": [0.0, 0.0, math.sin(angle / 2), math.cos(angle / 2)]}
+
+    def remove_min(g):
+        del g["accessors"][0]["min"]
+
+    def invalid_max(g):
+        g["accessors"][0]["max"] = [1.0, "invalid", 1.0]
+
+    def reversed_bounds(g):
+        g["accessors"][0]["min"] = [5.0, 5.0, 5.0]
+
+    def missing_positions(g):
+        del g["accessors"][0]["bufferView"]
+
+    def unsupported_positions(g):
+        g["accessors"][0]["componentType"] = 5123
+
+    cases = [
+        ("grounded", _fixture_glb(grounded), 0, 0.0),
+        ("rotated floating", _fixture_glb(floating, rotated), 1, round(math.sqrt(0.5), 4)),
+        ("missing min bounds", _fixture_glb(grounded, mutate=remove_min), 1, None),
+        ("invalid max bounds", _fixture_glb(grounded, mutate=invalid_max), 1, None),
+        ("reversed bounds", _fixture_glb(grounded, mutate=reversed_bounds), 1, None),
+        ("missing POSITION data", _fixture_glb(grounded, mutate=missing_positions), 1, None),
+        ("unsupported POSITION data", _fixture_glb(grounded, mutate=unsupported_positions), 1, None),
+    ]
+
+    # The rotated fixture is meaningful only if its bounding-box corner reaches ground.
+    world = _node_matrix(rotated)
+    corner_ys = [
+        _transform_point(world, x, y, z)[1]
+        for x in (-1.0, 0.0) for y in (1.0, 2.0) for z in (0.0,)
+    ]
+    if abs(min(corner_ys)) > 0.05:
+        print("[FAIL] self-test rotated fixture does not reproduce the bounding-box case", file=sys.stderr)
+        return 1
+
+    failed = False
+    for name, blob, expected_code, expected_y in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "triangle.glb"
+            fixture.write_bytes(blob)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                code = main(["--models-dir", tmp, "--json"])
+            report = json.loads(output.getvalue()) if code in (0, 1) and output.getvalue().lstrip().startswith("{") else {}
+            ok = code == expected_code
+            if expected_y is not None:
+                models = report.get("models", [])
+                ok = ok and len(models) == 1 and models[0]["tris"] == 1 and abs(models[0]["min_y"] - expected_y) <= 1e-4
+            elif expected_code == 1:
+                ok = ok and bool(report.get("failures"))
+            if not ok:
+                failed = True
+            print(f"[{'PASS' if ok else 'FAIL'}] self-test {name}: exit={code}, expected={expected_code}"
+                  + (f", min_y={report['models'][0]['min_y']}" if report.get("models") else ""))
+    if failed:
+        print("[FAIL] gltf_budget_audit self-test", file=sys.stderr)
+        return 1
+    print("[PASS] gltf_budget_audit self-test OK")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -166,27 +386,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.self_test:
-        import tempfile
-        gltf = {
-            "asset": {"version": "2.0"},
-            "scene": 0,
-            "scenes": [{"nodes": [0]}],
-            "nodes": [{"mesh": 0}],
-            "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}],
-            "accessors": [{"count": 3, "min": [0.0, 0.0, 0.0], "max": [1.0, 0.0, 1.0]}],
-        }
-        raw = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
-        raw += b" " * ((4 - len(raw) % 4) % 4)
-        blob = b"glTF" + struct.pack("<II", 2, 12 + 8 + len(raw)) + struct.pack("<II", len(raw), JSON_CHUNK_TYPE) + raw
-        with tempfile.TemporaryDirectory() as tmp:
-            fixture = Path(tmp) / "triangle.glb"
-            fixture.write_bytes(blob)
-            info = inspect_glb(fixture)
-        if int(info["tris"]) != 1 or info["min_y"] != 0:
-            print(f"[FAIL] self-test unexpected result: {info}", file=sys.stderr)
-            return 1
-        print("[PASS] gltf_budget_audit self-test OK")
-        return 0
+        return _self_test()
 
     if not args.models_dir.is_dir():
         print(f"[FAIL] models directory not found: {args.models_dir}", file=sys.stderr)
@@ -203,14 +403,16 @@ def main(argv: list[str] | None = None) -> int:
     for glb in glbs:
         try:
             info = inspect_glb(glb)
-        except (ValueError, KeyError, IndexError, json.JSONDecodeError) as exc:
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError, struct.error, OverflowError, RecursionError) as exc:
             failures.append(f"{glb.name}: {exc}")
             continue
         rows.append(info)
         total_bytes += int(info["bytes"])
         if int(info["tris"]) > args.max_tris:
             failures.append(f"{info['file']}: tris={info['tris']} > max_tris={args.max_tris}")
-        if info["min_y"] is not None and abs(float(info["min_y"])) > args.max_abs_base_y:
+        if info["min_y"] is None:
+            failures.append(f"{info['file']}: missing ground-origin bounds")
+        elif abs(float(info["min_y"])) > args.max_abs_base_y:
             failures.append(f"{info['file']}: min_y={info['min_y']} exceeds ground tolerance ±{args.max_abs_base_y}")
 
     total_mib = total_bytes / (1024 * 1024)
