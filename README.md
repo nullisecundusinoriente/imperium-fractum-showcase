@@ -1,5 +1,9 @@
 # Imperium Fractum — Engineering Showcase & Open Browser Demo
 
+![Work-in-Progress Prototype](./assets/media/work-in-progress-prototype.svg)
+
+> **Work-in-Progress Prototype.** This showcase presents Imperium Fractum during active development. All maps, units, animations, recordings, audio, interfaces, and demos are prototype material and may change.
+
 **▶ [Open the live interactive demo](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/)** · [Unit animation tests](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
 
 **Imperium Fractum** is an independent historical grand-strategy and real-time medieval warfare game set in 1328, built in **Godot 4.3 (Vulkan Forward+)** with Blender Cycles OPTIX for 3D asset baking. This repository shows how **Grok Build** and several AI models were used to build the game, and how independent verification keeps that output reliable.
@@ -8,9 +12,11 @@
 
 ![Verdun in summer on the reconstructed 3D strategy map, G221](./assets/media/map_g221_verdun.webp)
 
-*Verdun, Metz, in summer. Map reconstruction candidate G221, 1 January 2027; the campaign interface is tentative.*
+**Work-in-Progress Prototype** — *Verdun, Metz, in summer. Map reconstruction candidate G221, 1 January 2027; the campaign interface is tentative.*
 
 ## Design Philosophy
+
+`Work-in-Progress Prototype`
 
 > *Nihil praedictum est. Sua cuique rei causa.*
 >
@@ -23,23 +29,31 @@ Imperium Fractum is a 14th-century European grand-strategy and real-time 3D tact
 3. **Shared physical limits, distinct institutions** — Hereditary courts, civic communes, episcopal sees, and confederations differ through authentic institutions, not arbitrary bonuses tied to faction names. All of them face the same physical and administrative realities.
 4. **Real costs instead of arbitrary timers** — Harvest seasons, march distances, debt maturities, and service obligations replace artificial cooldowns.
 
-## Finished Samples
+## Prototype Samples
+
+`Work-in-Progress Prototype`
 
 ### In-engine review recordings
+
+`Work-in-Progress Prototype`
 
 Three review captures are embedded on the [live demonstration page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#youtubeShowcaseSlot).
 
 | Clip | What the recording checks | File |
 |---|---|---|
-| Longbow formation march | Fifteen English longbowmen marching on an inspection ground, used to check appearance variants during movement. 5.0 s. | [assets/video/longbow-formation-review.mp4](./assets/video/longbow-formation-review.mp4) |
-| Summer map-tour review | Summer camera tour from a map-reconstruction review, showing summer terrain, forests, and fields. Tentative campaign UI is visible. 28.0 s. | [assets/video/summer-map-review.mp4](./assets/video/summer-map-review.mp4) |
-| Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Tentative campaign UI is visible. 28.0 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
+| **Work-in-Progress Prototype**<br>Longbow formation march | Fifteen English longbowmen marching on an inspection ground, used to check appearance variants during movement. 5.0 s. | [assets/video/longbow-formation-review.mp4](./assets/video/longbow-formation-review.mp4) |
+| **Work-in-Progress Prototype**<br>Summer map-tour review | Summer camera tour from a map-reconstruction review, showing summer terrain, forests, and fields. Tentative campaign UI is visible. 28.0 s. | [assets/video/summer-map-review.mp4](./assets/video/summer-map-review.mp4) |
+| **Work-in-Progress Prototype**<br>Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Tentative campaign UI is visible. 28.0 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
 
 ### Asset QA and units
 
-| Flora QA sheet | Regional architecture QA sheet |
+`Work-in-Progress Prototype`
+
+| Flora QA sheet<br>**Work-in-Progress Prototype** | Regional architecture QA sheet<br>**Work-in-Progress Prototype** |
 |---|---|
 | ![Flora QA sheet](./assets/media/qa_pack_a_flora.webp) | ![Regional architecture QA sheet](./assets/media/qa_pack_b_regions.webp) |
+
+<p><strong>Work-in-Progress Prototype</strong> — Unit variant captures</p>
 
 <p>
   <img src="./assets/media/unit_lc_knight_mounted.webp" alt="Low Countries mounted knight variants" width="32%">
@@ -51,18 +65,22 @@ More captures are in [`assets/media/`](./assets/media/) and the [live gallery](h
 
 ### Unit and combat animation tests
 
+`Work-in-Progress Prototype`
+
 Section 03 of the [live demonstration page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) plays four in-engine animation review captures.
 
 | Clip | What it shows | Duration | Resolution |
 |---|---|---:|---|
-| [Mounted rider](./assets/video/cavalry-mounted-review.mp4) | Cavalry close-up of the rider seated on the horse, with a couched lance and a raised sword. Trimmed to the mounted portion. | 6.5 s | 1280×720 |
-| [Crossbowman](./assets/video/crossbow-closeup-review.mp4) | Close-up review of shoulder carry, kneeling load, level hold, and aim. | 13.8 s | 1280×720 |
-| [Longsword footwork](./assets/video/longsword-footwork-review.mp4) | Melee animation review shown from the front and in profile. | 19.9 s | 1440×810 |
-| [Field line](./assets/video/field-line-review.mp4) | Formation review of crossbowmen and spearmen advancing and settling on the line. | 19.3 s | 1280×720 |
+| **Work-in-Progress Prototype**<br>[Mounted rider](./assets/video/cavalry-mounted-review.mp4) | Cavalry close-up of the rider seated on the horse, with a couched lance and a raised sword. Trimmed to the mounted portion. | 6.5 s | 1280×720 |
+| **Work-in-Progress Prototype**<br>[Crossbowman](./assets/video/crossbow-closeup-review.mp4) | Close-up review of shoulder carry, kneeling load, level hold, and aim. | 13.8 s | 1280×720 |
+| **Work-in-Progress Prototype**<br>[Longsword footwork](./assets/video/longsword-footwork-review.mp4) | Melee animation review shown from the front and in profile. | 19.9 s | 1440×810 |
+| **Work-in-Progress Prototype**<br>[Field line](./assets/video/field-line-review.mp4) | Formation review of crossbowmen and spearmen advancing and settling on the line. | 19.3 s | 1280×720 |
 
-The live site also includes a [separate, simplified browser sandbox](./demo/sandbox-1328.js) with a handful of illustrative provinces.
+The live site also includes a [separate, simplified browser sandbox](./demo/sandbox-1328.js) with a handful of illustrative provinces. **Work-in-Progress Prototype.**
 
 ## Architecture and Working Pipeline
+
+`Work-in-Progress Prototype`
 
 ```mermaid
 flowchart LR
@@ -84,13 +102,19 @@ The public website is a zero-build static site: HTML, CSS, and ES modules served
 
 ## Engineering Case Studies
 
+`Work-in-Progress Prototype`
+
 ### 1. Preventing silent regressions and hardcoded drift
+
+`Work-in-Progress Prototype`
 
 Repeated AI-assisted edits can introduce special cases for a single named entity. Those special cases are easy to miss in review and slowly make general logic inconsistent.
 
 [`no_hardcoded_ids_linter.py`](./open-tooling/no_hardcoded_ids_linter.py) turns this into a repeatable check. It reads a caller-supplied JSON list of entity identifiers, ignores line comments, and matches string literals case-insensitively in `.gd`, `.js`, and `.py` files. Every match is reported with its file and line number, and any match makes the process exit with a nonzero status. Entities therefore stay in external data rather than spreading through the code. The script's `--self-test` confirms that an identifier inside a comment is ignored and that the same identifier used as a string literal is detected.
 
 ### 2. Keeping 3D assets within real-time budgets
+
+`Work-in-Progress Prototype`
 
 A strategy map moves from a continent-wide view to a close-up diorama, so detailed source meshes cannot be used unchanged. Source models are refined and baked in Blender Cycles OPTIX, then exported to compact binary glTF.
 
@@ -100,15 +124,21 @@ A strategy map moves from a continent-wide view to a close-up diorama, so detail
 
 ### 3. Removing self-grading bias from AI-assisted graphics
 
+`Work-in-Progress Prototype`
+
 A model that generated a scene may judge its own result against what it intended to make. To separate those roles, an independent reviewer starts in a clean session without the author's conversation history.
 
 [`cold_blind_gate_harness.py`](./open-tooling/cold_blind_gate_harness.py) is the automation for that review. It records the current Git commit and working-tree status, runs the requested checks, and fails if a check fails or if the commit or working tree changed during the audit. Its JSON receipt ties the results and timings to a specific commit. The reviewer combines these automated results with a visual inspection of fresh Vulkan captures taken from the same camera, such as the Paris before/after pair above.
 
 ### 4. Building with Grok Build and multi-agent verification
 
+`Work-in-Progress Prototype`
+
 Grok Build is used to implement and review engineering changes, while separate verification roles rerun tests and inspect results. The rules are the same regardless of which model is used: authors do not verify their own work, tests are not weakened to make a change pass, and acceptance depends on evidence from the running game. The three Python tools in [`open-tooling/`](./open-tooling/) package these generic checks so they can be reused without the private game code.
 
 ## Multi-Model Generation Methodology
+
+`Work-in-Progress Prototype`
 
 Roles changed over the course of development, but the principle stayed the same: distribute production across specialized tools and give review to a different model or a fresh session.
 
@@ -126,16 +156,20 @@ For 3D content, the general flow is to gather historical references, prepare con
 
 ## Audio & Phonetic Evolution
 
+`Work-in-Progress Prototype`
+
 These comparison samples trace the music from 1 November to 15 December 2026. Listen in the browser on the [live showcase](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack). None of these clips is presented as the final soundtrack, and the later sung candidates were not recorded as a wholesale replacement for the November procedural tracks still in the game.
 
 | Stage | Clip | Length | What to listen for |
 |---|---|---|---|
-| 1. Nov 7 — Procedural baseline | [MP3](./assets/audio/evolution/01_early_peace_loop_7nov.mp3) | 0:12 | Rough **before** clip: a short mono procedural peace loop synthesized in Python with NumPy and SciPy from the built-in `ars_nova_baseline_v1` profile. An early prototype, not the final soundtrack. |
-| 2. Dec 11–12 — Lyria phonetic failure | [MP3](./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3) | 2:00 | Lyria 3.5 take `E1_1`. The instruments sound like period instruments, but the Middle English lyrics are sung with modern vowels. Blind pronunciation check: **0/8** target words. |
-| 3. Dec 12 — Flemish-carrier respelling | [MP3](./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3) | 2:02 | Take `NLc_2`. The same Middle English lyrics were respelled using Flemish/Dutch orthography, while the original text was kept for display. Blind pronunciation check: **7/8** target words. |
-| 4. Dec 13–15 — Mastered title candidate | [MP3](./assets/audio/evolution/04_title_mastered.mp3) | 0:49 | `title_v1`, edited and mastered from a clean passage of a hybrid Latin take with a covered, straight-tone medieval vocal and period instruments. |
+| **Work-in-Progress Prototype**<br>1. Nov 7 — Procedural baseline | [MP3](./assets/audio/evolution/01_early_peace_loop_7nov.mp3) | 0:12 | Rough **before** clip: a short mono procedural peace loop synthesized in Python with NumPy and SciPy from the built-in `ars_nova_baseline_v1` profile. An early prototype, not the final soundtrack. |
+| **Work-in-Progress Prototype**<br>2. Dec 11–12 — Lyria phonetic failure | [MP3](./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3) | 2:00 | Lyria 3.5 take `E1_1`. The instruments sound like period instruments, but the Middle English lyrics are sung with modern vowels. Blind pronunciation check: **0/8** target words. |
+| **Work-in-Progress Prototype**<br>3. Dec 12 — Flemish-carrier respelling | [MP3](./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3) | 2:02 | Take `NLc_2`. The same Middle English lyrics were respelled using Flemish/Dutch orthography, while the original text was kept for display. Blind pronunciation check: **7/8** target words. |
+| **Work-in-Progress Prototype**<br>4. Dec 13–15 — Mastered title candidate | [MP3](./assets/audio/evolution/04_title_mastered.mp3) | 0:49 | `title_v1`, edited and mastered from a clean passage of a hybrid Latin take with a covered, straight-tone medieval vocal and period instruments. |
 
 ### Development timeline
+
+`Work-in-Progress Prototype`
 
 | When | What was produced | What the listening found |
 |---|---|---|
@@ -151,6 +185,8 @@ These comparison samples trace the music from 1 November to 15 December 2026. Li
 
 ### Generative vocal workflow
 
+`Work-in-Progress Prototype`
+
 Claude coordinated the sung-music experiments with **Google Lyria 3.5**, aiming for regionally distinct music. After the historically inaccurate first pilot, the workflow became:
 
 1. Research the region, period, language, and instrumentation, and write new lyrics in a period language.
@@ -160,6 +196,8 @@ Claude coordinated the sung-music experiments with **Google Lyria 3.5**, aiming 
 5. Make the final decision by human listening, and master only approved takes for the game.
 
 ### Phonetic carriers
+
+`Work-in-Progress Prototype`
 
 An English-letter respelling improved some target words, but *bright* and *night* stayed only half right. The later proposal was to spell Middle English the way a Dutch or Flemish reader would pronounce it, because that spelling still carries sounds English lost in the Great Vowel Shift.
 
@@ -176,6 +214,8 @@ Blind scoring of eight target words, by two listeners:
 The Flemish take 2 was kept as the English template. Hybrid carriers were used later, including a Flemish base with German `ü` and German `g` for a Latin text. A solo documentary framing helped some Latin chant and caused narration or extra voices elsewhere, so the instruction became one singer alone. The voice target was a straight-tone, covered chant voice, without modern vibrato or operatic delivery.
 
 ## 3D Asset Generation, Repair, and Baking Pipeline
+
+`Work-in-Progress Prototype`
 
 The unit and map-asset path is a chain of generation, repair, baking, and inspection. A delivered file is not treated as visually approved.
 
@@ -198,6 +238,8 @@ flowchart LR
 
 ### 3D Motion-Correction & Biomechanical Animation Loop
 
+`Work-in-Progress Prototype`
+
 In December 2026, combat animations were revised through short cycles grounded in Fiore's fencing treatise and historical European martial arts.
 
 1. **Generate.** Build an initial 3D pose or animation for shield-and-spear, archer, and crossbow units.
@@ -208,6 +250,8 @@ A single view can make contact look wrong or hide an impossible joint. Checking 
 
 ## Evaluation Findings from Production-Scale Work
 
+`Work-in-Progress Prototype`
+
 The same habits show up in map, model, and music work.
 
 - **Blind comparison.** Map changes were judged on matched gameplay cameras. Music takes were judged under neutral labels. A repeated prompt could score well once and fail the next time, so one success was not treated as a stable method.
@@ -217,29 +261,43 @@ The same habits show up in map, model, and music work.
 
 ## Verification Engineering & Anti-Hallucination Guardrails
 
+`Work-in-Progress Prototype`
+
 Generated content can look plausible and still break a saved campaign, introduce a later institution into 1328, or change the outcome of the simulation. The checks themselves are also audited, because a green exit code can hide a skip.
 
 ### Headless Verification & Anti-Skip Auditing
+
+`Work-in-Progress Prototype`
 
 The main verification directory holds 539 GDScript files for headless Godot checks and their supporting harnesses. Save-roundtrip checks reload a campaign saved mid-siege, including older save formats. Separate interface audits trace each displayed number back to the simulation value behind it, while skip, allowlist, and waiver audits classify exceptions and record a reason for each. Known bugs were tracked in an explicit allowlist until they were fixed; agents may not edit checks or fixtures to turn a failure into a pass.
 
 ### Executable Anti-Hallucination & Anachronism Guardrails
 
+`Work-in-Progress Prototype`
+
 Fifty-one Python test files and standalone audit scripts turn historical constraints into executable checks. Tests prevent a crown ruler or castles from being added to a non-monarchical commune, and date gates keep later political factions out of the 1328 opening. Other audits report missing financial evidence and stop placeholders from being silently recorded as sourced facts; schema and succession checks verify that each polity's rulers and heirs agree across its records.
 
 ### Causal Lever Checks & AI Parity Sweeps
+
+`Work-in-Progress Prototype`
 
 Controlled comparisons change conditions and observe the result: two otherwise matched battles with commanders of different temperaments, or a recruiting test in which an AI court without an army raises one when it must respond to a threat. The same recruiting test checks that a court without the required war situation raises no army and keeps its treasury unchanged. AI validity checks confirm that computer-controlled courts can choose only actions available to them. A behavioural sweep runs 20 seeded campaigns by default and measures frequencies and invariants rather than requiring the same historical events to recur.
 
 ### Long-Horizon Hybrid Codebase
 
+`Work-in-Progress Prototype`
+
 Multiple agents have worked across a hybrid C++ GDExtension (godot-cpp) and Godot 4.3 codebase through 552 pull requests, 461 of them merged. The current main branch contains 237 runtime GDScript files and six shaders, alongside 317 pipeline and audit scripts and the headless verification suite. Continuous integration compiles the scripts, compares the Godot simulation against a reference implementation, and runs the headless checks in eight parallel shards with isolated user data for each worker.
 
 ## Map-Making Methodology Evolution & Visual Progression
 
+`Work-in-Progress Prototype`
+
 The campaign map was rebuilt across several conversations from late December 2026 into 1 January 2027. The useful change was not a single art pass. It was a change in how the work was specified, reviewed, and scaled. The official playable edition stayed G12 throughout. Later candidates, including G80 and the sector builds that followed it, remained private experiments until a personal artistic decision.
 
 ### What went wrong, and what replaced it
+
+`Work-in-Progress Prototype`
 
 **Cartoon scale, then a fixed visual target.** On 25 December the map still read as cartoonish. The request was a small realistic sample, with farmland obvious around towns, productive riverbanks rather than woods, and town size tied to population. Overnight the style drifted back toward the old look. By 26 December the requirement was that the map be the approved G version, because scale and detail were still far off. Three approved G renders became the standing visual reference, and they had to be looked at again after context compression.
 
@@ -272,6 +330,8 @@ A document, prompt, or code constant was not treated as proof that Jack had orde
 
 ### Visual progression
 
+`Work-in-Progress Prototype`
+
 These captures are labeled by what the files actually are. No early capture could be tied to a Kimi session, so none is labeled as Kimi work. The two captures below are from the subsequent sector reconstruction on 1 January 2027, at different locations and zoom levels. The last frame is the latest candidate, G222; it is not a claim that the sector reconstruction is finished.
 
 | Stage | Image | What it shows |
@@ -281,38 +341,42 @@ These captures are labeled by what the files actually are. No early capture coul
 | Approved G visual target | Not shown | One of the approved G reference views: a walled river city, bridge, quay, and cultivated fields. It is a target image, not a later candidate build. |
 | Later Paris with fields | Not shown | The later Paris diorama, with field parcels and denser towns. It is not labeled as a G80 or sector-build capture. |
 | G80 candidate, Caen | Not shown | A 29 December 2026 gameplay capture of the G80 candidate at Caen, including the in-game interface. The 30 December handover found that G80 had not visibly rebuilt this town's layout or ground cover. |
-| G221 candidate, Monmouth | [Monmouth G221](./assets/media/map_g221_monmouth.webp) | A 1 January 2027 summer gameplay capture of a village, woodland, and river in the Welsh Marches. The campaign interface is tentative. |
-| G222 candidate, Worcester | [Worcester G222](./assets/media/map_g222_worcester.webp) | A 1 January 2027 summer gameplay capture from the latest candidate, showing farm buildings, trees, and livestock. The campaign interface is tentative. |
+| **Work-in-Progress Prototype**<br>G221 candidate, Monmouth | [Monmouth G221](./assets/media/map_g221_monmouth.webp) | A 1 January 2027 summer gameplay capture of a village, woodland, and river in the Welsh Marches. The campaign interface is tentative. |
+| **Work-in-Progress Prototype**<br>G222 candidate, Worcester | [Worcester G222](./assets/media/map_g222_worcester.webp) | A 1 January 2027 summer gameplay capture from the latest candidate, showing farm buildings, trees, and livestock. The campaign interface is tentative. |
 
-| G221 candidate at Monmouth | Latest candidate: G222 at Worcester |
+| G221 candidate at Monmouth<br>**Work-in-Progress Prototype** | Latest candidate: G222 at Worcester<br>**Work-in-Progress Prototype** |
 |---|---|
 | ![G221 summer gameplay capture of Monmouth](./assets/media/map_g221_monmouth.webp) | ![G222 summer gameplay capture of Worcester](./assets/media/map_g222_worcester.webp) |
 
 ## Strategy Map Captures
 
+`Work-in-Progress Prototype`
+
 Captures from the 1 January 2027 map reconstruction. Each caption names the build in which the image was captured. G12 remains the official playable map, and the campaign interface visible in these captures is tentative.
 
-| Verdun, Metz · G221 · Summer | Agramunt, Catalonia · G221 · Summer |
+| Verdun, Metz · G221 · Summer<br>**Work-in-Progress Prototype** | Agramunt, Catalonia · G221 · Summer<br>**Work-in-Progress Prototype** |
 |---|---|
 | ![Walled town of Verdun beside a river, with surrounding fields and trees](./assets/media/map_g221_verdun.webp) | ![Walled settlement of Agramunt surrounded by ochre fields, woodland, and a river](./assets/media/map_g221_agramunt.webp) |
 
-| Semur, Burgundy · G221 · Summer | Monmouth, Welsh Marches · G221 · Summer |
+| Semur, Burgundy · G221 · Summer<br>**Work-in-Progress Prototype** | Monmouth, Welsh Marches · G221 · Summer<br>**Work-in-Progress Prototype** |
 |---|---|
 | ![Village near Semur among curved strips of cultivated fields and scattered trees](./assets/media/map_g221_semur.webp) | ![Village at Monmouth beside dense woodland and a river crossed by a footbridge](./assets/media/map_g221_monmouth.webp) |
 
-| Cherbourg, Lower Normandy · G221 · Summer | Bergerac, Gascony · G221 · Summer |
+| Cherbourg, Lower Normandy · G221 · Summer<br>**Work-in-Progress Prototype** | Bergerac, Gascony · G221 · Summer<br>**Work-in-Progress Prototype** |
 |---|---|
 | ![Wooded coastal peninsula near Cherbourg with cultivated fields along its edges](./assets/media/map_g221_cherbourg.webp) | ![Pastures and streams near Bergerac, with a village and grazing livestock](./assets/media/map_g221_bergerac.webp) |
 
-| Saverne, Alsace · G218 · Summer | Gloucester, English Midlands · G222 · Summer |
+| Saverne, Alsace · G218 · Summer<br>**Work-in-Progress Prototype** | Gloucester, English Midlands · G222 · Summer<br>**Work-in-Progress Prototype** |
 |---|---|
 | ![Walled town of Saverne beside a river, with woodland and fields to the west](./assets/media/map_g218_saverne.webp) | ![River winding through pastures, field strips, and woodland near Gloucester](./assets/media/map_g222_gloucester.webp) |
 
-| Campaign map in winter · G222 · Winter | Worcester, English Midlands · G222 · Summer |
+| Campaign map in winter · G222 · Winter<br>**Work-in-Progress Prototype** | Worcester, English Midlands · G222 · Summer<br>**Work-in-Progress Prototype** |
 |---|---|
 | ![Snow-covered ground with bare deciduous trees and scattered evergreens, from the winter map tour](./assets/media/map_g222_winter.webp) | ![Farm buildings, trees, and grazing livestock near Worcester](./assets/media/map_g222_worcester.webp) |
 
 ## Recorded In-Engine Results
+
+`Work-in-Progress Prototype`
 
 These results were recorded for the December 2026 captures in this showcase:
 
@@ -356,3 +420,7 @@ In the entity-linter command, `entities.json` is your own JSON list of identifie
 
 - Showcase HTML/CSS/JS code, the standalone browser sandbox, and all scripts under `open-tooling/` are released under the **MIT License** ([`LICENSE`](./LICENSE)).
 - Curated game renders under `assets/media/`, animation review clips under `assets/video/`, and music under `assets/audio/` are copyright Imperium Fractum (@nullisecundusinoriente) and are provided for non-commercial showcase and portfolio inspection.
+
+---
+
+**Work-in-Progress Prototype** — Imperium Fractum and all showcase media are still in development.
