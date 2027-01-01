@@ -8,6 +8,19 @@
 
 ![Europe overview of the 3D strategy map](./assets/media/01_europe_overview.webp)
 
+## Design Philosophy
+
+> *Nihil praedictum est. Sua cuique rei causa.*
+>
+> "Nothing has been foretold. To each thing its own cause."
+
+Imperium Fractum is a 14th-century European grand-strategy and real-time 3D tactical simulation opening on 1 January 1328. Strategic decisions about the treasury, manpower, logistics, and diplomacy, together with 3D tactical battles, feed directly back into one connected world.
+
+1. **Emergence over railroading** — There is no forced historical script and no arbitrary RNG. Outcomes emerge from material, seasonal, and institutional constraints.
+2. **Causal and visible** — There are no abstract "magic mana" currencies. Players can trace what caused every number on screen.
+3. **Shared physical limits, distinct institutions** — Hereditary courts, civic communes, episcopal sees, and confederations differ through authentic institutions, not arbitrary bonuses tied to faction names. All of them face the same physical and administrative realities.
+4. **Real costs instead of arbitrary timers** — Harvest seasons, march distances, debt maturities, and service obligations replace artificial cooldowns.
+
 ## Finished Samples
 
 ### Paris diorama — before and after
