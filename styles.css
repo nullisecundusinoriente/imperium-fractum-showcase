@@ -1246,3 +1246,7 @@ dialog.lightbox-dialog[open]:where(:not([data-closing]))::backdrop {
 @media (max-width: 860px) {
   .audio-stages, .audio-review { grid-template-columns: minmax(0, 1fr); }
 }
+
+.anim-demo { margin-top: 0.4rem; }
+.anim-demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 980px) { .anim-demo-grid { grid-template-columns: 1fr; } }

@@ -1,6 +1,6 @@
 # Imperium Fractum — Engineering Showcase & Open Browser Demo
 
-**▶ [Open the live interactive demo](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/)** · [WebGL 3D turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
+**▶ [Open the live interactive demo](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/)** · [Unit animation tests](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
 
 **Imperium Fractum** is an independent historical grand-strategy and real-time medieval warfare game set in 1328, built in **Godot 4.3 (Vulkan Forward+)** with Blender Cycles OPTIX for 3D asset baking. This repository shows how **Grok Build** and several AI models were used to build the game, and how independent verification keeps that output reliable.
 
@@ -49,13 +49,16 @@ Three review captures are embedded on the [live demonstration page](https://null
 
 More captures are in [`assets/media/`](./assets/media/) and the [live gallery](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#gallery).
 
-### Interactive 3D model
+### Unit and combat animation tests
 
-The [WebGL turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) ([`demo/turntable-3d.js`](./demo/turntable-3d.js)) loads lazily with Three.js and lets you orbit one later hero unit model or inspect its wireframe. The file is **1.64 MiB** (1,723,884 bytes).
+Section 03 of the [live demonstration page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) plays four in-engine animation review captures.
 
-| Model | Triangles |
-|---|---:|
-| [English longbowman, 31 Dec 2026 hero LOD0](./assets/models/en_longbow_hero_lod0.glb) | 18,631 |
+| Clip | What it shows | Duration | Resolution |
+|---|---|---:|---|
+| [Mounted rider](./assets/video/cavalry-mounted-review.mp4) | Cavalry close-up of the rider seated on the horse, with a couched lance and a raised sword. Trimmed to the mounted portion. | 6.5 s | 1280×720 |
+| [Crossbowman](./assets/video/crossbow-closeup-review.mp4) | Close-up review of shoulder carry, kneeling load, level hold, and aim. | 13.8 s | 1280×720 |
+| [Longsword footwork](./assets/video/longsword-footwork-review.mp4) | Melee animation review shown from the front and in profile. | 19.9 s | 1440×810 |
+| [Field line](./assets/video/field-line-review.mp4) | Formation review of crossbowmen and spearmen advancing and settling on the line. | 19.3 s | 1280×720 |
 
 The live site also includes a [separate, simplified browser sandbox](./demo/sandbox-1328.js) with a handful of illustrative provinces.
 
@@ -321,14 +324,14 @@ These results were recorded for the December 2026 captures in this showcase:
 | Path | Contents |
 |---|---|
 | [`index.html`](./index.html), [`styles.css`](./styles.css), [`app.js`](./app.js) | Static showcase site with video recordings, filterable gallery, lightbox, and audio players |
-| [`demo/`](./demo/) | WebGL turntable and standalone browser sandbox |
-| [`assets/`](./assets/) | Compressed WebP renders, one sample GLB model, and four audio evolution comparison clips |
+| [`demo/`](./demo/) | Standalone browser sandbox |
+| [`assets/`](./assets/) | Compressed WebP renders, animation review clips, and four audio evolution comparison clips |
 | [`open-tooling/`](./open-tooling/) | Standalone Python verification tools |
 | [`site-config.js`](./site-config.js) | Optional links for a showcase video and X profile |
 
 ## Running Locally
 
-Serve the site with any local HTTP server; ES modules and WebGL model loading require HTTP rather than `file://`.
+Serve the site with any local HTTP server; ES modules require HTTP rather than `file://`.
 
 ```bash
 python -m http.server 8080
@@ -352,4 +355,4 @@ In the entity-linter command, `entities.json` is your own JSON list of identifie
 ## License
 
 - Showcase HTML/CSS/JS code, the standalone browser sandbox, and all scripts under `open-tooling/` are released under the **MIT License** ([`LICENSE`](./LICENSE)).
-- Curated game renders under `assets/media/`, sample models under `assets/models/`, and music under `assets/audio/` are copyright Imperium Fractum (@nullisecundusinoriente) and are provided for non-commercial showcase and portfolio inspection.
+- Curated game renders under `assets/media/`, animation review clips under `assets/video/`, and music under `assets/audio/` are copyright Imperium Fractum (@nullisecundusinoriente) and are provided for non-commercial showcase and portfolio inspection.

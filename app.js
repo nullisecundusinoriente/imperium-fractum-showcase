@@ -1,6 +1,5 @@
 import { SITE_CONFIG } from "./site-config.js";
 import { initSandbox1328 } from "./demo/sandbox-1328.js";
-import { initTurntable3D } from "./demo/turntable-3d.js";
 
 /* ---------- Modern Top-Layer Exit Feature Detection (animate-to-from-top-layer) ---------- */
 let supportsDisplayTransition;
@@ -160,14 +159,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initCompareSlider();
   initGalleryAndLightbox();
   initSandbox1328();
-  initTurntable3D();
 });
 
 /* ---------- Audio: play only one track at a time across the page ---------- */
 document.addEventListener("play", (event) => {
   const player = event.target;
-  if (!(player instanceof HTMLAudioElement)) return;
-  document.querySelectorAll("audio").forEach((other) => {
+  if (!(player instanceof HTMLMediaElement)) return;
+  document.querySelectorAll("audio, video").forEach((other) => {
     if (other !== player && !other.paused) other.pause();
   });
 }, true);

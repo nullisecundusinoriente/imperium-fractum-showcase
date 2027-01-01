@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imperium Fractum — 1328 Historical Grand Strategy &amp; Multi-Agent Engineering Showcase</title>
-  <meta name="description" content="Live browser sandbox, interactive WebGL 3D assets, Vulkan strategy map showcase, and open-source multi-agent verification tooling for Imperium Fractum.">
+  <meta name="description" content="Live browser sandbox, unit animation test recordings, Vulkan strategy map showcase, and open-source multi-agent verification tooling for Imperium Fractum.">
   <meta property="og:title" content="Imperium Fractum — Living 1328 3D Strategy Map &amp; Open Demo">
   <meta property="og:description" content="Zero-mana historical grand strategy in Godot 4.3 Vulkan: 510 sculpted 3D VAT2 unit variants, 21 regional architectural kits, organic botanical forests, GPU living world, and interactive browser sandbox.">
   <meta property="og:type" content="website">
@@ -15,14 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +26,7 @@
       <ul class="nav-links">
         <li class="nav-hide-sm"><a href="#before-after">Recordings</a></li>
         <li><a href="#sandbox">1328 Sandbox</a></li>
-        <li><a href="#turntable">3D Turntable</a></li>
+        <li><a href="#animations">Animation Tests</a></li>
         <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
         <li class="nav-hide-sm"><a href="#soundtrack">Audio Evolution</a></li>
         <li class="nav-hide-sm"><a href="#architecture">Grok Build &amp; Open Tooling</a></li>
@@ -74,7 +66,7 @@
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#sandbox">Play 1328 Browser Sandbox</a>
-          <a class="btn btn-secondary" href="#turntable">Spin Live 3D Assets (WebGL)</a>
+          <a class="btn btn-secondary" href="#animations">Watch Animation Tests</a>
           <a class="btn btn-secondary" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">View Open Repo &amp; Tooling ↗</a>
         </div>
 
@@ -286,37 +278,45 @@
       </div>
     </section>
 
-    <!-- ==================== LIVE WEBGL 3D ASSET TURNTABLE ==================== -->
-    <section class="section" id="turntable" aria-labelledby="turntableHeading">
-      <div class="container turntable-container">
+    <!-- ==================== UNIT & COMBAT ANIMATION TESTS ==================== -->
+    <section class="section" id="animations" aria-labelledby="animationsHeading">
+      <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">03 · Live WebGL GLB Inspector</span>
-            <h2 id="turntableHeading">Inspect a Later English Longbowman in Your Browser</h2>
+            <span class="section-kicker">03 · Unit &amp; Combat Animation Tests</span>
+            <h2 id="animationsHeading">Animation Tests Across Different Units</h2>
             <p class="section-desc">
-              This is a 31 December 2026 hero <code>LOD0</code> English longbowman (<code>18,631</code> triangles, <code>1.64 MiB</code>) with its albedo, ORM, and normal maps packed into one GLB for the browser—drag to orbit 360° or toggle wireframe topology.
+              Native playback of in-engine animation review captures: a mounted rider, a crossbowman loading and aiming, longsword footwork shown from the front and the side, and a mixed field line of crossbowmen and spearmen.
             </p>
-          </div>
-          <div class="filter-tabs">
-            <button type="button" class="btn btn-ghost" id="autoRotateBtn" aria-pressed="true">Auto-Rotate</button>
-            <button type="button" class="btn btn-ghost" id="wireframeBtn" aria-pressed="false">Wireframe</button>
           </div>
         </div>
 
-        <div class="turntable-layout reveal-on-scroll">
-          <div class="panel-card" style="padding:0.85rem;">
-            <div class="turntable-stage">
-              <canvas id="turntableCanvas" aria-label="Interactive Three.js WebGL 3D asset turntable"></canvas>
-              <div class="turntable-status" id="turntableStatus">Scroll into view to initialize WebGL…</div>
-            </div>
-            <p id="turntableNote" style="margin:0.75rem 0 0;font-size:0.86rem;color:var(--ink-secondary);"></p>
-          </div>
-
-          <div class="panel-card">
-            <span style="display:block;font-family:var(--font-mono);font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold-primary);margin-bottom:0.65rem;">
-              Hero Unit (1 GLB · 1.64 MiB)
-            </span>
-            <div class="model-list" id="modelList"></div>
+        <div class="review-demo anim-demo">
+          <div class="review-demo-grid anim-demo-grid">
+            <figure class="review-demo-card">
+              <video controls playsinline muted preload="metadata" poster="assets/video/cavalry-mounted-review.webp">
+                <source src="assets/video/cavalry-mounted-review.mp4" type="video/mp4">
+              </video>
+              <figcaption><strong>Mounted rider.</strong> Cavalry close-up used to check the rider seated on the horse, with a couched lance and a raised sword. Trimmed to the mounted portion. 1280×720, 6.5 s.</figcaption>
+            </figure>
+            <figure class="review-demo-card">
+              <video controls playsinline muted preload="metadata" poster="assets/video/crossbow-closeup-review.webp">
+                <source src="assets/video/crossbow-closeup-review.mp4" type="video/mp4">
+              </video>
+              <figcaption><strong>Crossbowman.</strong> Close-up review of shoulder carry, kneeling load, level hold, and aim. 1280×720, 13.8 s.</figcaption>
+            </figure>
+            <figure class="review-demo-card">
+              <video controls playsinline muted preload="metadata" poster="assets/video/longsword-footwork-review.webp">
+                <source src="assets/video/longsword-footwork-review.mp4" type="video/mp4">
+              </video>
+              <figcaption><strong>Longsword footwork.</strong> Melee animation review with the same motion shown from the front and in profile, including cuts, thrusts, and the return to guard. 1440×810, 19.9 s.</figcaption>
+            </figure>
+            <figure class="review-demo-card">
+              <video controls playsinline muted preload="metadata" poster="assets/video/field-line-review.webp">
+                <source src="assets/video/field-line-review.mp4" type="video/mp4">
+              </video>
+              <figcaption><strong>Field line.</strong> Formation review of crossbowmen and spearmen advancing and settling on the line. 1280×720, 19.3 s.</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -745,7 +745,7 @@
           <article class="arch-card">
             <h3>3. Binary glTF &amp; VRAM Budget Gate</h3>
             <p>
-              Zero-dependency Python validator that reads binary <code>.glb</code> files and enforces triangle limits, total file-size limits, and ground-origin tolerance. It can be run on the longbowman GLB model used by the turntable; texture memory and mesh closure are reviewed separately on the art QA sheets.
+              Zero-dependency Python validator that reads binary <code>.glb</code> files and enforces triangle limits, total file-size limits, and ground-origin tolerance. Texture memory and mesh closure are reviewed separately on the art QA sheets.
             </p>
             <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/gltf_budget_audit.py" target="_blank" rel="noopener noreferrer">
               open-tooling/gltf_budget_audit.py ↗
