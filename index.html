@@ -36,6 +36,7 @@
         <li><a href="#sandbox">1328 Sandbox</a></li>
         <li><a href="#turntable">3D Turntable</a></li>
         <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
+        <li class="nav-hide-sm"><a href="#soundtrack">Soundtrack</a></li>
         <li class="nav-hide-sm"><a href="#architecture">Grok Build &amp; Open Tooling</a></li>
         <li>
           <a class="nav-pill" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">
@@ -175,7 +176,7 @@
             <span class="section-kicker">02 · Open Playable Browser Demo</span>
             <h2 id="sandboxHeading">1328 Western Europe Causal Sandbox</h2>
             <p class="section-desc">
-              A clean, standalone browser simulation mirroring Imperium Fractum’s real core locks: <strong>two historical taxes only</strong> (Direct Hearth Tax &amp; Indirect Customs), one unified road/river/sea logistics graph, seasonal harvest/march friction, Fog of War scouting, and calm wall-clock ambient barges, Northern Cogs, Mediterranean Cochas, and highway carriages that keep breathing while paused.
+              A simplified, standalone browser illustration of medieval strategy, separate from the private game simulation: <strong>two historical taxes only</strong> (Direct Hearth Tax &amp; Indirect Customs), one unified road/river/sea logistics graph, seasonal harvest/march friction, Fog of War scouting, and calm wall-clock ambient barges, Northern Cogs, Mediterranean Cochas, and highway carriages that keep breathing while paused.
             </p>
           </div>
           <div class="filter-tabs">
@@ -537,12 +538,62 @@
       </div>
     </section>
 
+    <!-- ==================== SOUNDTRACK ==================== -->
+    <section class="section" id="soundtrack" aria-labelledby="soundtrackHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05 · Procedural Soundtrack</span>
+            <h2 id="soundtrackHeading">Listen to the Medieval Soundtrack</h2>
+            <p class="section-desc">
+              Four complete in-game tracks, composed and synthesized procedurally in Python with modeled medieval instruments and stereo hall reverb. See the
+              <a href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase#music-generation-methodology" target="_blank" rel="noopener noreferrer">music generation methodology</a>.
+            </p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <article class="arch-card">
+            <h3>Peace in France</h3>
+            <p>Courtly music · 2:30</p>
+            <audio controls preload="none" aria-label="Peace in France" style="width:100%;">
+              <source src="./assets/audio/ambient_peace_valois.mp3" type="audio/mpeg">
+              <a href="./assets/audio/ambient_peace_valois.mp3">Download Peace in France (MP3)</a>
+            </audio>
+          </article>
+          <article class="arch-card">
+            <h3>Winter Crisis</h3>
+            <p>Slow lament · 2:09</p>
+            <audio controls preload="none" aria-label="Winter Crisis" style="width:100%;">
+              <source src="./assets/audio/ambient_crisis_plague.mp3" type="audio/mpeg">
+              <a href="./assets/audio/ambient_crisis_plague.mp3">Download Winter Crisis (MP3)</a>
+            </audio>
+          </article>
+          <article class="arch-card">
+            <h3>War Drums</h3>
+            <p>Campaign music · 2:17</p>
+            <audio controls preload="none" aria-label="War Drums" style="width:100%;">
+              <source src="./assets/audio/ambient_war_drums.mp3" type="audio/mpeg">
+              <a href="./assets/audio/ambient_war_drums.mp3">Download War Drums (MP3)</a>
+            </audio>
+          </article>
+          <article class="arch-card">
+            <h3>Tactical Battle</h3>
+            <p>Battlefield music · 2:27</p>
+            <audio controls preload="none" aria-label="Tactical Battle" style="width:100%;">
+              <source src="./assets/audio/battle_tactical_clash.mp3" type="audio/mpeg">
+              <a href="./assets/audio/battle_tactical_clash.mp3">Download Tactical Battle (MP3)</a>
+            </audio>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== GROK BUILD & OPEN-SOURCE TOOLING ==================== -->
     <section class="section" id="architecture" aria-labelledby="archHeading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">05 · Engineering &amp; Open-Source Tooling</span>
+            <span class="section-kicker">06 · Engineering &amp; Open-Source Tooling</span>
             <h2 id="archHeading">How We Build &amp; Verify With Grok Build + Multi-Agent Pipelines</h2>
             <p class="section-desc">
               While the core commercial Godot game repository stays private, this public repository open-sources the clean engineering patterns and standalone audit scripts we use daily to ship 500+ PRs with deterministic physics, zero hardcoded faction logic, and strict cold-context blind verification.
@@ -574,7 +625,7 @@
           <article class="arch-card">
             <h3>3. Binary glTF &amp; VRAM Budget Gate</h3>
             <p>
-              Zero-dependency Python validator that parses binary <code>.glb</code> JSON/vertex chunks and texture atlases to enforce strict triangle caps, watertight bounds, and compressed BC1/BC3 VRAM ceilings in CI (runs live on our 6 WebGL models here!).
+              Zero-dependency Python validator that reads binary <code>.glb</code> files and enforces triangle limits, total file-size limits, and ground-origin tolerance. It can be run on the six GLB models used by the turntable; texture memory and mesh closure are reviewed separately on the art QA sheets.
             </p>
             <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/gltf_budget_audit.py" target="_blank" rel="noopener noreferrer">
               open-tooling/gltf_budget_audit.py ↗

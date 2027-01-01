@@ -162,3 +162,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initSandbox1328();
   initTurntable3D();
 });
+
+/* ---------- Soundtrack: play only one track at a time ---------- */
+const soundtrackPlayers = Array.from(document.querySelectorAll("#soundtrack audio"));
+for (const player of soundtrackPlayers) {
+  player.addEventListener("play", () => {
+    for (const other of soundtrackPlayers) {
+      if (other !== player) other.pause();
+    }
+  });
+}
