@@ -6,7 +6,7 @@
 
 > **Scope:** Core game source code, the simulation engine, and the full historical database remain private; this repository contains only public showcase media, a small selection of sample assets and music, and standalone open-source pipeline tooling.
 
-![Europe overview of the 3D strategy map](./assets/media/01_europe_overview.webp)
+![Burgundy and the Jura in autumn on the 3D strategy map](./assets/media/13_burgundy_autumn.webp)
 
 ## Design Philosophy
 
@@ -23,14 +23,6 @@ Imperium Fractum is a 14th-century European grand-strategy and real-time 3D tact
 
 ## Finished Samples
 
-### Paris diorama — before and after
-
-Both Vulkan captures use the same camera position. The earlier version used simple spherical tree clusters; the revised version replaced them with textured foliage, visible farmland, and more detailed walled towns. The live demo has an interactive comparison slider.
-
-| Before | After |
-|---|---|
-| ![Paris before: baseline Vulkan capture](./assets/media/paris_before_ortho7.webp) | ![Paris after: independently verified Vulkan capture](./assets/media/paris_after_ortho7.webp) |
-
 ### In-engine review recordings
 
 Three review captures are embedded on the [live demonstration page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#youtubeShowcaseSlot).
@@ -38,15 +30,14 @@ Three review captures are embedded on the [live demonstration page](https://null
 | Clip | What the recording checks | File |
 |---|---|---|
 | Longbow formation march | Fifteen English longbowmen marching on an inspection ground, used to check appearance variants during movement. 5.0 s. | [assets/video/longbow-formation-review.mp4](./assets/video/longbow-formation-review.mp4) |
-| Summer map-tour review | Summer camera tour from a map-reconstruction review, from the political map into terrain. Tentative campaign UI is visible. 38.4 s. | [assets/video/summer-map-review.mp4](./assets/video/summer-map-review.mp4) |
-| Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Tentative campaign UI is visible. 38.3 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
+| Summer map-tour review | Summer camera tour from a map-reconstruction review, showing summer terrain, forests, and fields. Tentative campaign UI is visible. 28.0 s. | [assets/video/summer-map-review.mp4](./assets/video/summer-map-review.mp4) |
+| Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Tentative campaign UI is visible. 28.0 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
 
 ### Asset QA and units
 
 | Flora QA sheet | Regional architecture QA sheet |
 |---|---|
 | ![Flora QA sheet](./assets/media/qa_pack_a_flora.webp) | ![Regional architecture QA sheet](./assets/media/qa_pack_b_regions.webp) |
-| ![Traffic QA sheet](./assets/media/qa_pack_c1_traffic.webp) | ![Siege asset QA sheet](./assets/media/qa_pack_c2_siege.webp) |
 
 <p>
   <img src="./assets/media/unit_lc_knight_mounted.webp" alt="Low Countries mounted knight variants" width="32%">
@@ -56,18 +47,13 @@ Three review captures are embedded on the [live demonstration page](https://null
 
 More captures are in [`assets/media/`](./assets/media/) and the [live gallery](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#gallery).
 
-### Interactive 3D models
+### Interactive 3D model
 
-The [WebGL turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) ([`demo/turntable-3d.js`](./demo/turntable-3d.js)) loads lazily with Three.js and lets you orbit six watertight, plinth-free strategy-map models or inspect their wireframes. Together the six files are **785 KiB**.
+The [WebGL turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) ([`demo/turntable-3d.js`](./demo/turntable-3d.js)) loads lazily with Three.js and lets you orbit one plinth-free strategy-map model or inspect its wireframe. The file is **144.5 KiB**.
 
 | Model | Triangles |
 |---|---:|
 | [Gothic cathedral spire](./assets/models/cathedral_gothic_spire_lod0.glb) | 1,119 |
-| [Mediterranean lateen *Cocha*](./assets/models/med_roundship_cocha_lod0.glb) | 408 |
-| [Northern clinker cog](./assets/models/medieval_cog_ship_3d_lod0.glb) | 412 |
-| [Counterweight trebuchet](./assets/models/siege_trebuchet_medieval_lod0.glb) | 504 |
-| [Merchant carriage](./assets/models/merchant_carriage_lod0.glb) | 318 |
-| [River barge](./assets/models/river_barge_lod0.glb) | 210 |
 
 The live site also includes a [separate, simplified browser sandbox](./demo/sandbox-1328.js) with a handful of illustrative provinces.
 
@@ -307,19 +293,15 @@ These captures are labeled by what the files actually are. No early capture coul
 
 | Stage | Image | What it shows |
 |---|---|---|
-| Early political campaign map | [early political map](./assets/media/progression/01_early_political_campaign.webp) | A 3D campaign overview from the 1 October 2026 baseline. Provinces are flat colour regions with city labels. It is not a Kimi capture. |
-| Before the realistic rebuild | [Paris before](./assets/media/progression/02_paris_before_ball_trees.webp) | The earlier Paris view, with simple spherical tree clusters and little readable farmland. This is the intermediate map that still looked stylised. |
+| Early political campaign map | Not shown | A 3D campaign overview from the 1 October 2026 baseline. Provinces are flat colour regions with city labels. It is not a Kimi capture. |
+| Before the realistic rebuild | Not shown | The earlier Paris view, with simple spherical tree clusters and little readable farmland. This is the intermediate map that still looked stylised. |
 | Approved G visual target | [Reach reference](./assets/media/progression/03_g_reference_reach.webp) | One of the approved G reference views: a walled river city, bridge, quay, and cultivated fields. It is a target image, not a later candidate build. |
-| Later Paris with fields | [Paris later](./assets/media/progression/04_paris_later_fields.webp) | The later Paris diorama already shown in this showcase, with field parcels and denser towns. It is not labeled as a G80 or sector-build capture. |
+| Later Paris with fields | Not shown | The later Paris diorama, with field parcels and denser towns. It is not labeled as a G80 or sector-build capture. |
 | G80 candidate, Caen | [Caen G80](./assets/media/progression/05_caen_g80_candidate.webp) | A 29 December 2026 gameplay capture of the G80 candidate at Caen, including the in-game interface. The 30 December handover found that G80 had not visibly rebuilt this town's layout or ground cover. |
 
-| Early political map | Paris before | Approved G reference |
-|---|---|---|
-| ![Early political 3D campaign map](./assets/media/progression/01_early_political_campaign.webp) | ![Paris before, spherical tree clusters](./assets/media/progression/02_paris_before_ball_trees.webp) | ![Approved G reference view of a river city and fields](./assets/media/progression/03_g_reference_reach.webp) |
-
-| Later Paris diorama | G80 candidate at Caen |
+| Approved G reference | G80 candidate at Caen |
 |---|---|
-| ![Later Paris diorama with field parcels](./assets/media/progression/04_paris_later_fields.webp) | ![G80 candidate gameplay capture of Caen](./assets/media/progression/05_caen_g80_candidate.webp) |
+| ![Approved G reference view of a river city and fields](./assets/media/progression/03_g_reference_reach.webp) | ![G80 candidate gameplay capture of Caen](./assets/media/progression/05_caen_g80_candidate.webp) |
 
 ## Recorded In-Engine Results
 
@@ -332,9 +314,9 @@ These results were recorded for the December 2026 captures in this showcase:
 
 | Path | Contents |
 |---|---|
-| [`index.html`](./index.html), [`styles.css`](./styles.css), [`app.js`](./app.js) | Static showcase site with a before/after slider, filterable gallery, lightbox, and audio players |
+| [`index.html`](./index.html), [`styles.css`](./styles.css), [`app.js`](./app.js) | Static showcase site with video recordings, filterable gallery, lightbox, and audio players |
 | [`demo/`](./demo/) | WebGL turntable and standalone browser sandbox |
-| [`assets/`](./assets/) | Compressed WebP renders, six sample GLB models, and four procedural MP3 music tracks and evolution comparison clips |
+| [`assets/`](./assets/) | Compressed WebP renders, one sample GLB model, and four procedural MP3 music tracks and evolution comparison clips |
 | [`open-tooling/`](./open-tooling/) | Standalone Python verification tools |
 | [`site-config.js`](./site-config.js) | Optional links for a showcase video and X profile |
 

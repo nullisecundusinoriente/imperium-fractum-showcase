@@ -5,46 +5,6 @@
 
 const SAMPLE_MODELS = [
   {
-    id: "cog",
-    name: "14th-Century Northern Clinker Cog",
-    file: "./assets/models/medieval_cog_ship_3d_lod0.glb",
-    meta: "412 tris · 128.6 KiB · Plinthless waterline z=0 · 512² OPTIX PBR",
-    note: "Sails North Sea & English Channel trade corridors with trailing sea-foam V-wakes.",
-    scaleTarget: 2.25,
-  },
-  {
-    id: "cocha",
-    name: "Mediterranean Lateen Round-Ship (Cocha)",
-    file: "./assets/models/med_roundship_cocha_lod0.glb",
-    meta: "408 tris · 141.2 KiB · Twin curved lateen sails · Carvel hull",
-    note: "Visual regional hull pairing for Venetian, Genoese & Aragonese sea lanes.",
-    scaleTarget: 2.25,
-  },
-  {
-    id: "barge",
-    name: "Laden River Barge (Chaland)",
-    file: "./assets/models/river_barge_lod0.glb",
-    meta: "210 tris · 98.4 KiB · Oak casks, wool bales & steersman",
-    note: "Navigates 96 navigable river ribbons in rivers_ribbons.bin beneath 3-arch bridges.",
-    scaleTarget: 2.2,
-  },
-  {
-    id: "carriage",
-    name: "Horse-Drawn Merchant Carriage",
-    file: "./assets/models/merchant_carriage_lod0.glb",
-    meta: "318 tris · 132.4 KiB · Linen tilt, spoked wheels & draft horse",
-    note: "GPU spline-instanced across medieval highway networks (0.0 ms per-frame CPU loop).",
-    scaleTarget: 2.2,
-  },
-  {
-    id: "trebuchet",
-    name: "Counterweight Siege Trebuchet",
-    file: "./assets/models/siege_trebuchet_medieval_lod0.glb",
-    meta: "504 tris · 140.1 KiB · Seam-unwrapped oak timber & stone ballast",
-    note: "Pairs with 3-part articulated frame/arm/counterweight rig during active sieges.",
-    scaleTarget: 2.15,
-  },
-  {
     id: "cathedral",
     name: "Northern Gothic Cathedral Spire",
     file: "./assets/models/cathedral_gothic_spire_lod0.glb",

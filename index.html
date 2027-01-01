@@ -8,7 +8,7 @@
   <meta property="og:title" content="Imperium Fractum — Living 1328 3D Strategy Map &amp; Open Demo">
   <meta property="og:description" content="Zero-mana historical grand strategy in Godot 4.3 Vulkan: 510 sculpted 3D VAT2 unit variants, 21 regional architectural kits, organic botanical forests, GPU living world, and interactive browser sandbox.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./assets/media/03_paris_diorama_hero.webp">
+  <meta property="og:image" content="./assets/media/13_burgundy_autumn.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
         <span>Imperium Fractum</span>
       </a>
       <ul class="nav-links">
-        <li class="nav-hide-sm"><a href="#before-after">Before / After</a></li>
+        <li class="nav-hide-sm"><a href="#before-after">Recordings</a></li>
         <li><a href="#sandbox">1328 Sandbox</a></li>
         <li><a href="#turntable">3D Turntable</a></li>
         <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
@@ -54,8 +54,8 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media">
         <img
-          src="./assets/media/03_paris_diorama_hero.webp"
-          alt="Imperium Fractum live Vulkan 3D strategy map centered on walled medieval Paris along the Seine with river barges, merchant carriages, strip-furlong fields, and organic woodland groves"
+          src="./assets/media/13_burgundy_autumn.webp"
+          alt="Imperium Fractum Vulkan 3D strategy map of Burgundy and the Jura in autumn, with walled towns, rivers, cultivated fields, and woodland"
           width="1600"
           height="933"
           fetchpriority="high"
@@ -96,10 +96,6 @@
             <span class="metric-value">17,994</span>
             <span class="metric-label">Zero-ball organic Thomas-cluster trees + 8×8 impostors</span>
           </div>
-          <div class="metric-item">
-            <span class="metric-value">1,010+</span>
-            <span class="metric-label">GPU-spline farmers, carriages, barges, Cogs &amp; Cochas</span>
-          </div>
         </div>
       </div>
     </section>
@@ -139,55 +135,16 @@
       </div>
     </section>
 
-    <!-- ==================== BEFORE / AFTER ==================== -->
+    <!-- ==================== IN-ENGINE RECORDINGS ==================== -->
     <section class="section" id="before-after" aria-labelledby="compareHeading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">01 · Visual &amp; Rendering Leap</span>
-            <h2 id="compareHeading">From Solid-Ball Trees to a Living Illuminated Map</h2>
+            <span class="section-kicker">01 · In-Engine Demonstrations</span>
+            <h2 id="compareHeading">Seasonal Terrain and Unit Animation</h2>
             <p class="section-desc">
-              Drag the divider across the exact same camera pose (Paris &amp; Seine at <code>ortho = 7.0</code>). Replacing opaque ellipsoid clumps, invisible farmland, and single capital stamps with RGBA alpha-scissor foliage, unified organic density fields, 3-layer walled towns, and GPU spline traffic—while cutting frame time via shader fast-paths and BasisU texture embedding.
+              The map rebuild replaced opaque ellipsoid clumps and invisible farmland with RGBA alpha-scissor foliage, unified organic density fields, walled towns, and denser woodland.
             </p>
-          </div>
-        </div>
-
-        <div class="compare-shell reveal-on-scroll">
-          <div class="compare-stage" id="compareStage">
-            <img
-              src="./assets/media/paris_before_ortho7.webp"
-              alt="Before: baseline strategy map showing solid-ball trees, invisible fields, and a single small stamp under Paris banner"
-              width="1600"
-              height="933"
-              loading="lazy"
-            >
-            <img
-              class="compare-after"
-              src="./assets/media/paris_after_ortho7.webp"
-              alt="After: upgraded living 3D strategy map with walled Paris, strip-furlong farmland, mossy oak groves, Seine river barges, and merchant carriages"
-              width="1600"
-              height="933"
-              loading="lazy"
-            >
-            <span class="compare-badge left">BEFORE · Baseline</span>
-            <span class="compare-badge right">AFTER · Opus-Verified Living Map</span>
-            <div class="compare-divider" aria-hidden="true">
-              <div class="compare-handle">↔</div>
-            </div>
-            <label class="sr-only" for="compareRange">Before and after comparison position</label>
-            <input
-              id="compareRange"
-              class="compare-range"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              aria-label="Slide to compare before and after strategy map renders"
-            >
-          </div>
-          <div class="compare-caption">
-            <span><strong>Exact Camera Match:</strong> Paris basin, Rouen, Melun &amp; Orléans · Godot 4.3 Vulkan Forward+ (MSAA 4X + FXAA)</span>
-            <span><strong>Cold Opus Blind Gate:</strong> <code>VERDICT: PASS (0 BLOCKERS)</code> · 0 Fog-of-War Leaks</span>
           </div>
         </div>
 
@@ -207,13 +164,13 @@
               <video controls playsinline muted preload="metadata" poster="assets/video/summer-map-review.webp">
                 <source src="assets/video/summer-map-review.mp4" type="video/mp4">
               </video>
-              <figcaption><strong>Summer map-tour review.</strong> Seasonal camera tour from a map-reconstruction review, starting on the political map and moving into summer terrain. Tentative campaign UI remains visible. 1280×720, 38.4 s.</figcaption>
+              <figcaption><strong>Summer map-tour review.</strong> Seasonal camera tour from a map-reconstruction review, showing summer terrain, forests, and fields. Tentative campaign UI remains visible. 1280×720, 28.0 s.</figcaption>
             </figure>
             <figure class="review-demo-card">
               <video controls playsinline muted preload="metadata" poster="assets/video/winter-map-review.webp">
                 <source src="assets/video/winter-map-review.mp4" type="video/mp4">
               </video>
-              <figcaption><strong>Winter map-tour review.</strong> The matching winter tour from the same map-reconstruction review, recorded to compare seasonal ground cover against the summer pass. Tentative campaign UI remains visible. 1280×720, 38.3 s.</figcaption>
+              <figcaption><strong>Winter map-tour review.</strong> The matching winter tour from the same map-reconstruction review, recorded to compare seasonal ground cover against the summer pass. Tentative campaign UI remains visible. 1280×720, 28.0 s.</figcaption>
             </figure>
           </div>
         </div>
@@ -336,9 +293,9 @@
         <div class="section-header">
           <div>
             <span class="section-kicker">03 · Live WebGL GLB Inspector</span>
-            <h2 id="turntableHeading">Inspect Real Strategy-Map 3D Assets in Your Browser</h2>
+            <h2 id="turntableHeading">Inspect a Strategy-Map 3D Cathedral in Your Browser</h2>
             <p class="section-desc">
-              Every model below is an actual lightweight, plinthless, watertight <code>LOD0</code> GLB (<code>98–145 KiB</code> each, Cycles OPTIX baked albedo + packed ORM) straight from our Blender baking pipeline—drag to orbit 360° or toggle wireframe topology.
+              This is a lightweight, plinthless <code>LOD0</code> GLB (<code>144.5 KiB</code>, Cycles OPTIX baked albedo + packed ORM) from the Blender baking pipeline—drag to orbit 360° or toggle wireframe topology.
             </p>
           </div>
           <div class="filter-tabs">
@@ -358,7 +315,7 @@
 
           <div class="panel-card">
             <span style="display:block;font-family:var(--font-mono);font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold-primary);margin-bottom:0.65rem;">
-              Select Sample Strategy-Map Kit (6 GLBs · 785 KiB total)
+              Strategy-Map Landmark (1 GLB · 144.5 KiB)
             </span>
             <div class="model-list" id="modelList"></div>
           </div>
@@ -378,61 +335,31 @@
             </p>
           </div>
           <div class="filter-tabs" role="group" aria-label="Filter gallery by category">
-            <button type="button" class="btn btn-ghost is-active" data-filter="all" aria-pressed="true">All (18)</button>
-            <button type="button" class="btn btn-ghost" data-filter="map" aria-pressed="false">Living 3D Map (10)</button>
+            <button type="button" class="btn btn-ghost is-active" data-filter="all" aria-pressed="true">All (10)</button>
+            <button type="button" class="btn btn-ghost" data-filter="map" aria-pressed="false">Living 3D Map (4)</button>
             <button type="button" class="btn btn-ghost" data-filter="units" aria-pressed="false">510 Unit Variants (4)</button>
-            <button type="button" class="btn btn-ghost" data-filter="qa" aria-pressed="false">3D Asset QA Sheets (4)</button>
+            <button type="button" class="btn btn-ghost" data-filter="qa" aria-pressed="false">3D Asset QA Sheets (2)</button>
           </div>
         </div>
 
         <div class="gallery-grid">
           <!-- MAP SHOTS -->
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/03_paris_diorama_hero.webp" data-title="Paris &amp; Seine Diorama (ortho 4.5 · 7.50 ms / 133 FPS)" data-caption="Closest diorama zoom showing Notre-Dame &amp; 10-sided curtain walls, medieval strip-furlong fields, mossy Thomas-cluster groves, Seine river barges, linen-tilt merchant carriages, and paused royal retinue banners.">
-              <img src="./assets/media/03_paris_diorama_hero.webp" alt="Paris and Seine diorama close-up" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Living Map · ortho 4.5</span>
-              <h3>Paris &amp; Seine Diorama (133 FPS)</h3>
-              <p>3-layer walled capital, strip furlongs, Seine barges, road carriages &amp; field farmers.</p>
-            </div>
-          </article>
+
 
           <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/04_flanders_cogs_farmers.webp" data-title="Flanders Coast, Northern Cogs &amp; Field Farmers (ortho 5.0)" data-caption="Six Northern clinker Cogs trailing soft sea-foam V-wakes off Calais and Middelburg, walled Lille/Arras/Brussels/Cambrai, coastal polder grain, and seasonal farmer work-party vignettes.">
-              <img src="./assets/media/04_flanders_cogs_farmers.webp" alt="Flanders coast with Northern Cogs and farmers" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Living Map · ortho 5.0</span>
-              <h3>Flanders, Channel Cogs &amp; Farmers</h3>
-              <p>Aft sea-foam V-wakes, walled Flemish cloth burghs &amp; seasonal farmer vignettes.</p>
-            </div>
-          </article>
-
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/05_rhine_organic_forests.webp" data-title="Rhine Valley &amp; Vosges Organic Forests (ortho 10.0)" data-caption="Unified density-field D + Thomas mother-child clustered mossy woodland groves, dappled broken-edge woodland floors, 3-arch stone bridges, river barges, and regional Rhineland towns.">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/05_rhine_organic_forests.webp" data-title="Rhine Valley &amp; Vosges Organic Forests (ortho 10.0)" data-caption="Unified density-field D + Thomas mother-child clustered mossy woodland groves, dappled broken-edge woodland floors, 3-arch stone bridges, and regional Rhineland towns.">
               <img src="./assets/media/05_rhine_organic_forests.webp" alt="Rhine Valley organic forests and bridges" width="1600" height="933" loading="lazy">
             </button>
             <div class="shot-body">
               <span class="shot-tag">Living Map · ortho 10.0</span>
               <h3>Rhine Valley Organic Forests</h3>
-              <p>Zero-ball clustered mossy groves, dappled woodland floors &amp; river traffic.</p>
+              <p>Zero-ball clustered mossy groves, dappled woodland floors &amp; river valleys.</p>
             </div>
           </article>
 
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/06_venice_cochas_alps.webp" data-title="Venice, Po Valley &amp; Mediterranean Cochas (ortho 12.0)" data-caption="Snow-dusted Alpine passes descending into irrigated Po Valley strip fields, Northern Italian terracotta cities, and twin-lateen Mediterranean Cochas sailing coast-avoiding Adriatic and Ligurian lanes.">
-              <img src="./assets/media/06_venice_cochas_alps.webp" alt="Venice, Po Valley, Alps and Mediterranean lateen Cochas" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Living Map · ortho 12.0</span>
-              <h3>Venice, Alps &amp; Lateen Cochas</h3>
-              <p>Terracotta Po Valley cities paired with lateen-rigged Mediterranean trade ships.</p>
-            </div>
-          </article>
 
           <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/13_burgundy_autumn.webp" data-title="Burgundy &amp; Jura Autumn Harvest (ortho 6.0)" data-caption="Walled Dijon and Besançon surrounded by golden autumn harvest furlongs, mossy Jura slopes, Saône river barges, and harvest farmer vignettes.">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/13_burgundy_autumn.webp" data-title="Burgundy &amp; Jura Autumn Harvest (ortho 6.0)" data-caption="Walled Dijon and Besançon surrounded by golden autumn harvest furlongs, mossy Jura slopes, and harvest farmer vignettes.">
               <img src="./assets/media/13_burgundy_autumn.webp" alt="Burgundy and Jura in autumn harvest season" width="1600" height="933" loading="lazy">
             </button>
             <div class="shot-body">
@@ -442,16 +369,6 @@
             </div>
           </article>
 
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/08_caen_active_siege.webp" data-title="Caen Active Siege &amp; Paused Idle Animation (ortho 8.0)" data-caption="Active Normandy siege featuring the articulated 3-part Pack C2 counterweight trebuchet, striped medieval bell-tent camp, campfire embers, and coastal Cogs—with gentle idle motion while paused.">
-              <img src="./assets/media/08_caen_active_siege.webp" alt="Caen active siege with counterweight trebuchet and bell-tent camp" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Living Map · Active Siege</span>
-              <h3>Counterweight Trebuchet Siege Camp</h3>
-              <p>3-part articulated trebuchet, striped pavilions &amp; calm paused idle campfires.</p>
-            </div>
-          </article>
 
           <article class="shot-card" data-category="map">
             <button type="button" class="shot-trigger" data-full-src="./assets/media/07_granada_maghreb.webp" data-title="Granada, Strait of Gibraltar &amp; Maghreb (ortho 12.0)" data-caption="Regional Andalusian &amp; Maghreb kasbah architecture, olive groves, and date palms harmonized into arid Iberian/North African terrain via map_prop_grade.gdshaderinc.">
@@ -475,27 +392,7 @@
             </div>
           </article>
 
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/09_selection_orders.webp" data-title="Map Selection &amp; Order Visualization (ortho 14.0)" data-caption="Sub-texel gilt province selection double-rule, breathing ArmyRing, and road connectivity preserved intact over upgraded living terrain.">
-              <img src="./assets/media/09_selection_orders.webp" alt="Province selection gilt rule and order visuals over France" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Gameplay UX · Selection</span>
-              <h3>Gilt Selection &amp; Order Readability</h3>
-              <p>Crisp cartographic selection double-rule &amp; army ring over upgraded relief.</p>
-            </div>
-          </article>
 
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/01_europe_overview.webp" data-title="Continental Europe Overview (ortho 65.0 · 10.85 ms)" data-caption="Painted parchment-and-relief European overview preserved at 90+ FPS via an overview shader fast-path, with trade guide threads hidden in default Political mode.">
-              <img src="./assets/media/01_europe_overview.webp" alt="Full Western Europe strategic overview map" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Overview · 10.85 ms</span>
-              <h3>Painted European Strategic Overview</h3>
-              <p>Parchment relief texture preserved at 90+ FPS with clean decluttered seas.</p>
-            </div>
-          </article>
 
           <!-- UNIT VARIANTS -->
           <article class="shot-card" data-category="units">
@@ -565,27 +462,7 @@
             </div>
           </article>
 
-          <article class="shot-card" data-category="qa">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/qa_pack_c1_traffic.webp" data-title="Pack C1 QA — Living World Ships, Barges, Carriages &amp; Farmers" data-caption="Northern Cog, Med lateen Cocha, river chaland barge, horse-drawn merchant carriage, and 3 seasonal farmer vignettes with binary-verified vertex-color sway weights (11 GLBs = 994 KiB).">
-              <img src="./assets/media/qa_pack_c1_traffic.webp" alt="Pack C1 QA sheet showing ships, river barge, carriage, and seasonal farmers" width="1600" height="1036" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Asset Pipeline · Pack C1</span>
-              <h3>Ships, Barges, Carriages &amp; Farmers</h3>
-              <p>11 watertight living-world GLBs (994 KiB) with GPU sway vertex gradients.</p>
-            </div>
-          </article>
 
-          <article class="shot-card" data-category="qa">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/qa_pack_c2_siege.webp" data-title="Pack C2 QA — Watchtower, Siege Camp, Wagon &amp; Articulated Trebuchet" data-caption="Border watchtower, striped pavilion siege camp, baggage wagon, and 3-part articulated counterweight trebuchet verified at cocked (-0.78 rad) and release (+0.68 rad) poses (14 GLBs = 962 KiB).">
-              <img src="./assets/media/qa_pack_c2_siege.webp" alt="Pack C2 QA sheet showing watchtower, siege camp, wagon, and trebuchet poses" width="1600" height="1519" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Asset Pipeline · Pack C2</span>
-              <h3>Fortifications &amp; Articulated Trebuchet</h3>
-              <p>14 military/siege GLBs (962 KiB) with verified cocked &amp; release rig pivots.</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -846,7 +723,7 @@
           <article class="arch-card">
             <h3>3. Binary glTF &amp; VRAM Budget Gate</h3>
             <p>
-              Zero-dependency Python validator that reads binary <code>.glb</code> files and enforces triangle limits, total file-size limits, and ground-origin tolerance. It can be run on the six GLB models used by the turntable; texture memory and mesh closure are reviewed separately on the art QA sheets.
+              Zero-dependency Python validator that reads binary <code>.glb</code> files and enforces triangle limits, total file-size limits, and ground-origin tolerance. It can be run on the cathedral GLB model used by the turntable; texture memory and mesh closure are reviewed separately on the art QA sheets.
             </p>
             <a class="arch-code-link" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase/blob/main/open-tooling/gltf_budget_audit.py" target="_blank" rel="noopener noreferrer">
               open-tooling/gltf_budget_audit.py ↗
@@ -951,26 +828,11 @@
         <p class="section-desc">
           No early capture could be tied to a Kimi session, so none is labeled as Kimi work. No verified gameplay capture from the sector builds after G80 was available here. The last frame is the G80 candidate, and the 30 December handover found that G80 had not visibly rebuilt Caen's layout.
         </p>
-        <div class="arch-grid reveal-on-scroll" style="margin-top:1.25rem;">
-          <figure class="arch-card">
-            <img src="./assets/media/progression/01_early_political_campaign.webp" alt="Early political 3D campaign map from the October 2026 baseline" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
-            <h3>Early political campaign map</h3>
-            <p>1 October 2026 baseline. Flat province colours and city labels. Not a Kimi capture.</p>
-          </figure>
-          <figure class="arch-card">
-            <img src="./assets/media/progression/02_paris_before_ball_trees.webp" alt="Earlier Paris map with spherical tree clusters" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
-            <h3>Before the realistic rebuild</h3>
-            <p>Earlier Paris view, with spherical tree clusters and little readable farmland.</p>
-          </figure>
+        <div class="arch-grid progression-grid reveal-on-scroll" style="margin-top:1.25rem;">
           <figure class="arch-card">
             <img src="./assets/media/progression/03_g_reference_reach.webp" alt="Approved G reference view of a walled river city and cultivated fields" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
             <h3>Approved G visual target</h3>
             <p>A reference view, not a later candidate build: walls, bridge, quay, and cultivated fields.</p>
-          </figure>
-          <figure class="arch-card">
-            <img src="./assets/media/progression/04_paris_later_fields.webp" alt="Later Paris diorama with field parcels" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
-            <h3>Later Paris diorama</h3>
-            <p>Later Paris view already in this showcase, with field parcels. Not labeled as G80 or a sector build.</p>
           </figure>
           <figure class="arch-card">
             <img src="./assets/media/progression/05_caen_g80_candidate.webp" alt="G80 candidate gameplay capture of Caen" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
