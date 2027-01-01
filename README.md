@@ -51,11 +51,11 @@ More captures are in [`assets/media/`](./assets/media/) and the [live gallery](h
 
 ### Interactive 3D model
 
-The [WebGL turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) ([`demo/turntable-3d.js`](./demo/turntable-3d.js)) loads lazily with Three.js and lets you orbit one plinth-free strategy-map model or inspect its wireframe. The file is **144.5 KiB**.
+The [WebGL turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) ([`demo/turntable-3d.js`](./demo/turntable-3d.js)) loads lazily with Three.js and lets you orbit one later hero unit model or inspect its wireframe. The file is **1.64 MiB** (1,723,884 bytes).
 
 | Model | Triangles |
 |---|---:|
-| [Gothic cathedral spire](./assets/models/cathedral_gothic_spire_lod0.glb) | 1,119 |
+| [English longbowman, 31 Dec 2026 hero LOD0](./assets/models/en_longbow_hero_lod0.glb) | 18,631 |
 
 The live site also includes a [separate, simplified browser sandbox](./demo/sandbox-1328.js) with a handful of illustrative provinces.
 

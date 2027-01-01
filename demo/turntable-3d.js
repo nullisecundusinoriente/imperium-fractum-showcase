@@ -5,12 +5,12 @@
 
 const SAMPLE_MODELS = [
   {
-    id: "cathedral",
-    name: "Northern Gothic Cathedral Spire",
-    file: "./assets/models/cathedral_gothic_spire_lod0.glb",
-    meta: "1,119 tris · 144.5 KiB · Watertight regional landmark kit",
-    note: "Anchors top-tier northern urban seats inside terrain-hugging curtain walls.",
-    scaleTarget: 2.2,
+    id: "longbow",
+    name: "English Longbowman",
+    file: "./assets/models/en_longbow_hero_lod0.glb",
+    meta: "18,631 tris · 1.64 MiB · 31 Dec 2026 hero LOD0",
+    note: "Later hero mesh with the longbow, shown with its albedo, ORM, and normal maps packed for the browser.",
+    scaleTarget: 2.05,
   },
 ];
 
@@ -79,7 +79,7 @@ export function initTurntable3D() {
       const scene = new THREE.Scene();
 
       const camera = new THREE.PerspectiveCamera(36, 16 / 10, 0.05, 50);
-      camera.position.set(2.8, 2.05, 3.15);
+      camera.position.set(2.7, 1.9, 3.7);
 
       const controls = new OrbitControls(camera, canvas);
       controls.enableDamping = true;
@@ -87,7 +87,7 @@ export function initTurntable3D() {
       controls.minDistance = 1.3;
       controls.maxDistance = 7.2;
       controls.maxPolarAngle = Math.PI * 0.49;
-      controls.target.set(0, 0.52, 0);
+      controls.target.set(0, 1.02, 0);
 
       // Golden-hour parchment lighting rig matching strategy map atmosphere
       const hemi = new THREE.HemisphereLight(0xfff1d6, 0x2d3544, 1.05);
