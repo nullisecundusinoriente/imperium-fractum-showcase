@@ -163,12 +163,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initTurntable3D();
 });
 
-/* ---------- Soundtrack: play only one track at a time ---------- */
-const soundtrackPlayers = Array.from(document.querySelectorAll("#soundtrack audio"));
-for (const player of soundtrackPlayers) {
-  player.addEventListener("play", () => {
-    for (const other of soundtrackPlayers) {
-      if (other !== player) other.pause();
-    }
+/* ---------- Audio: play only one track at a time across the page ---------- */
+document.addEventListener("play", (event) => {
+  const player = event.target;
+  if (!(player instanceof HTMLAudioElement)) return;
+  document.querySelectorAll("audio").forEach((other) => {
+    if (other !== player && !other.paused) other.pause();
   });
-}
+}, true);

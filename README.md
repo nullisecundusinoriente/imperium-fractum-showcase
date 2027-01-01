@@ -1,6 +1,6 @@
 # Imperium Fractum — Engineering Showcase & Open Browser Demo
 
-**▶ [Open the live interactive demo](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/)** · [WebGL 3D turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) · [Listen to the soundtrack](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
+**▶ [Open the live interactive demo](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/)** · [WebGL 3D turntable](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#turntable) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
 
 **Imperium Fractum** is an independent historical grand-strategy and real-time medieval warfare game set in 1328, built in **Godot 4.3 (Vulkan Forward+)** with Blender Cycles OPTIX for 3D asset baking. This repository shows how **Grok Build** and several AI models were used to build the game, and how independent verification keeps that output reliable.
 
@@ -56,17 +56,6 @@ The [WebGL turntable](https://nullisecundusinoriente.github.io/imperium-fractum-
 | [Gothic cathedral spire](./assets/models/cathedral_gothic_spire_lod0.glb) | 1,119 |
 
 The live site also includes a [separate, simplified browser sandbox](./demo/sandbox-1328.js) with a handful of illustrative provinces.
-
-### Soundtrack samples
-
-Listen in the browser on the [live soundtrack page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack). These are the complete in-game procedural tracks, converted to MP3 for the web (6.8 MB total).
-
-| Track | Mood | Length |
-|---|---|---|
-| [Peace in France](./assets/audio/ambient_peace_valois.mp3) | Courtly Dorian and Mixolydian music with lute, harp, vielle, and flute | 2:30 |
-| [Winter Crisis](./assets/audio/ambient_crisis_plague.mp3) | Slow Phrygian lament with drone, bell, wooden flute, and bowed strings | 2:09 |
-| [War Drums](./assets/audio/ambient_war_drums.mp3) | Martial campaign music | 2:17 |
-| [Tactical Battle](./assets/audio/battle_tactical_clash.mp3) | Battlefield score | 2:27 |
 
 ## Architecture and Working Pipeline
 
@@ -129,13 +118,37 @@ Roles changed over the course of development, but the principle stayed the same:
 
 For 3D content, the general flow is to gather historical references, prepare concept images, generate or model the geometry, refine and bake it in Blender, and then capture the result in Godot. A representative asset is taken through the whole chain before the same process is applied to a larger batch. If a reviewer finds a problem, the next revision is checked against the actual corrected result.
 
-## Music Generation Methodology
+<a id="music-generation-methodology"></a>
+<a id="audio-and-historical-phonetic-evolution-1-november--15-december"></a>
 
-The soundtrack was developed in two ways.
+## Audio & Phonetic Evolution
 
-**Procedural soundtrack — the four tracks included here.** The 7 November first version used the generator's built-in `ars_nova_baseline_v1` score profile and synthesized three short mono loops in Python. The script could ask Gemini for score parameters, but the saved first profile is that built-in baseline, not a Gemini-written score. The longer tracks in this showcase were produced by a later Python composition and synthesis pipeline using NumPy and SciPy. It composes 14th-century-inspired modal polyphony and synthesizes the instruments directly: plucked strings use Karplus–Strong synthesis, alongside modeled bowed strings, wooden flute, organ, brass, bells, and drums. Small timing variations and stereo hall reverb make the result less mechanical. The output is mastered as 44.1 kHz stereo Ogg Vorbis loops, with checks for levels and continuity at loop boundaries, followed by independent audio tests.
+These comparison samples trace the music from 1 November to 15 December 2026. Listen in the browser on the [live showcase](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack). None of these clips is presented as the final soundtrack, and the later sung candidates were not recorded as a wholesale replacement for the November procedural tracks still in the game.
 
-**Later generative vocal music.** Claude coordinated a separate experiment with **Google Lyria 3.5** aimed at regionally distinct sung music. The first pilot sounded pleasant but historically inaccurate, so the process was revised:
+| Stage | Clip | Length | What to listen for |
+|---|---|---|---|
+| 1. Nov 7 — Procedural baseline | [MP3](./assets/audio/evolution/01_early_peace_loop_7nov.mp3) | 0:12 | Rough **before** clip: a short mono procedural peace loop synthesized in Python with NumPy and SciPy from the built-in `ars_nova_baseline_v1` profile. An early prototype, not the final soundtrack. |
+| 2. Dec 11–12 — Lyria phonetic failure | [MP3](./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3) | 2:00 | Lyria 3.5 take `E1_1`. The instruments sound like period instruments, but the Middle English lyrics are sung with modern vowels. Blind pronunciation check: **0/8** target words. |
+| 3. Dec 12 — Flemish-carrier respelling | [MP3](./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3) | 2:02 | Take `NLc_2`. The same Middle English lyrics were respelled using Flemish/Dutch orthography, while the original text was kept for display. Blind pronunciation check: **7/8** target words. |
+| 4. Dec 13–15 — Mastered title candidate | [MP3](./assets/audio/evolution/04_title_mastered.mp3) | 0:49 | `title_v1`, edited and mastered from a clean passage of a hybrid Latin take with a covered, straight-tone medieval vocal and period instruments. |
+
+### Development timeline
+
+| When | What was produced | What the listening found |
+|---|---|---|
+| 1 November | Runtime battlefield cues, synthesized in memory. Sound effects, not music. | The game still had almost no soundtrack. |
+| 7 November | Three short 16-bit mono 22,050 Hz WAV loops from the built-in `ars_nova_baseline_v1` profile, synthesized in Python with NumPy and SciPy. | Rough prototype loops. The generator could request score parameters from Gemini, but this saved profile was its built-in default. |
+| 8 November | A separate shortlist of existing CC0 tracks. | Not a generated score, and not a listening-approved final. |
+| 20 November | Four longer 44.1 kHz stereo procedural tracks with modeled instruments, modal polyphony, timing variations, and hall reverb. | These cleared a demo bar, but a later blind machine listener described them as MIDI-like and called the peace loop point jarring. These full-length tracks are not included in this showcase. |
+| 11 December | Six Lyria tracks from one-sentence prompts. | Pleasant, but historically wrong: modern flute and harpsichord, a film-score opening, late-Renaissance or Baroque colour, and one wrong scale. |
+| 11–12 December | Researched prompts, then newly written period-language lyrics. Existing medieval poems were refused by the recitation filter. | Most instrumental attempts still came back Baroque, modern, or cinematic. One Middle High German sung take scored well; repeating the same prompt failed, so several takes were screened blind. |
+| 12 December | Cross-language phonetic carrier spellings. | Lyria followed spelling more than pronunciation instructions. Middle English had been sung with modern, post-Great Vowel Shift vowels. |
+| 12–13 December | Covered straight-tone voice, solo-singer framing, hybrid carrier spellings, blind review, and mastered title candidates. | A previously approved Old French take was later heard as too modern and withdrawn. Automated reviews rejected 20 of 23 clips, including both human keepers, so machine listeners were made advisory. |
+| 13–15 December | Further regional takes, then local score-locked harp and recorder performances. | Text prompts invented melodies. Score-locked rendering produced 56 pieces across 28 categories, two timbres each. Remaining unfinished drafts were put on hold on 15 December. |
+
+### Generative vocal workflow
+
+Claude coordinated the sung-music experiments with **Google Lyria 3.5**, aiming for regionally distinct music. After the historically inaccurate first pilot, the workflow became:
 
 1. Research the region, period, language, and instrumentation, and write new lyrics in a period language.
 2. Adapt the spelling of those lyrics so the music model would pronounce them closer to the historical target, while keeping the original text for display.
@@ -143,29 +156,9 @@ The soundtrack was developed in two ways.
 4. Run pronunciation checks, then have **Antigravity** and **Astra** listen independently to neutrally labeled audio.
 5. Make the final decision by human listening, and master only approved takes for the game.
 
-Later experiments continued with Gemini, using the same anonymous listening comparisons. The later generative tracks are compared in the evolution section below. They are not part of the four in-game procedural samples.
-
-
-
-## Audio and Historical-Phonetic Evolution (1 November – 15 December)
-
-The soundtrack moved from short procedural loops to longer procedural scores, then to sung regional experiments. The useful record is the failure and the correction, not a claim that every later take was shipped. The four procedural tracks already on this page remain the in-game November soundtrack. The later sung candidates were selected one by one and were not recorded as a wholesale replacement of those four tracks.
-
-| When | What was produced | What the listening found |
-|---|---|---|
-| 1 November | Runtime battlefield cues, synthesized in memory. Sound effects, not music. | The game still had almost no soundtrack. |
-| 7 November | Three 16-bit mono 22,050 Hz WAV loops, about 11–13 seconds, from the built-in `ars_nova_baseline_v1` profile. | Short prototype loops. |
-| 8 November | A separate shortlist of existing CC0 tracks. | Not a generated score, and not a listening-approved final. |
-| 20 November | Four longer 44.1 kHz stereo procedural tracks, including a plague/crisis cue. | Cleared a demo bar. A later blind machine listener still described these as MIDI-like, and called the peace loop point jarring. |
-| 11 December | Six Lyria tracks from one-sentence prompts. | Pleasant, but historically wrong: modern flute and harpsichord, a film-score opening, late-Renaissance or Baroque colour, and one wrong scale. |
-| 11–12 December | Researched prompts, then newly written period-language lyrics. Existing medieval poems were refused by the recitation filter. | Most instrumental attempts still came back Baroque, modern, or cinematic. One Middle High German sung take scored well; repeating the same prompt failed, so several takes were screened blind. |
-| 12 December | Cross-language phonetic carrier spellings. | Lyria followed spelling more than pronunciation instructions. Middle English was sung with modern, post-Great Vowel Shift vowels. |
-| 12–13 December | Covered straight-tone voice, solo-singer framing, hybrid carrier spellings, blind review. | A previously approved Old French take was later heard as too modern and withdrawn. Automated reviews rejected 20 of 23 clips, including both human keepers, so machine listeners were made advisory. |
-| 13–15 December | Further regional takes, then local score-locked harp and recorder performances. | Text prompts invented melodies. Score-locked rendering produced 56 pieces across 28 categories, two timbres each. Remaining unfinished drafts were put on hold on 15 December. |
-
 ### Phonetic carriers
 
-The English song was first heard as modern English. A respelling in English letters improved some target words, but *bright* and *night* stayed only half right. The later proposal was to spell Middle English the way a Dutch or Flemish reader would pronounce it, because that spelling still carries sounds English lost in the Great Vowel Shift.
+An English-letter respelling improved some target words, but *bright* and *night* stayed only half right. The later proposal was to spell Middle English the way a Dutch or Flemish reader would pronounce it, because that spelling still carries sounds English lost in the Great Vowel Shift.
 
 Blind scoring of eight target words, by two listeners:
 
@@ -177,18 +170,7 @@ Blind scoring of eight target words, by two listeners:
 | Flemish spelling | 6/8 | 7/8 |
 | German spelling | 7/8 | 6/8 |
 
-The Flemish take 2 was the one kept as the English template. Hybrid carriers were used later, including a Flemish base with German `ü` and German `g` for a Latin text. A solo documentary framing helped some Latin chant and caused narration or extra voices elsewhere, so the instruction became one singer alone. The voice target was a straight-tone, covered chant voice, not a modern vibrato and not a later operatic cover.
-
-### Listening samples
-
-These are comparison clips, compressed to MP3 for the page. They are not presented as the shipped game soundtrack.
-
-| Sample | File | What it is |
-|---|---|---|
-| 7 November baseline | [early peace loop](./assets/audio/evolution/01_early_peace_loop_7nov.mp3) | The short mono procedural peace loop, 12.6 seconds. |
-| Failed pronunciation | [English Lyria take](./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3) | `E1_1`, recorded as a failed pronunciation check. |
-| Flemish-carrier keeper | [English keeper](./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3) | `NLc_2`, the Flemish-spelling English take kept as the template. |
-| Mastered title | [title candidate](./assets/audio/evolution/04_title_mastered.mp3) | `title_v1`, a 49-second mastered title candidate cut from a hybrid Latin take. |
+The Flemish take 2 was kept as the English template. Hybrid carriers were used later, including a Flemish base with German `ü` and German `g` for a Latin text. A solo documentary framing helped some Latin chant and caused narration or extra voices elsewhere, so the instruction became one singer alone. The voice target was a straight-tone, covered chant voice, without modern vibrato or operatic delivery.
 
 ## 3D Asset Generation, Repair, and Baking Pipeline
 
@@ -316,7 +298,7 @@ These results were recorded for the December 2026 captures in this showcase:
 |---|---|
 | [`index.html`](./index.html), [`styles.css`](./styles.css), [`app.js`](./app.js) | Static showcase site with video recordings, filterable gallery, lightbox, and audio players |
 | [`demo/`](./demo/) | WebGL turntable and standalone browser sandbox |
-| [`assets/`](./assets/) | Compressed WebP renders, one sample GLB model, and four procedural MP3 music tracks and evolution comparison clips |
+| [`assets/`](./assets/) | Compressed WebP renders, one sample GLB model, and four audio evolution comparison clips |
 | [`open-tooling/`](./open-tooling/) | Standalone Python verification tools |
 | [`site-config.js`](./site-config.js) | Optional links for a showcase video and X profile |
 

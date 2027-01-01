@@ -36,8 +36,7 @@
         <li><a href="#sandbox">1328 Sandbox</a></li>
         <li><a href="#turntable">3D Turntable</a></li>
         <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
-        <li class="nav-hide-sm"><a href="#soundtrack">Soundtrack</a></li>
-        <li class="nav-hide-sm"><a href="#audio-evolution">Audio Evolution</a></li>
+        <li class="nav-hide-sm"><a href="#soundtrack">Audio Evolution</a></li>
         <li class="nav-hide-sm"><a href="#architecture">Grok Build &amp; Open Tooling</a></li>
         <li class="nav-hide-sm"><a href="#map-methodology">Map Method</a></li>
         <li>
@@ -467,120 +466,86 @@
       </div>
     </section>
 
-    <!-- ==================== SOUNDTRACK ==================== -->
+    <!-- ==================== AUDIO & PHONETIC EVOLUTION ==================== -->
     <section class="section" id="soundtrack" aria-labelledby="soundtrackHeading">
+      <span id="audio-evolution" class="audio-anchor" aria-hidden="true"></span>
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">05 · Procedural Soundtrack</span>
-            <h2 id="soundtrackHeading">Listen to the Medieval Soundtrack</h2>
+            <span class="section-kicker">05 · Audio &amp; Phonetic Evolution</span>
+            <h2 id="soundtrackHeading">From Synthetic Loops to Historical Sung Music</h2>
             <p class="section-desc">
-              Four complete in-game tracks, composed and synthesized procedurally in Python with modeled medieval instruments and stereo hall reverb. See the
-              <a href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase#music-generation-methodology" target="_blank" rel="noopener noreferrer">music generation methodology</a>.
+              Four comparison clips from November and December 2026, in listening order. The first is the rough procedural baseline; the December recordings are experimental candidates, not the final soundtrack.
             </p>
           </div>
         </div>
-        <div class="arch-grid">
-          <article class="arch-card">
-            <h3>Peace in France</h3>
-            <p>Courtly music · 2:30</p>
-            <audio controls preload="none" aria-label="Peace in France" style="width:100%;">
-              <source src="./assets/audio/ambient_peace_valois.mp3" type="audio/mpeg">
-              <a href="./assets/audio/ambient_peace_valois.mp3">Download Peace in France (MP3)</a>
-            </audio>
-          </article>
-          <article class="arch-card">
-            <h3>Winter Crisis</h3>
-            <p>Slow lament · 2:09</p>
-            <audio controls preload="none" aria-label="Winter Crisis" style="width:100%;">
-              <source src="./assets/audio/ambient_crisis_plague.mp3" type="audio/mpeg">
-              <a href="./assets/audio/ambient_crisis_plague.mp3">Download Winter Crisis (MP3)</a>
-            </audio>
-          </article>
-          <article class="arch-card">
-            <h3>War Drums</h3>
-            <p>Campaign music · 2:17</p>
-            <audio controls preload="none" aria-label="War Drums" style="width:100%;">
-              <source src="./assets/audio/ambient_war_drums.mp3" type="audio/mpeg">
-              <a href="./assets/audio/ambient_war_drums.mp3">Download War Drums (MP3)</a>
-            </audio>
-          </article>
-          <article class="arch-card">
-            <h3>Tactical Battle</h3>
-            <p>Battlefield music · 2:27</p>
-            <audio controls preload="none" aria-label="Tactical Battle" style="width:100%;">
-              <source src="./assets/audio/battle_tactical_clash.mp3" type="audio/mpeg">
-              <a href="./assets/audio/battle_tactical_clash.mp3">Download Tactical Battle (MP3)</a>
-            </audio>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="section" id="audio-evolution" aria-labelledby="audioEvoHeading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">05b · Audio Evolution</span>
-            <h2 id="audioEvoHeading">Audio and Historical-Phonetic Evolution</h2>
-            <p class="section-desc">
-              From 1 November to 15 December the soundtrack moved from short procedural loops to longer procedural scores, then to sung regional experiments. These clips are comparison samples, not a claim that the later sung candidates replaced the four in-game tracks.
-            </p>
-          </div>
-        </div>
-        <div class="arch-grid">
-          <article class="arch-card">
-            <h3>7 November baseline</h3>
-            <p>Short mono procedural peace loop, from the built-in <code>ars_nova_baseline_v1</code> profile. About 13 seconds.</p>
-            <audio controls preload="none" aria-label="7 November early peace loop" style="width:100%;">
+        <ol class="audio-stages">
+          <li class="arch-card audio-stage">
+            <div class="audio-stage-meta"><span>1 · Nov 7</span><span>0:12</span></div>
+            <h3>Procedural baseline</h3>
+            <p>Rough <strong>before</strong> clip: a short mono peace loop synthesized raw in Python with NumPy and SciPy from the built-in <code>ars_nova_baseline_v1</code> profile. This is an early prototype, not the final soundtrack.</p>
+            <audio controls preload="none" aria-label="Procedural baseline">
               <source src="./assets/audio/evolution/01_early_peace_loop_7nov.mp3" type="audio/mpeg">
-              <a href="./assets/audio/evolution/01_early_peace_loop_7nov.mp3">Download early peace loop</a>
+              <a href="./assets/audio/evolution/01_early_peace_loop_7nov.mp3">Download Procedural baseline (MP3)</a>
             </audio>
-          </article>
-          <article class="arch-card">
-            <h3>Failed pronunciation check</h3>
-            <p>English Lyria take <code>E1_1</code>, recorded as a failed pronunciation check. Middle English was being sung with modern vowels.</p>
-            <audio controls preload="none" aria-label="English Lyria take that failed pronunciation" style="width:100%;">
+          </li>
+          <li class="arch-card audio-stage">
+            <div class="audio-stage-meta"><span>2 · Dec 11–12</span><span>2:00</span></div>
+            <h3>Lyria phonetic failure</h3>
+            <p>Lyria 3.5 take <code>E1_1</code>. The instruments sound like period instruments, but the Middle English lyrics are sung with modern vowels. Blind pronunciation check: <strong>0/8</strong> target words.</p>
+            <audio controls preload="none" aria-label="Lyria phonetic failure">
               <source src="./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3" type="audio/mpeg">
-              <a href="./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3">Download failed pronunciation take</a>
+              <a href="./assets/audio/evolution/02_lyria_english_failed_pronunciation.mp3">Download Lyria phonetic failure (MP3)</a>
             </audio>
-          </article>
-          <article class="arch-card">
-            <h3>Flemish-carrier English keeper</h3>
-            <p><code>NLc_2</code>, the Flemish-spelling English take kept as the template after blind scoring rose from 0/8 to 7/8.</p>
-            <audio controls preload="none" aria-label="Flemish carrier English keeper" style="width:100%;">
+          </li>
+          <li class="arch-card audio-stage">
+            <div class="audio-stage-meta"><span>3 · Dec 12</span><span>2:02</span></div>
+            <h3>Flemish-carrier respelling</h3>
+            <p>Take <code>NLc_2</code>. The same Middle English lyrics were respelled using Flemish/Dutch orthography, while the original text was kept for display. Blind pronunciation check: <strong>7/8</strong> target words.</p>
+            <audio controls preload="none" aria-label="Flemish-carrier respelling">
               <source src="./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3" type="audio/mpeg">
-              <a href="./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3">Download Flemish-carrier keeper</a>
+              <a href="./assets/audio/evolution/03_flemish_carrier_english_keeper.mp3">Download Flemish-carrier respelling (MP3)</a>
             </audio>
-          </article>
-          <article class="arch-card">
+          </li>
+          <li class="arch-card audio-stage">
+            <div class="audio-stage-meta"><span>4 · Dec 13–15</span><span>0:49</span></div>
             <h3>Mastered title candidate</h3>
-            <p><code>title_v1</code>, a 49-second mastered title candidate cut from a hybrid Latin take.</p>
-            <audio controls preload="none" aria-label="Mastered title candidate" style="width:100%;">
+            <p><code>title_v1</code>, edited and mastered from a clean passage of a hybrid Latin take. The vocal uses a covered, straight-tone medieval chant style without modern vibrato, alongside the period instruments. This is a candidate, not a recorded replacement for the in-game soundtrack.</p>
+            <audio controls preload="none" aria-label="Mastered title candidate">
               <source src="./assets/audio/evolution/04_title_mastered.mp3" type="audio/mpeg">
-              <a href="./assets/audio/evolution/04_title_mastered.mp3">Download mastered title candidate</a>
+              <a href="./assets/audio/evolution/04_title_mastered.mp3">Download Mastered title candidate (MP3)</a>
             </audio>
-          </article>
+          </li>
+        </ol>
+        <div class="audio-review">
+          <div>
+            <h3>Controlling pronunciation through spelling</h3>
+            <p>
+              Lyria followed spelling more closely than written pronunciation instructions. An English-letter respelling improved some words, but <em>bright</em> and <em>night</em> remained only partly right. Dutch and Flemish spellings still distinguish sounds that English lost in the Great Vowel Shift. Holding the voice constant as a covered straight-tone chant made the spelling tests comparable.
+            </p>
+            <p>
+              Later candidates combined carriers, such as Flemish spelling with German <code>ü</code> and <code>g</code> for Latin. Automated reviews rejected 20 of 23 clips, including both takes kept by ear, so those reviews became advisory and human listening made the final decision.
+            </p>
+            <p>
+              <a href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase#audio--phonetic-evolution" target="_blank" rel="noopener noreferrer">Read the full audio development notes ↗</a>
+            </p>
+          </div>
+          <div class="bench-table-wrap audio-score-table">
+            <table class="bench-table">
+              <caption class="audio-table-caption">Blind Middle English pronunciation scores (target words)</caption>
+              <thead>
+                <tr><th scope="col">Spelling</th><th scope="col">Take 1</th><th scope="col">Take 2</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Original English take</td><td>0/8</td><td>—</td></tr>
+                <tr><td>English-letter respelling, covered voice</td><td>3/8</td><td>4/8</td></tr>
+                <tr><td>Netherlands Dutch spelling</td><td>3/8</td><td>4/8</td></tr>
+                <tr class="audio-kept"><td>Flemish spelling</td><td>6/8</td><td>7/8</td></tr>
+                <tr><td>German spelling</td><td>7/8</td><td>6/8</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="bench-table-wrap" style="margin-top:1.25rem;">
-          <table class="bench-table">
-            <caption class="sr-only">Blind pronunciation scores for Middle English carrier spellings</caption>
-            <thead>
-              <tr><th scope="col">Spelling</th><th scope="col">Take 1</th><th scope="col">Take 2</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Original English take</td><td>0/8</td><td>—</td></tr>
-              <tr><td>English-letter respelling, covered voice</td><td>3/8</td><td>4/8</td></tr>
-              <tr><td>Netherlands Dutch spelling</td><td>3/8</td><td>4/8</td></tr>
-              <tr><td>Flemish spelling</td><td>6/8</td><td>7/8</td></tr>
-              <tr><td>German spelling</td><td>7/8</td><td>6/8</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="section-desc" style="margin-top:1rem;">
-          Lyria followed spelling more than pronunciation instructions. A covered straight-tone chant voice was fixed so spelling could be compared. Automated reviews rejected 20 of 23 clips, including both takes kept by ear, so machine listeners were made advisory. On 15 December, local score-locked harp and recorder rendering produced 56 pieces across 28 categories.
-        </p>
       </div>
     </section>
 
@@ -588,7 +553,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">05c · 3D Pipeline</span>
+            <span class="section-kicker">05b · 3D Pipeline</span>
             <h2 id="assetPipeHeading">3D Asset Generation, Repair, and Baking Pipeline</h2>
             <p class="section-desc">
               Historical reference and concept images, then mesh generation, close-up repair, Blender baking, and budget checks. A delivered file is not treated as visually approved.
@@ -630,7 +595,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">05d · Evaluation</span>
+            <span class="section-kicker">05c · Evaluation</span>
             <h2 id="evalHeading">Evaluation Findings from Production-Scale Work</h2>
             <p class="section-desc">Map, model, and music work used the same checks: matched or blind comparison, a separate reviewer, and a recorded source for each rule.</p>
           </div>
@@ -660,7 +625,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">05e · Verification</span>
+            <span class="section-kicker">05d · Verification</span>
             <h2 id="verificationHeading">Verification Engineering &amp; Anti-Hallucination Guardrails</h2>
             <p class="section-desc">Generated content can look plausible and still break a saved campaign, introduce a later institution into 1328, or change the outcome of the simulation. The checks themselves are also audited, because a green exit code can hide a skip.</p>
           </div>

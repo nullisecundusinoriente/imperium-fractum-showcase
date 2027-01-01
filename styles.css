@@ -1189,3 +1189,60 @@ dialog.lightbox-dialog[open]:where(:not([data-closing]))::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- Unified Audio & Phonetic Evolution ---------- */
+#soundtrack { position: relative; }
+.audio-anchor { position: absolute; top: 0; left: 0; }
+.audio-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.audio-stage { min-width: 0; line-height: 1.55; }
+.audio-stage-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--gold-primary);
+}
+.audio-stage audio {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+}
+.audio-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.audio-review h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--gold-bright);
+}
+.audio-review p {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+.audio-score-table { margin-top: 0; }
+.audio-table-caption {
+  caption-side: top;
+  padding: 0.8rem 0.95rem;
+  text-align: left;
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+}
+.audio-kept td { color: var(--gold-bright); background: rgba(212, 168, 83, 0.08); }
+@media (max-width: 860px) {
+  .audio-stages, .audio-review { grid-template-columns: minmax(0, 1fr); }
+}
