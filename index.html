@@ -717,6 +717,16 @@
             <p>Battle animation is baked into vertex animation textures. The documented VAT2 bake covers 102 units, 20 clips and 348 frames. The public glTF audit checks triangles, file size, and ground origin. Watertightness and texture memory are reviewed separately on the QA sheets.</p>
           </article>
         </div>
+        <div style="margin-top:1.5rem;">
+          <h3>3D Motion-Correction &amp; Biomechanical Animation Loop</h3>
+          <p class="section-desc">In December 2026, combat animations were revised through short cycles grounded in Fiore's fencing treatise and historical European martial arts.</p>
+          <ol class="section-desc" style="padding-left:1.4rem;">
+            <li><strong>Generate.</strong> Build an initial 3D pose or animation for shield-and-spear, archer, and crossbow units.</li>
+            <li style="margin-top:0.5rem;"><strong>Critique.</strong> Check joint orientation, reach, and contact between the body and its equipment, including from another camera angle. One crossbow pose had the wrist facing the wrong direction. A forearm correction first asked for a slight forward move, then specified 20 cm forward for the right forearm. Other reviews found wrists and elbows twisted beyond a possible range, and guards that hit the chest. When a resting pose looked wrong at first, a second angle showed that the crossbow did touch the shoulder, so only the hand positions changed.</li>
+            <li style="margin-top:0.5rem;"><strong>Correct and bake.</strong> Apply a targeted correction to the rig or animation in Blender, re-render, and inspect the corrected motion from several angles. Repeat until the motion is physically plausible, then bake the approved animation into runtime vertex animation textures (VAT2, 20 clips and 348 frames).</li>
+          </ol>
+          <p class="section-desc">A single view can make contact look wrong or hide an impossible joint. Checking several views before baking keeps a local error from being repeated across every baked frame and every unit that uses the animation.</p>
+        </div>
         <figure style="margin-top:1.25rem;">
           <img src="./assets/media/14_tree_lod_strip.webp" alt="Forest level-of-detail strip" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
           <figcaption>Forest level-of-detail strip: close branch cards, mid-distance impostors, and a distant canopy.</figcaption>

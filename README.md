@@ -215,6 +215,16 @@ flowchart LR
 
 **Baking and budgets.** Animation for the battle units is baked into vertex animation textures, with LOD meshes, so many instances can read precomputed poses. The documented VAT2 bake covers 102 units, 20 clips and 348 frames, plus lighter map-scale animation sets. Forest level of detail is shown in the LOD strip. [`gltf_budget_audit.py`](./open-tooling/gltf_budget_audit.py) checks triangle count, file size, and ground origin. It does not itself certify watertightness or texture memory; those are reviewed separately, including on the QA contact sheets.
 
+### 3D Motion-Correction & Biomechanical Animation Loop
+
+In December 2026, combat animations were revised through short cycles grounded in Fiore's fencing treatise and historical European martial arts.
+
+1. **Generate.** Build an initial 3D pose or animation for shield-and-spear, archer, and crossbow units.
+2. **Critique.** Check joint orientation, reach, and contact between the body and its equipment, including from another camera angle. One crossbow pose had the wrist facing the wrong direction. A forearm correction first asked for a slight forward move, then specified 20 cm forward for the right forearm. Other reviews found wrists and elbows twisted beyond a possible range, and guards that hit the chest. When a resting pose looked wrong at first, a second angle showed that the crossbow did touch the shoulder, so only the hand positions changed.
+3. **Correct and bake.** Apply a targeted correction to the rig or animation in Blender, re-render, and inspect the corrected motion from several angles. Repeat until the motion is physically plausible, then bake the approved animation into runtime vertex animation textures (VAT2, 20 clips and 348 frames).
+
+A single view can make contact look wrong or hide an impossible joint. Checking several views before baking keeps a local error from being repeated across every baked frame and every unit that uses the animation.
+
 ![Forest level-of-detail strip](./assets/media/14_tree_lod_strip.webp)
 
 ## Evaluation Findings from Production-Scale Work
