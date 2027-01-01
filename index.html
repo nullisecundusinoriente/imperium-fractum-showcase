@@ -38,6 +38,7 @@
         <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
         <li class="nav-hide-sm"><a href="#soundtrack">Soundtrack</a></li>
         <li class="nav-hide-sm"><a href="#architecture">Grok Build &amp; Open Tooling</a></li>
+        <li class="nav-hide-sm"><a href="#map-methodology">Map Method</a></li>
         <li>
           <a class="nav-pill" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">
             GitHub Repo ↗
@@ -686,6 +687,80 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="map-methodology" aria-labelledby="mapMethodHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">07 · Map Development</span>
+            <h2 id="mapMethodHeading">Map-Making Methodology Evolution &amp; Visual Progression</h2>
+            <p class="section-desc">
+              Across the map conversations from 25 December 2026 to 1 January 2027, the method moved from one-settlement art passes toward reusable sector systems, survey-based acceptance, and a split between Jack's decisions and rules the system had written for itself. The official playable edition stayed G12.
+            </p>
+          </div>
+        </div>
+        <div class="arch-grid reveal-on-scroll">
+          <article class="arch-card">
+            <h3>From cartoon scale to the G target</h3>
+            <p>On 25 December the campaign map still looked cartoonish. Farmland around towns, productive riverbanks, and town size tied to population were the requested corrections. After the style drifted back, the requirement became the approved G version. Those reference views were reopened after context compression.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Stop rebuilding one settlement at a time</h3>
+            <p>Two cities were gated to the approved G quality before expansion. The work still stayed local. On 29 December the instruction was to inventory verified treatments and apply them in batches, with vegetation, agriculture, masonry, and architecture in parallel. The 30 December stop handover records that this batch step was not completed, and that Caen and Vilvoorde changed by only about 0.4% and 0.06% of pixels.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Surveys, not critique loops</h3>
+            <p>An external opinion could identify a problem. It could not prove a later edit had fixed it. The clean G80 thread removed third-party critique loops. Historical acceptance used an urban building survey and a rural land-use survey, with matched gameplay cameras and a visible layout or land-cover change.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Side-chat diagnosis, then systems</h3>
+            <p>A side conversation checked scope, context loss, and whether farmland was actually changing, then sent an accepted fix to the main thread. Research and construction were split. The remaining job was countryside: 1,036 settlement sectors and 7,360 rural grids across 132 cultural regions, built by reusable systems rather than by hand.</p>
+          </article>
+          <article class="arch-card">
+            <h3>A pilot that barely moved land</h3>
+            <p>The earlier four-region pilot analysed about 71 km² and redistributed 92,992 m², about 0.13%. A 1 January check of installed G214 records found 268,224 m², about 0.378%, across Lower Normandy, Gascony, the Baltic Vistula, and Catalonia. Several regional gaps were still largely unchanged. Moved area was not treated as historical accuracy.</p>
+          </article>
+          <article class="arch-card">
+            <h3>Four kinds of rule provenance</h3>
+            <p>A two-attempt limit meant for one round was implemented so that earlier rounds also blocked land. Jack said those rules looked self-generated. Rules were then classed as a Jack directive, historical evidence, an engineering assumption, or a temporary constraint. Earlier attempts stayed recorded, but did not automatically disqualify land from the new agricultural round.</p>
+          </article>
+        </div>
+        <p class="section-desc" style="margin-top:1.5rem;">
+          A pasted note on a faster 3D feedback loop, from about 650 ms to about 11–16 ms, was judged useful and deferred until after the current iteration. Long persistent threads lost the reasons behind earlier decisions after repeated compression, so later work used a short checkpoint and one directing agent with Python batch work. On 1 January the sector thread was told to hold. Later candidates did not replace G12.
+        </p>
+        <p class="section-desc">
+          No early capture could be tied to a Kimi session, so none is labeled as Kimi work. No verified gameplay capture from the sector builds after G80 was available here. The last frame is the G80 candidate, and the 30 December handover found that G80 had not visibly rebuilt Caen's layout.
+        </p>
+        <div class="arch-grid reveal-on-scroll" style="margin-top:1.25rem;">
+          <figure class="arch-card">
+            <img src="./assets/media/progression/01_early_political_campaign.webp" alt="Early political 3D campaign map from the October 2026 baseline" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+            <h3>Early political campaign map</h3>
+            <p>1 October 2026 baseline. Flat province colours and city labels. Not a Kimi capture.</p>
+          </figure>
+          <figure class="arch-card">
+            <img src="./assets/media/progression/02_paris_before_ball_trees.webp" alt="Earlier Paris map with spherical tree clusters" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+            <h3>Before the realistic rebuild</h3>
+            <p>Earlier Paris view, with spherical tree clusters and little readable farmland.</p>
+          </figure>
+          <figure class="arch-card">
+            <img src="./assets/media/progression/03_g_reference_reach.webp" alt="Approved G reference view of a walled river city and cultivated fields" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+            <h3>Approved G visual target</h3>
+            <p>A reference view, not a later candidate build: walls, bridge, quay, and cultivated fields.</p>
+          </figure>
+          <figure class="arch-card">
+            <img src="./assets/media/progression/04_paris_later_fields.webp" alt="Later Paris diorama with field parcels" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+            <h3>Later Paris diorama</h3>
+            <p>Later Paris view already in this showcase, with field parcels. Not labeled as G80 or a sector build.</p>
+          </figure>
+          <figure class="arch-card">
+            <img src="./assets/media/progression/05_caen_g80_candidate.webp" alt="G80 candidate gameplay capture of Caen" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+            <h3>G80 candidate at Caen</h3>
+            <p>29 December 2026 gameplay capture. The stop handover found the town layout essentially unchanged from the previous candidate.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">

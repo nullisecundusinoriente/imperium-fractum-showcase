@@ -136,6 +136,62 @@ The soundtrack was developed in two ways.
 
 Later experiments continued with Gemini, using the same anonymous listening comparisons. None of those later generative tracks are included in the four samples above.
 
+
+## Map-Making Methodology Evolution & Visual Progression
+
+The campaign map was rebuilt across several conversations from late December 2026 into 1 January 2027. The useful change was not a single art pass. It was a change in how the work was specified, reviewed, and scaled. The official playable edition stayed G12 throughout. Later candidates, including G80 and the sector builds that followed it, remained private experiments until a personal artistic decision.
+
+### What went wrong, and what replaced it
+
+**Cartoon scale, then a fixed visual target.** On 25 December the map still read as cartoonish. The request was a small realistic sample, with farmland obvious around towns, productive riverbanks rather than woods, and town size tied to population. Overnight the style drifted back toward the old look. By 26 December the requirement was that the map be the approved G version, because scale and detail were still far off. Three approved G renders became the standing visual reference, and they had to be looked at again after context compression.
+
+**Old proportions kept pulling the work back.** Side conversations on 26 December found that prompts still anchored generation to the previous spatial limits, and that a long thread lost the newer intent. The correction was to rebuild the map from the G target, then reconnect game mechanics, and to open a fresh persistent thread with a short handoff instead of continuing inside a saturated one.
+
+**Settlement-by-settlement work did not scale.** From 26 to 30 December the environment-art thread gated expansion on reconstructing two cities to the approved G quality, with matched-camera renders, before a full-map rollout. Problems that kept returning were missing minor settlements, vegetation that looked soft and decorative, surfaces that looked illustrated rather than material, forests returning where farmland should dominate, and iteration that stayed on one settlement. On 29 December the instruction was to stop that one-by-one approach: inventory treatments that had already been verified, and apply each one in batches to every compatible settlement, with vegetation, agriculture, masonry, and architecture in parallel. A handover written at the 30 December stop records that this inventory-and-batch step was not completed. The same handover records that Caen changed by about 0.4% of pixels between two candidate editions, and Vilvoorde by about 0.06%, while houses, streets, and fields stayed essentially the same. A small pixel difference was not treated as evidence that the historical layout was close.
+
+**Review loops were separated from acceptance.** External visual opinions could point at a problem. They could not prove that a later edit had fixed it. By 30 December the clean G80 thread dropped third-party critique loops. Historical acceptance was limited to two surveys: an urban building survey and a rural land-use survey. Comparisons had to be matched gameplay cameras, and the expected result was a visible change of layout or land cover, not a pixel tweak. Jack kept final artistic acceptance.
+
+**Side chat diagnosed; the main thread built.** A side conversation of the G80 thread, from 30 December to 1 January, was used to inspect scope, context deterioration, and whether villages and farmland were actually moving. It did not replace construction. When a diagnosis was accepted, a prompt was sent to the main thread. Jack also separated research from construction: one conversation finished the sector research and checklist; the next was only for construction and supervision.
+
+**From artisans to systems.** On 31 December the remaining gap was stated directly: cities and small settlements were largely done, and the unfinished work was farmland and countryside. The method had to be reusable systems, not a sequence of individually authored places. Jack proposed sectors around settlements, and grids for land without a settlement. The construction brief that followed counted 1,036 settlement sectors and 7,360 rural grid sectors, grouped under 132 cultural regions. It also said not to build those sectors one by one.
+
+**The four-region pilot showed how little land had moved.** The previous four-region agricultural pilot analysed about 71 km² of scene land and redistributed 92,992 m², about 0.13%. The construction brief treated that as too small to resolve the historical land-use gaps, and required later proposals to report discrepancy against the survey ranges, not just whether a generator had run. A side-chat check on 1 January, reading the installed G214 land records, found the four pilots had redistributed 268,224 m², about 0.378%, roughly 2.9 times the earlier pilot, while several regional gaps were still largely unchanged. Area moved is not the same thing as a historically correct landscape, and the side chat said it had not judged the matched-camera pictures in that check.
+
+**Revision caps had been widened by the implementation.** The standing rule limited each sample to two artwork revisions and two implementation attempts during a round. The implementation also counted earlier rounds, so land that had been touched before could be excluded from a new reconstruction. In one Baltic woodland assessment, both candidate classes were fully blocked by that count. Jack's objection was that these rules had been generated by the system itself. The correction written afterwards split rule sources into four kinds:
+
+- **Jack Directive** — a decision Jack actually made, which needs a traceable original instruction.
+- **Historical Evidence** — support from the two approved surveys.
+- **Engineering Assumption** — a method chosen by the system, which can be reconsidered.
+- **Temporary Constraint** — a limit for one round, with a stated end.
+
+A document, prompt, or code constant was not treated as proof that Jack had ordered the rule. Previous attempts stayed recorded, but they were not allowed to disqualify land from the newly authorised agricultural round. Counters inside that round still could not be reset by renaming a candidate or restarting a conversation.
+
+**3D feedback latency was noted, then deferred.** On 30 December a pasted note described a 3D loop whose wait fell from about 650 ms to about 11–16 ms by keeping the editor open, rebuilding only the changed part, and returning measurements before pictures. The side chat judged it useful, and asked for a skill file, but the decision was to implement it after the current iteration. Later standing notes kept that fast-feedback workflow deferred, and kept priority on substantial landscape change.
+
+**Persistent threads lose the reason behind a decision.** After repeated compression, the long-running thread stopped carrying out the current request. The working response was a short checkpoint: current instructions, protected editions, revision counters, open discrepancies, and what this round must not restart. The preferred production shape was one directing agent plus Python for deterministic batch work, rather than a large set of agents whose coordination cost exceeded the output.
+
+**Status at the pauses.** On 30 December at 13:20 HKT, map work was halted and G12 remained official. On 31 December at 16:29 UTC, map work was paused again. On 1 January the sector thread was told to hold. None of the later candidates replaced the official playable map.
+
+### Visual progression
+
+These captures are labeled by what the files actually are. No early capture could be tied to a Kimi session, so none is labeled as Kimi work. No verified gameplay capture from the later sector builds after G80 was available for this page, so the last frame is the G80 candidate, not a claim that the sector reconstruction is finished.
+
+| Stage | Image | What it shows |
+|---|---|---|
+| Early political campaign map | [early political map](./assets/media/progression/01_early_political_campaign.webp) | A 3D campaign overview from the 1 October 2026 baseline. Provinces are flat colour regions with city labels. It is not a Kimi capture. |
+| Before the realistic rebuild | [Paris before](./assets/media/progression/02_paris_before_ball_trees.webp) | The earlier Paris view, with simple spherical tree clusters and little readable farmland. This is the intermediate map that still looked stylised. |
+| Approved G visual target | [Reach reference](./assets/media/progression/03_g_reference_reach.webp) | One of the approved G reference views: a walled river city, bridge, quay, and cultivated fields. It is a target image, not a later candidate build. |
+| Later Paris with fields | [Paris later](./assets/media/progression/04_paris_later_fields.webp) | The later Paris diorama already shown in this showcase, with field parcels and denser towns. It is not labeled as a G80 or sector-build capture. |
+| G80 candidate, Caen | [Caen G80](./assets/media/progression/05_caen_g80_candidate.webp) | A 29 December 2026 gameplay capture of the G80 candidate at Caen, including the in-game interface. The 30 December handover found that G80 had not visibly rebuilt this town's layout or ground cover. |
+
+| Early political map | Paris before | Approved G reference |
+|---|---|---|
+| ![Early political 3D campaign map](./assets/media/progression/01_early_political_campaign.webp) | ![Paris before, spherical tree clusters](./assets/media/progression/02_paris_before_ball_trees.webp) | ![Approved G reference view of a river city and fields](./assets/media/progression/03_g_reference_reach.webp) |
+
+| Later Paris diorama | G80 candidate at Caen |
+|---|---|
+| ![Later Paris diorama with field parcels](./assets/media/progression/04_paris_later_fields.webp) | ![G80 candidate gameplay capture of Caen](./assets/media/progression/05_caen_g80_candidate.webp) |
+
 ## Recorded In-Engine Results
 
 These results were recorded for the December 2026 captures in this showcase:
