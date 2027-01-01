@@ -6,7 +6,9 @@
 
 > **Scope:** Core game source code, the simulation engine, and the full historical database remain private; this repository contains only public showcase media, a small selection of sample assets and music, and standalone open-source pipeline tooling.
 
-![Burgundy and the Jura in autumn on the 3D strategy map](./assets/media/13_burgundy_autumn.webp)
+![Verdun in summer on the reconstructed 3D strategy map, G221](./assets/media/map_g221_verdun.webp)
+
+*Verdun, Metz, in summer. Map reconstruction candidate G221, 1 January 2027; the campaign interface is tentative.*
 
 ## Design Philosophy
 
@@ -90,10 +92,8 @@ Repeated AI-assisted edits can introduce special cases for a single named entity
 A strategy map moves from a continent-wide view to a close-up diorama, so detailed source meshes cannot be used unchanged. Source models are refined and baked in Blender Cycles OPTIX, then exported to compact binary glTF.
 
 - **Automated budget gate:** [`gltf_budget_audit.py`](./open-tooling/gltf_budget_audit.py) parses the GLB header and JSON chunk using only the Python standard library. It rejects models above a per-file triangle limit, bundles above a total file-size limit, and models whose base is not close to ground level, so props can sit directly on the map without a plinth. It also reports the number of embedded images. Texture compression, memory use, and mesh closure are handled by the wider art pipeline and inspected on the QA sheets.
-- **Level of detail:** The forest LOD strip below shows three representations of vegetation: detailed branch cards up close, pre-rendered impostors at mid distance, and a painted canopy from far away. Comparing them side by side makes visible jumps between levels easier to catch.
+- **Level of detail:** Vegetation uses three representations: detailed branch cards up close, pre-rendered impostors at mid distance, and a painted canopy from far away. Comparing them side by side makes visible jumps between levels easier to catch.
 - **Animation baking:** Many units move at once in battle. Their animation is baked ahead of time into vertex animation textures (VAT), which lets the GPU draw many instances while reading precomputed vertex positions instead of recalculating every animation on the CPU.
-
-![Forest level-of-detail strip](./assets/media/14_tree_lod_strip.webp)
 
 ### 3. Removing self-grading bias from AI-assisted graphics
 
@@ -191,7 +191,7 @@ flowchart LR
 
 **Repair.** December animation work found defects that only show up in close inspection: a crossbow wrist facing the wrong direction, a forearm that needed to move forward, broken wrists and elbows, joints twisted past a possible range, and guards that intersected the chest. Corrections were checked again on the rendered pose. A helmet comparison in the repair set shows the same kind of before-and-after close-up review. Delivery checks also separated structural validity from visual approval: a delivered mesh could be complete as a file and still fail on faceting, gaps, detached foliage, or coarse detail.
 
-**Baking and budgets.** Animation for the battle units is baked into vertex animation textures, with LOD meshes, so many instances can read precomputed poses. The documented VAT2 bake covers 102 units, 20 clips and 348 frames, plus lighter map-scale animation sets. Forest level of detail is shown in the LOD strip. [`gltf_budget_audit.py`](./open-tooling/gltf_budget_audit.py) checks triangle count, file size, and ground origin. It does not itself certify watertightness or texture memory; those are reviewed separately, including on the QA contact sheets.
+**Baking and budgets.** Animation for the battle units is baked into vertex animation textures, with LOD meshes, so many instances can read precomputed poses. The documented VAT2 bake covers 102 units, 20 clips and 348 frames, plus lighter map-scale animation sets. [`gltf_budget_audit.py`](./open-tooling/gltf_budget_audit.py) checks triangle count, file size, and ground origin. It does not itself certify watertightness or texture memory; those are reviewed separately, including on the QA contact sheets.
 
 ### 3D Motion-Correction & Biomechanical Animation Loop
 
@@ -202,8 +202,6 @@ In December 2026, combat animations were revised through short cycles grounded i
 3. **Correct and bake.** Apply a targeted correction to the rig or animation in Blender, re-render, and inspect the corrected motion from several angles. Repeat until the motion is physically plausible, then bake the approved animation into runtime vertex animation textures (VAT2, 20 clips and 348 frames).
 
 A single view can make contact look wrong or hide an impossible joint. Checking several views before baking keeps a local error from being repeated across every baked frame and every unit that uses the animation.
-
-![Forest level-of-detail strip](./assets/media/14_tree_lod_strip.webp)
 
 ## Evaluation Findings from Production-Scale Work
 
@@ -271,19 +269,45 @@ A document, prompt, or code constant was not treated as proof that Jack had orde
 
 ### Visual progression
 
-These captures are labeled by what the files actually are. No early capture could be tied to a Kimi session, so none is labeled as Kimi work. No verified gameplay capture from the later sector builds after G80 was available for this page, so the last frame is the G80 candidate, not a claim that the sector reconstruction is finished.
+These captures are labeled by what the files actually are. No early capture could be tied to a Kimi session, so none is labeled as Kimi work. The two captures below are from the subsequent sector reconstruction on 1 January 2027, at different locations and zoom levels. The last frame is the latest candidate, G222; it is not a claim that the sector reconstruction is finished.
 
 | Stage | Image | What it shows |
 |---|---|---|
 | Early political campaign map | Not shown | A 3D campaign overview from the 1 October 2026 baseline. Provinces are flat colour regions with city labels. It is not a Kimi capture. |
 | Before the realistic rebuild | Not shown | The earlier Paris view, with simple spherical tree clusters and little readable farmland. This is the intermediate map that still looked stylised. |
-| Approved G visual target | [Reach reference](./assets/media/progression/03_g_reference_reach.webp) | One of the approved G reference views: a walled river city, bridge, quay, and cultivated fields. It is a target image, not a later candidate build. |
+| Approved G visual target | Not shown | One of the approved G reference views: a walled river city, bridge, quay, and cultivated fields. It is a target image, not a later candidate build. |
 | Later Paris with fields | Not shown | The later Paris diorama, with field parcels and denser towns. It is not labeled as a G80 or sector-build capture. |
-| G80 candidate, Caen | [Caen G80](./assets/media/progression/05_caen_g80_candidate.webp) | A 29 December 2026 gameplay capture of the G80 candidate at Caen, including the in-game interface. The 30 December handover found that G80 had not visibly rebuilt this town's layout or ground cover. |
+| G80 candidate, Caen | Not shown | A 29 December 2026 gameplay capture of the G80 candidate at Caen, including the in-game interface. The 30 December handover found that G80 had not visibly rebuilt this town's layout or ground cover. |
+| G221 candidate, Monmouth | [Monmouth G221](./assets/media/map_g221_monmouth.webp) | A 1 January 2027 summer gameplay capture of a village, woodland, and river in the Welsh Marches. The campaign interface is tentative. |
+| G222 candidate, Worcester | [Worcester G222](./assets/media/map_g222_worcester.webp) | A 1 January 2027 summer gameplay capture from the latest candidate, showing farm buildings, trees, and livestock. The campaign interface is tentative. |
 
-| Approved G reference | G80 candidate at Caen |
+| G221 candidate at Monmouth | Latest candidate: G222 at Worcester |
 |---|---|
-| ![Approved G reference view of a river city and fields](./assets/media/progression/03_g_reference_reach.webp) | ![G80 candidate gameplay capture of Caen](./assets/media/progression/05_caen_g80_candidate.webp) |
+| ![G221 summer gameplay capture of Monmouth](./assets/media/map_g221_monmouth.webp) | ![G222 summer gameplay capture of Worcester](./assets/media/map_g222_worcester.webp) |
+
+## Strategy Map Captures
+
+Captures from the 1 January 2027 map reconstruction. Each caption names the build in which the image was captured. G12 remains the official playable map, and the campaign interface visible in these captures is tentative.
+
+| Verdun, Metz · G221 · Summer | Agramunt, Catalonia · G221 · Summer |
+|---|---|
+| ![Walled town of Verdun beside a river, with surrounding fields and trees](./assets/media/map_g221_verdun.webp) | ![Walled settlement of Agramunt surrounded by ochre fields, woodland, and a river](./assets/media/map_g221_agramunt.webp) |
+
+| Semur, Burgundy · G221 · Summer | Monmouth, Welsh Marches · G221 · Summer |
+|---|---|
+| ![Village near Semur among curved strips of cultivated fields and scattered trees](./assets/media/map_g221_semur.webp) | ![Village at Monmouth beside dense woodland and a river crossed by a footbridge](./assets/media/map_g221_monmouth.webp) |
+
+| Cherbourg, Lower Normandy · G221 · Summer | Bergerac, Gascony · G221 · Summer |
+|---|---|
+| ![Wooded coastal peninsula near Cherbourg with cultivated fields along its edges](./assets/media/map_g221_cherbourg.webp) | ![Pastures and streams near Bergerac, with a village and grazing livestock](./assets/media/map_g221_bergerac.webp) |
+
+| Saverne, Alsace · G218 · Summer | Gloucester, English Midlands · G222 · Summer |
+|---|---|
+| ![Walled town of Saverne beside a river, with woodland and fields to the west](./assets/media/map_g218_saverne.webp) | ![River winding through pastures, field strips, and woodland near Gloucester](./assets/media/map_g222_gloucester.webp) |
+
+| Campaign map in winter · G222 · Winter | Worcester, English Midlands · G222 · Summer |
+|---|---|
+| ![Snow-covered ground with bare deciduous trees and scattered evergreens, from the winter map tour](./assets/media/map_g222_winter.webp) | ![Farm buildings, trees, and grazing livestock near Worcester](./assets/media/map_g222_worcester.webp) |
 
 ## Recorded In-Engine Results
 

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imperium Fractum — 1328 Historical Grand Strategy &amp; Multi-Agent Engineering Showcase</title>
-  <meta name="description" content="Live browser sandbox, interactive WebGL 3D assets, Opus-verified Vulkan strategy map showcase, and open-source multi-agent verification tooling for Imperium Fractum.">
+  <meta name="description" content="Live browser sandbox, interactive WebGL 3D assets, Vulkan strategy map showcase, and open-source multi-agent verification tooling for Imperium Fractum.">
   <meta property="og:title" content="Imperium Fractum — Living 1328 3D Strategy Map &amp; Open Demo">
   <meta property="og:description" content="Zero-mana historical grand strategy in Godot 4.3 Vulkan: 510 sculpted 3D VAT2 unit variants, 21 regional architectural kits, organic botanical forests, GPU living world, and interactive browser sandbox.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./assets/media/13_burgundy_autumn.webp">
+  <meta property="og:image" content="./assets/media/map_g221_monmouth_hero.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,10 +53,10 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media">
         <img
-          src="./assets/media/13_burgundy_autumn.webp"
-          alt="Imperium Fractum Vulkan 3D strategy map of Burgundy and the Jura in autumn, with walled towns, rivers, cultivated fields, and woodland"
-          width="1600"
-          height="933"
+          src="./assets/media/map_g221_monmouth_hero.webp"
+          alt="Monmouth in summer on the reconstructed 3D strategy map, candidate G221: a village beside woodland, a river, and a footbridge"
+          width="1346"
+          height="757"
           fetchpriority="high"
         >
         <div class="hero-scrim" aria-hidden="true"></div>
@@ -322,7 +322,7 @@
       </div>
     </section>
 
-    <!-- ==================== OPUS-VERIFIED GALLERY ==================== -->
+    <!-- ==================== GALLERY ==================== -->
     <section class="section" id="gallery" aria-labelledby="galleryHeading">
       <div class="container">
         <div class="section-header">
@@ -330,12 +330,12 @@
             <span class="section-kicker">04 · Verified Visual Evidence</span>
             <h2 id="galleryHeading">Vulkan 3D Map, 510 Unit Variants &amp; Baking Proofs</h2>
             <p class="section-desc">
-              Click any capture to inspect full-resolution detail in a native light-dismiss lightbox (<code>&lt;dialog closedby="any"&gt;</code>). All strategy-map shots were re-captured and visually verified by an independent cold Claude Opus 5.5 High session (<code>fork: none</code>).
+              Click any capture to inspect full-resolution detail in a native light-dismiss lightbox (<code>&lt;dialog closedby="any"&gt;</code>). The strategy-map captures are from 1 January 2027 reconstruction candidates; each card names the build in which it was captured. G222 is the latest of these candidates, and G12 remains the official playable map. The campaign interface shown is tentative.
             </p>
           </div>
           <div class="filter-tabs" role="group" aria-label="Filter gallery by category">
-            <button type="button" class="btn btn-ghost is-active" data-filter="all" aria-pressed="true">All (10)</button>
-            <button type="button" class="btn btn-ghost" data-filter="map" aria-pressed="false">Living 3D Map (4)</button>
+            <button type="button" class="btn btn-ghost is-active" data-filter="all" aria-pressed="true">All (16)</button>
+            <button type="button" class="btn btn-ghost" data-filter="map" aria-pressed="false">Living 3D Map (10)</button>
             <button type="button" class="btn btn-ghost" data-filter="units" aria-pressed="false">510 Unit Variants (4)</button>
             <button type="button" class="btn btn-ghost" data-filter="qa" aria-pressed="false">3D Asset QA Sheets (2)</button>
           </div>
@@ -344,54 +344,115 @@
         <div class="gallery-grid">
           <!-- MAP SHOTS -->
 
-
           <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/05_rhine_organic_forests.webp" data-title="Rhine Valley &amp; Vosges Organic Forests (ortho 10.0)" data-caption="Unified density-field D + Thomas mother-child clustered mossy woodland groves, dappled broken-edge woodland floors, 3-arch stone bridges, and regional Rhineland towns.">
-              <img src="./assets/media/05_rhine_organic_forests.webp" alt="Rhine Valley organic forests and bridges" width="1600" height="933" loading="lazy">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g221_verdun.webp" data-title="Verdun, Metz (G221)" data-caption="Walled town of Verdun beside a river, with surrounding fields and trees. Summer, map reconstruction candidate G221 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g221_verdun.webp" alt="Verdun, Metz: walled town of Verdun beside a river, with surrounding fields and trees. Summer, G221, with tentative campaign interface." width="1600" height="900" loading="lazy">
             </button>
             <div class="shot-body">
-              <span class="shot-tag">Living Map · ortho 10.0</span>
-              <h3>Rhine Valley Organic Forests</h3>
-              <p>Zero-ball clustered mossy groves, dappled woodland floors &amp; river valleys.</p>
-            </div>
-          </article>
-
-
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/13_burgundy_autumn.webp" data-title="Burgundy &amp; Jura Autumn Harvest (ortho 6.0)" data-caption="Walled Dijon and Besançon surrounded by golden autumn harvest furlongs, mossy Jura slopes, and harvest farmer vignettes.">
-              <img src="./assets/media/13_burgundy_autumn.webp" alt="Burgundy and Jura in autumn harvest season" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Living Map · Autumn</span>
-              <h3>Burgundy &amp; Jura Autumn Harvest</h3>
-              <p>Seasonal terrain &amp; farmer posture transition across Dijon, Beaune &amp; Saône.</p>
-            </div>
-          </article>
-
-
-          <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/07_granada_maghreb.webp" data-title="Granada, Strait of Gibraltar &amp; Maghreb (ortho 12.0)" data-caption="Regional Andalusian &amp; Maghreb kasbah architecture, olive groves, and date palms harmonized into arid Iberian/North African terrain via map_prop_grade.gdshaderinc.">
-              <img src="./assets/media/07_granada_maghreb.webp" alt="Granada, Gibraltar and Maghreb regional architecture and palms" width="1600" height="933" loading="lazy">
-            </button>
-            <div class="shot-body">
-              <span class="shot-tag">Living Map · Regional Kits</span>
-              <h3>Granada, Gibraltar &amp; Maghreb</h3>
-              <p>Regional kasbahs, Andalusian settlements &amp; palm/olive groves.</p>
+              <span class="shot-tag">Map reconstruction · G221 · Summer</span>
+              <h3>Verdun, Metz</h3>
+              <p>Walled town of Verdun beside a river, with surrounding fields and trees.</p>
             </div>
           </article>
 
           <article class="shot-card" data-category="map">
-            <button type="button" class="shot-trigger" data-full-src="./assets/media/14_tree_lod_strip.webp" data-title="3-Tier Forest LOD Continuity (ortho 10 → 20 → 32)" data-caption="Side-by-side verification of seamless woodland handoff: RGBA alpha-scissor branch-card LOD0 (left), 8×8 hemi-octahedral impostor LOD1 (center), and painted D canopy mass (right) inside a 3.35 MiB VRAM budget.">
-              <img src="./assets/media/14_tree_lod_strip.webp" alt="Tree LOD transition across ortho 10, 20, and 32" width="1600" height="900" loading="lazy">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g221_agramunt.webp" data-title="Agramunt, Catalonia (G221)" data-caption="Walled settlement of Agramunt surrounded by ochre fields, woodland, and a river. Summer, map reconstruction candidate G221 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g221_agramunt.webp" alt="Agramunt, Catalonia: walled settlement of Agramunt surrounded by ochre fields, woodland, and a river. Summer, G221, with tentative campaign interface." width="1600" height="900" loading="lazy">
             </button>
             <div class="shot-body">
-              <span class="shot-tag">Tech Proof · 3.35 MiB VRAM</span>
-              <h3>Seamless 3-Tier Forest LOD Handoff</h3>
-              <p>Branch-card LOD0 → 8×8 hemi-octahedral impostor LOD1 → painted canopy mass.</p>
+              <span class="shot-tag">Map reconstruction · G221 · Summer</span>
+              <h3>Agramunt, Catalonia</h3>
+              <p>Walled settlement of Agramunt surrounded by ochre fields, woodland, and a river.</p>
             </div>
           </article>
 
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g221_semur.webp" data-title="Semur, Burgundy (G221)" data-caption="Village near Semur among curved strips of cultivated fields and scattered trees. Summer, map reconstruction candidate G221 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g221_semur.webp" alt="Semur, Burgundy: village near Semur among curved strips of cultivated fields and scattered trees. Summer, G221, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G221 · Summer</span>
+              <h3>Semur, Burgundy</h3>
+              <p>Village near Semur among curved strips of cultivated fields and scattered trees.</p>
+            </div>
+          </article>
 
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g221_monmouth.webp" data-title="Monmouth, Welsh Marches (G221)" data-caption="Village at Monmouth beside dense woodland and a river crossed by a footbridge. Summer, map reconstruction candidate G221 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g221_monmouth.webp" alt="Monmouth, Welsh Marches: village at Monmouth beside dense woodland and a river crossed by a footbridge. Summer, G221, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G221 · Summer</span>
+              <h3>Monmouth, Welsh Marches</h3>
+              <p>Village at Monmouth beside dense woodland and a river crossed by a footbridge.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g221_cherbourg.webp" data-title="Cherbourg, Lower Normandy (G221)" data-caption="Wooded coastal peninsula near Cherbourg with cultivated fields along its edges. Summer, map reconstruction candidate G221 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g221_cherbourg.webp" alt="Cherbourg, Lower Normandy: wooded coastal peninsula near Cherbourg with cultivated fields along its edges. Summer, G221, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G221 · Summer</span>
+              <h3>Cherbourg, Lower Normandy</h3>
+              <p>Wooded coastal peninsula near Cherbourg with cultivated fields along its edges.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g221_bergerac.webp" data-title="Bergerac, Gascony (G221)" data-caption="Pastures and streams near Bergerac, with a village and grazing livestock. Summer, map reconstruction candidate G221 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g221_bergerac.webp" alt="Bergerac, Gascony: pastures and streams near Bergerac, with a village and grazing livestock. Summer, G221, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G221 · Summer</span>
+              <h3>Bergerac, Gascony</h3>
+              <p>Pastures and streams near Bergerac, with a village and grazing livestock.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g218_saverne.webp" data-title="Saverne, Alsace (G218)" data-caption="Walled town of Saverne beside a river, with woodland and fields to the west. Summer, map reconstruction candidate G218 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g218_saverne.webp" alt="Saverne, Alsace: walled town of Saverne beside a river, with woodland and fields to the west. Summer, G218, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G218 · Summer</span>
+              <h3>Saverne, Alsace</h3>
+              <p>Walled town of Saverne beside a river, with woodland and fields to the west.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g222_gloucester.webp" data-title="Gloucester, English Midlands (G222)" data-caption="River winding through pastures, field strips, and woodland near Gloucester. Summer, map reconstruction candidate G222 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g222_gloucester.webp" alt="Gloucester, English Midlands: river winding through pastures, field strips, and woodland near Gloucester. Summer, G222, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G222 · Summer</span>
+              <h3>Gloucester, English Midlands</h3>
+              <p>River winding through pastures, field strips, and woodland near Gloucester.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g222_winter.webp" data-title="Campaign map in winter (G222)" data-caption="Snow-covered ground with bare deciduous trees and scattered evergreens, from the winter map tour. Winter, map reconstruction candidate G222 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g222_winter.webp" alt="Campaign map in winter: snow-covered ground with bare deciduous trees and scattered evergreens, from the winter map tour. Winter, G222, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G222 · Winter</span>
+              <h3>Campaign map in winter</h3>
+              <p>Snow-covered ground with bare deciduous trees and scattered evergreens, from the winter map tour.</p>
+            </div>
+          </article>
+
+          <article class="shot-card" data-category="map">
+            <button type="button" class="shot-trigger" data-full-src="./assets/media/map_g222_worcester.webp" data-title="Worcester, English Midlands (G222)" data-caption="Farm buildings, trees, and grazing livestock near Worcester. Summer, map reconstruction candidate G222 (1 January 2027). The visible campaign interface is tentative.">
+              <img src="./assets/media/map_g222_worcester.webp" alt="Worcester, English Midlands: farm buildings, trees, and grazing livestock near Worcester. Summer, G222, with tentative campaign interface." width="1600" height="900" loading="lazy">
+            </button>
+            <div class="shot-body">
+              <span class="shot-tag">Map reconstruction · G222 · Summer</span>
+              <h3>Worcester, English Midlands</h3>
+              <p>Farm buildings, trees, and grazing livestock near Worcester.</p>
+            </div>
+          </article>
 
           <!-- UNIT VARIANTS -->
           <article class="shot-card" data-category="units">
@@ -584,10 +645,6 @@
           </ol>
           <p class="section-desc">A single view can make contact look wrong or hide an impossible joint. Checking several views before baking keeps a local error from being repeated across every baked frame and every unit that uses the animation.</p>
         </div>
-        <figure style="margin-top:1.25rem;">
-          <img src="./assets/media/14_tree_lod_strip.webp" alt="Forest level-of-detail strip" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
-          <figcaption>Forest level-of-detail strip: close branch cards, mid-distance impostors, and a distant canopy.</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -791,18 +848,18 @@
           A pasted note on a faster 3D feedback loop, from about 650 ms to about 11–16 ms, was judged useful and deferred until after the current iteration. Long persistent threads lost the reasons behind earlier decisions after repeated compression, so later work used a short checkpoint and one directing agent with Python batch work. On 1 January the sector thread was told to hold. Later candidates did not replace G12.
         </p>
         <p class="section-desc">
-          No early capture could be tied to a Kimi session, so none is labeled as Kimi work. No verified gameplay capture from the sector builds after G80 was available here. The last frame is the G80 candidate, and the 30 December handover found that G80 had not visibly rebuilt Caen's layout.
+          No early capture could be tied to a Kimi session, so none is labeled as Kimi work. The 30 December handover found that G80 had not visibly rebuilt Caen's layout. The two gameplay captures below are from the subsequent sector reconstruction on 1 January 2027, at different locations and zoom levels; the last frame is the latest candidate, G222.
         </p>
         <div class="arch-grid progression-grid reveal-on-scroll" style="margin-top:1.25rem;">
           <figure class="arch-card">
-            <img src="./assets/media/progression/03_g_reference_reach.webp" alt="Approved G reference view of a walled river city and cultivated fields" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
-            <h3>Approved G visual target</h3>
-            <p>A reference view, not a later candidate build: walls, bridge, quay, and cultivated fields.</p>
+            <img src="./assets/media/map_g221_monmouth.webp" alt="G221 summer gameplay capture of the village and woodland at Monmouth, with tentative campaign interface" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+            <h3>G221 candidate at Monmouth</h3>
+            <p>1 January 2027 summer gameplay capture showing a village beside woodland and a river. The campaign interface is tentative.</p>
           </figure>
           <figure class="arch-card">
-            <img src="./assets/media/progression/05_caen_g80_candidate.webp" alt="G80 candidate gameplay capture of Caen" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
-            <h3>G80 candidate at Caen</h3>
-            <p>29 December 2026 gameplay capture. The stop handover found the town layout essentially unchanged from the previous candidate.</p>
+            <img src="./assets/media/map_g222_worcester.webp" alt="G222 summer gameplay capture of farm buildings and woodland near Worcester, with tentative campaign interface" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:8px;">
+            <h3>Latest candidate: G222 at Worcester</h3>
+            <p>1 January 2027 summer gameplay capture from G222, showing farm buildings, trees, and livestock at close range. G12 remains the official playable map. The campaign interface is tentative.</p>
           </figure>
         </div>
       </div>
