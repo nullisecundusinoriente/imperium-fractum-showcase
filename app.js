@@ -43,16 +43,117 @@ async function closeTopLayer(dialog) {
 
 /* ---------- Before / After Slider ---------- */
 function initCompareSlider() {
-  const stage = document.getElementById("compareStage");
-  const range = document.getElementById("compareRange");
-  if (!stage || !range) return;
+  const figure = document.getElementById("mapComparison");
+  if (!figure) return;
 
-  const update = () => {
-    const val = Math.max(0, Math.min(100, Number(range.value)));
-    stage.style.setProperty("--split", `${val}%`);
-  };
-  range.addEventListener("input", update);
-  update();
+  const stage = figure.querySelector("#compareStage");
+  const range = figure.querySelector("#compareRange");
+  const controls = figure.querySelector(".map-controls");
+  const caption = figure.querySelector("#mapCaption");
+  const status = figure.querySelector("#compareStatus");
+  const original = figure.querySelector('[data-full="original"]');
+  const updated = figure.querySelector('[data-full="regional"]');
+  const left = stage.querySelector(".left");
+  const right = stage.querySelector(".right");
+  const pending = figure.querySelector(".compare-pending");
+  const message = pending.querySelector('[role="status"]');
+  const retry = pending.querySelector("button");
+
+  function moveDivider() {
+    const split = range.valueAsNumber;
+    stage.style.setProperty("--split", `${split}%`);
+    range.setAttribute("aria-valuetext", `${split}% original, ${100 - split}% updated`);
+    left.hidden = split < 25;
+    right.hidden = split > 75;
+  }
+
+  range.addEventListener("input", moveDivider);
+  moveDivider();
+  for (const el of [controls, range, stage.querySelector(".compare-handle"), figure.querySelector("#compareHelp")]) {
+    el.hidden = false;
+  }
+
+  const chosenPlace = () => controls.querySelector('[data-place][aria-pressed="true"]');
+  const chosenMonth = () => controls.querySelector('[data-month][aria-pressed="true"]');
+  let displayedPlace;
+  let displayedMonth;
+  let request = 0;
+
+  function select(place, month) {
+    for (const button of controls.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button === place || button === month));
+    }
+  }
+
+  async function showPair(place, month, initial = false) {
+    const current = ++request;
+    select(place, month);
+    if (place === displayedPlace && month === displayedMonth) {
+      status.textContent = "";
+      return;
+    }
+
+    const title = `${place.textContent} · 1 ${month.textContent} 1328`;
+    const path = `./assets/media/landscape/${place.dataset.place}-${month.dataset.month}`;
+    const loadView = async (file, label, className) => {
+      const image = initial ? stage.querySelector(`.${className}`) : new Image(1920, 1080);
+      if (!initial) {
+        image.className = className;
+        image.alt = `${title}, ${label} view of ${place.dataset.scene}`;
+        image.src = `${path}-${file}.webp`;
+      }
+      await image.decode();
+      return image;
+    };
+
+    // The initial HTML pair also has to decode before we can label it as a comparison.
+    if (!displayedPlace) {
+      stage.hidden = true;
+      caption.parentElement.hidden = true;
+      pending.hidden = false;
+      retry.hidden = true;
+    }
+    const notice = displayedPlace ? status : message;
+    notice.textContent = `Loading ${title}…`;
+    try {
+      const [before, after] = await Promise.all([
+        loadView("original", "original", "compare-before"),
+        loadView("regional", "updated", "compare-after"),
+      ]);
+      // A newer selection owns the viewer, even if its images arrive first.
+      if (current !== request) return;
+      if (!initial) {
+        stage.querySelector(".compare-before").replaceWith(before);
+        stage.querySelector(".compare-after").replaceWith(after);
+      }
+      original.href = before.src;
+      updated.href = after.src;
+      caption.textContent = `${title} · 2,250 m`;
+      notice.textContent = "";
+      displayedPlace = place;
+      displayedMonth = month;
+      pending.hidden = true;
+      stage.hidden = false;
+      caption.parentElement.hidden = false;
+    } catch {
+      if (current !== request) return;
+      if (displayedPlace) {
+        select(displayedPlace, displayedMonth);
+        status.textContent = `Could not load ${title}. The previous pair is still shown. Please try again.`;
+      } else {
+        message.textContent = `Could not load both views of ${title}.`;
+        retry.hidden = false;
+      }
+    }
+  }
+
+  controls.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    showPair(button.dataset.place ? button : chosenPlace(), button.dataset.month ? button : chosenMonth());
+  });
+  retry.addEventListener("click", () => showPair(chosenPlace(), chosenMonth()));
+  showPair(chosenPlace(), chosenMonth(), true);
 }
 
 /* ---------- YouTube Video Slot & Profile Config ---------- */

@@ -4,15 +4,54 @@
 
 > **Work-in-Progress Prototype.** This showcase presents Imperium Fractum during active development. All maps, units, animations, recordings, audio, interfaces, and demos are prototype material and may change.
 
-**▶ [Open the live interactive demo](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/)** · [Unit animation tests](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
+**[Campaign map](#regional-landscapes)** · [Standalone browser sandbox](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#sandbox) · [Unit animation tests](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
 
 **Imperium Fractum** is an independent historical grand-strategy and real-time medieval warfare game set in 1328, built in **Godot 4.3 (Vulkan Forward+)** with Blender Cycles OPTIX for 3D asset baking. This repository shows how **Grok Build** and several AI models were used to build the game, and how independent verification keeps that output reliable.
 
 > **Scope:** Core game source code, the simulation engine, and the full historical database remain private; this repository contains only public showcase media, a small selection of sample assets and music, and standalone open-source pipeline tooling.
 
-![Verdun in summer on the reconstructed 3D strategy map, G221](./assets/media/map_g221_verdun.webp)
+## Regional landscapes
 
-**Work-in-Progress Prototype** — *Verdun, Metz, in summer. Map reconstruction candidate G221, 1 January 2027; the campaign interface is tentative.*
+`Work-in-Progress Prototype` · 1 January 2027 · **G222 remains private. G12 is the official playable map.**
+
+Follow the bridge into Rouen or trace the canals through Venice. At regional zoom the map now uses scaled-down renders of the same streets, woods and fields you see up close.
+
+**[Compare four places in July and January](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#regional-map)** · **[Emden zoom video](./assets/video/emden-regional-zoom.mp4)** (1080p, 20.1 s, silent)
+
+![Rouen in July, with the bridge crossing the river and fields spreading out beyond the city](./assets/media/landscape/rouen-july-regional.webp)
+
+*Rouen · 1 July 1328 · 2,250 m. The campaign interface is provisional. [Open the original view](./assets/media/landscape/rouen-july-original.webp).*
+
+| Venice · Original G222 | Venice · Updated G222 |
+|---|---|
+| [![Original regional view of Venice and its lagoon in January](./assets/media/landscape/venice-january-original.webp)](./assets/media/landscape/venice-january-original.webp) | [![Updated view showing the canals and rooflines of Venice in January](./assets/media/landscape/venice-january-regional.webp)](./assets/media/landscape/venice-january-regional.webp) |
+
+*Work-in-Progress Prototype · 1 January 1328. Both views use the same save, camera position, 2,250 m span and fog of war.*
+
+<details>
+<summary>Open all eight matched pairs at 1920 × 1080</summary>
+
+| Location | 1 July 1328 | 1 January 1328 |
+|---|---|---|
+| Rouen | [Original](./assets/media/landscape/rouen-july-original.webp) · [Updated](./assets/media/landscape/rouen-july-regional.webp) | [Original](./assets/media/landscape/rouen-january-original.webp) · [Updated](./assets/media/landscape/rouen-january-regional.webp) |
+| Emden | [Original](./assets/media/landscape/emden-july-original.webp) · [Updated](./assets/media/landscape/emden-july-regional.webp) | [Original](./assets/media/landscape/emden-january-original.webp) · [Updated](./assets/media/landscape/emden-january-regional.webp) |
+| Venice | [Original](./assets/media/landscape/venice-july-original.webp) · [Updated](./assets/media/landscape/venice-july-regional.webp) | [Original](./assets/media/landscape/venice-january-original.webp) · [Updated](./assets/media/landscape/venice-january-regional.webp) |
+| Burgos | [Original](./assets/media/landscape/burgos-july-original.webp) · [Updated](./assets/media/landscape/burgos-july-regional.webp) | [Original](./assets/media/landscape/burgos-january-original.webp) · [Updated](./assets/media/landscape/burgos-january-regional.webp) |
+
+</details>
+
+**Map coverage.** The regional layer covers all **1,947 tiles** in four seasons, giving **7,788 images**. That count measures rendering coverage. Historical review of the 1,036 settlement sectors and 7,360 rural grids across 132 cultural regions continues separately.
+
+**Motion.** The [Emden recording](./assets/video/emden-regional-zoom.mp4) pulls back from a 17.75 m view of the market to a 2,250 m view of the river and surrounding farmland. It retains the original timing, including a 131 ms hitch near 14.8 seconds.
+
+In a separate test with recording off, the camera followed the same 11 movements in both versions, including a tile crossing and mid-zoom reversals. The campaign was paused at 1920 × 1080 with a 60 FPS cap on a GeForce RTX 5060 Laptop GPU.
+
+| G222 camera run | Average FPS | 95th percentile frame time | Longest frame | Frames over 50 ms |
+|---|---:|---:|---:|---:|
+| Original | 56.81 | 24.85 ms | 111.06 ms | 19 |
+| Updated | 56.78 | 25.01 ms | 112.15 ms | 17 |
+
+Each run had one frame over 100 ms. These measurements cover camera movement on this machine. A running campaign adds simulation work.
 
 ## Design Philosophy
 
@@ -37,14 +76,14 @@ Imperium Fractum is a 14th-century European grand-strategy and real-time 3D tact
 
 `Work-in-Progress Prototype`
 
-Four review captures are embedded on the [live demonstration page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#youtubeShowcaseSlot).
+Four earlier review captures are embedded on the [live demonstration page](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#youtubeShowcaseSlot).
 
 | Clip | What the recording checks | File |
 |---|---|---|
 | **Work-in-Progress Prototype**<br>Longbow formation march | Fifteen English longbowmen marching on an inspection ground, used to check appearance variants during movement. 5.0 s. | [assets/video/longbow-formation-review.mp4](./assets/video/longbow-formation-review.mp4) |
 | **Work-in-Progress Prototype**<br>Summer map-tour review | Summer camera tour from a map-reconstruction review, showing summer terrain, forests, and fields. Tentative campaign UI is visible. 28.0 s. | [assets/video/summer-map-review.mp4](./assets/video/summer-map-review.mp4) |
 | **Work-in-Progress Prototype**<br>Winter map-tour review | Matching winter tour from the same map-reconstruction review, for seasonal ground-cover comparison. Near the beginning and end, an unfinished parchment strip remains along the far right map boundary, and the far-zoom seasonal transition still shows green ground; winter ground cover appears at close zoom. Tentative campaign UI is visible. 28.0 s. | [assets/video/winter-map-review.mp4](./assets/video/winter-map-review.mp4) |
-| **Work-in-Progress Prototype**<br>Emden map zoom review | Summer camera zoom from the town market out to the surrounding river, fields, and woodland. Tentative campaign UI is visible. 20.2 s. | [assets/video/emden-map-review.mp4](./assets/video/emden-map-review.mp4) |
+| **Work-in-Progress Prototype**<br>Earlier Emden zoom | Summer camera zoom from the town market out to the surrounding river, fields, and woodland. Tentative campaign UI is visible. 20.2 s. | [assets/video/emden-map-review.mp4](./assets/video/emden-map-review.mp4) |
 
 ### Asset QA and units
 
@@ -336,6 +375,8 @@ A document, prompt, or code constant was not treated as proof that Jack had orde
 
 **Status at the pauses.** On 30 December at 13:20 HKT, map work was halted and G12 remained official. On 31 December at 16:29 UTC, map work was paused again. On 1 January the sector thread was told to hold. None of the later candidates replaced the official playable map.
 
+**From the Emden test to the whole map.** At a distance, the first Emden experiment drew rows of similar roofs and lost the shape of the woods. The next version scaled down the actual close-up scene. To reduce repeating bands of fog, we rendered the first 616 tiles again and added the remaining 1,331. Each tile counts once. The camera checks covered 14 views in July and again in January, giving 28 matched pairs. The [regional comparison](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#regional-map) shows eight of them across Rouen, Emden, Venice and Burgos. Some fields east of Rouen still change brightness as the view shifts.
+
 ### Visual progression
 
 `Work-in-Progress Prototype`
@@ -388,7 +429,7 @@ Captures from the 1 January 2027 map reconstruction. Each caption names the buil
 
 These results were recorded for the December 2026 captures in this showcase:
 
-- **Performance:** On an RTX 5060 Laptop GPU, the Vulkan map recorded an 11.04 ms pooled median across six zoom levels and 7.50 ms at the closest diorama zoom.
+- **Earlier six-zoom test.** On an RTX 5060 Laptop GPU, the Vulkan map recorded an 11.04 ms pooled median across six zoom levels and 7.50 ms at the closest diorama zoom.
 - **Scale:** The unit pipeline produced 510 variants across 102 units. The forest LOD approach supports roughly 18,000 trees on the strategy map.
 
 ## Repository Contents

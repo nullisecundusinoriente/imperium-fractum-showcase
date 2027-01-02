@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imperium Fractum — Work-in-Progress Prototype — 1328 Historical Grand Strategy &amp; Multi-Agent Engineering Showcase</title>
-  <meta name="description" content="Live browser sandbox, unit animation test recordings, Vulkan strategy map showcase, and open-source multi-agent verification tooling for Imperium Fractum.">
+  <meta name="description" content="Compare summer and winter views of the 1328 campaign map, watch a Godot zoom from Emden’s market to the river, and explore the standalone browser sandbox.">
   <meta property="og:title" content="Imperium Fractum — Living 1328 3D Strategy Map &amp; Open Demo">
-  <meta property="og:description" content="Zero-mana historical grand strategy in Godot 4.3 Vulkan: 510 sculpted 3D VAT2 unit variants, 21 regional architectural kits, organic botanical forests, GPU living world, and interactive browser sandbox.">
+  <meta property="og:description" content="Follow the river through Rouen or trace the canals of Venice. Compare the original and updated regional map in July and January, then watch the Emden zoom in Godot.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./assets/media/map_g221_monmouth_hero.webp">
+  <meta property="og:image" content="https://nullisecundusinoriente.github.io/imperium-fractum-showcase/assets/media/landscape/rouen-july-regional.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,16 +24,17 @@
         <span>Imperium Fractum</span>
       </a>
       <ul class="nav-links">
+        <li><a href="#regional-map">Campaign map</a></li>
         <li class="nav-hide-sm"><a href="#before-after">Recordings</a></li>
-        <li><a href="#sandbox">1328 Sandbox</a></li>
-        <li><a href="#animations">Animation Tests</a></li>
-        <li class="nav-hide-sm"><a href="#gallery">Vulkan Gallery</a></li>
-        <li class="nav-hide-sm"><a href="#soundtrack">Audio Evolution</a></li>
-        <li class="nav-hide-sm"><a href="#architecture">Grok Build &amp; Open Tooling</a></li>
-        <li class="nav-hide-sm"><a href="#map-methodology">Map Method</a></li>
+        <li><a href="#sandbox">Sandbox</a></li>
+        <li class="nav-hide-sm"><a href="#animations">Animations</a></li>
+        <li class="nav-hide-sm"><a href="#gallery">Gallery</a></li>
+        <li class="nav-hide-sm"><a href="#soundtrack">Audio</a></li>
+        <li class="nav-hide-sm"><a href="#architecture">Tooling</a></li>
+        <li class="nav-hide-sm"><a href="#map-methodology">Map method</a></li>
         <li>
           <a class="nav-pill" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">
-            GitHub Repo ↗
+            GitHub ↗
           </a>
         </li>
       </ul>
@@ -65,19 +66,19 @@
           <strong>This showcase presents a Work-in-Progress Prototype.</strong> Visuals, animations, audio, and interfaces are still in development and may change.
         </p>
         <p class="hero-lead">
-          <strong>Imperium Fractum</strong> is an indie grand-strategy and real-time medieval warfare engine set on 1 January 1328—combining real feudal fiscal constraints, unified road/river/sea logistics, 510 sculpted 3D HEMA VAT2 unit variants, and a GPU-driven living 3D map verified by independent cold-context blind gates.
+          <strong>Imperium Fractum</strong> is a medieval grand strategy game with real-time battles. The campaign opens on 1 January 1328. Explore its roads, rivers and ports from street level to a regional view.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#sandbox">Play 1328 Browser Sandbox</a>
+          <a class="btn btn-primary" href="#regional-map">Compare the campaign map</a>
+          <a class="btn btn-secondary" href="#sandbox">Play 1328 Browser Sandbox</a>
           <a class="btn btn-secondary" href="#animations">Watch Animation Tests</a>
-          <a class="btn btn-secondary" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">View Open Repo &amp; Tooling ↗</a>
         </div>
 
-        <div class="metrics-strip" aria-label="Verified engineering benchmarks">
+        <div class="metrics-strip" aria-label="Map and unit figures">
           <div class="metric-item">
-            <span class="metric-value">11.04 ms</span>
-            <span class="metric-label">RTX 5060 Vulkan median (7.50 ms / 133 FPS close zoom)</span>
+            <span class="metric-value">1,947 tiles</span>
+            <span class="metric-label">Regional campaign map · 7,788 images across four seasons</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">510 / 510</span>
@@ -90,6 +91,93 @@
           <div class="metric-item">
             <span class="metric-value">17,994</span>
             <span class="metric-label">Zero-ball organic Thomas-cluster trees + 8×8 impostors</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REGIONAL CAMPAIGN MAP ==================== -->
+    <section class="section" id="regional-map" aria-labelledby="regionalHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="wip-section-head"><span class="section-kicker">Campaign map · 1 January 2027</span><span class="wip-badge">Work-in-Progress Prototype</span></div>
+            <h2 id="regionalHeading">From city streets to the countryside</h2>
+            <p class="section-desc">Zoom out from Rouen and you can still follow the bridge to the city gate. The new regional view uses scaled-down renders of the same 3D landscape you see up close.</p>
+          </div>
+          <a class="btn btn-secondary" href="#emden-zoom">Watch the Emden zoom ↓</a>
+        </div>
+
+        <div class="regional-layout">
+          <figure class="compare-shell" id="mapComparison">
+            <div class="map-controls" hidden>
+              <div role="group" aria-label="Location">
+                <button type="button" data-place="rouen" aria-pressed="true" data-scene="the bridge, city gate and fields along the river">Rouen</button>
+                <button type="button" data-place="emden" aria-pressed="false" data-scene="the winding river, fields and woodland along its banks">Emden</button>
+                <button type="button" data-place="venice" aria-pressed="false" data-scene="the rooflines, canals and islands of the lagoon">Venice</button>
+                <button type="button" data-place="burgos" aria-pressed="false" data-scene="the walled town and strips of farmland below the slopes">Burgos</button>
+              </div>
+              <div role="group" aria-label="Campaign month">
+                <button type="button" data-month="july" aria-pressed="true">July</button>
+                <button type="button" data-month="january" aria-pressed="false">January</button>
+              </div>
+            </div>
+            <div class="compare-pending" hidden>
+              <span role="status"></span>
+              <button type="button" class="btn btn-secondary" hidden>Try again</button>
+            </div>
+            <div class="compare-stage" id="compareStage">
+              <img class="compare-before" src="./assets/media/landscape/rouen-july-original.webp" alt="Rouen, 1 July 1328, original view of the bridge, city gate and fields along the river" width="1920" height="1080">
+              <img class="compare-after" src="./assets/media/landscape/rouen-july-regional.webp" alt="Rouen, 1 July 1328, updated view of the bridge, city gate and fields along the river" width="1920" height="1080">
+              <span class="compare-badge left" aria-hidden="true">Original</span>
+              <span class="compare-badge right" aria-hidden="true">Updated</span>
+              <div class="compare-divider" aria-hidden="true"><span class="compare-handle" hidden>↔</span></div>
+              <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="Share of the original view" aria-describedby="compareHelp" hidden>
+            </div>
+            <figcaption class="compare-caption">
+              <strong aria-live="polite" aria-atomic="true" id="mapCaption">Rouen · 1 July 1328 · 2,250 m</strong>
+              <span class="map-originals">
+                <a data-full="original" href="./assets/media/landscape/rouen-july-original.webp" target="_blank" rel="noopener">Original ↗</a>
+                <a data-full="regional" href="./assets/media/landscape/rouen-july-regional.webp" target="_blank" rel="noopener">Updated ↗</a>
+              </span>
+              <span id="compareHelp" hidden>Drag the divider or use the arrow keys. Open either image at full resolution.</span>
+              <span id="compareStatus" role="status"></span>
+            </figcaption>
+          </figure>
+
+          <div class="regional-notes">
+            <h3>What changed at a distance?</h3>
+            <p>Follow the water’s edge in Venice or the field boundaries outside Burgos. Both G222 views use the same save, camera and fog of war. Some fields east of Rouen still shift in brightness.</p>
+            <dl class="regional-figures">
+              <div><dt>Regional tiles rendered</dt><dd>1,947 / 1,947</dd></div>
+              <div><dt>Images across four seasons</dt><dd>7,788</dd></div>
+            </dl>
+            <p>Those counts cover the rendering layer across the whole map. Historical review of the settlements and farmland continues separately.</p>
+            <p><strong>G12 remains the official playable map.</strong> G222 is private. This preview shares only screenshots and footage.</p>
+          </div>
+        </div>
+
+        <div class="regional-motion" id="emden-zoom">
+          <figure class="review-demo-card">
+            <video controls playsinline muted preload="none" poster="./assets/video/emden-regional-zoom.webp" aria-label="Emden from the market to the river valley, 1 July 1328" aria-describedby="emdenCaption">
+              <source src="./assets/video/emden-regional-zoom.mp4" type="video/mp4">
+            </video>
+            <figcaption id="emdenCaption"><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Emden · 1 July 1328.</strong> The camera pulls back from the market to reveal the river, fields and woods. The view widens from 17.75 m to 2,250 m. The original 131 ms pause near 14.8 s is visible. <a href="./assets/video/emden-regional-zoom.mp4">Open video</a> · 1080p · 20.1 s · Silent</figcaption>
+          </figure>
+          <div class="regional-notes">
+            <h3>How smooth is the zoom?</h3>
+            <p>We ran the same 11 camera movements with recording off, crossing a tile boundary and reversing direction mid-zoom. Average frame rates were close. Both runs had one pause over 100 ms.</p>
+            <table class="regional-timing">
+              <caption>Paused campaign · 60 FPS cap</caption>
+              <thead><tr><th scope="col">G222</th><th scope="col">Original</th><th scope="col">Updated</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Average FPS</th><td>56.81</td><td>56.78</td></tr>
+                <tr><th scope="row">Frame time (95th percentile)</th><td>24.85 ms</td><td>25.01 ms</td></tr>
+                <tr><th scope="row">Longest frame</th><td>111.06 ms</td><td>112.15 ms</td></tr>
+                <tr><th scope="row">Frames over 50 ms</th><td>19</td><td>17</td></tr>
+              </tbody>
+            </table>
+            <p class="regional-device">Godot 4.3 · Vulkan Forward+ · 1920 × 1080<br>GeForce RTX 5060 Laptop GPU</p>
           </div>
         </div>
       </div>
@@ -146,7 +234,7 @@
         <div id="youtubeShowcaseSlot" class="review-demo">
           <div class="review-demo-head">
             <strong>In-engine review recordings</strong>
-            <p>Native playback of review captures recorded in Godot. The longbow clip is an inspection-ground march. The summer and winter clips are seasonal map-tour reviews, and the Emden clip shows a zoom from the town to the surrounding countryside; the campaign interface in those map clips is tentative.</p>
+            <p>Four earlier Godot recordings show the longbow march, the summer and winter map tours, and the first Emden zoom. The campaign interface is provisional.</p>
           </div>
           <div class="review-demo-grid">
             <figure class="review-demo-card">
@@ -171,7 +259,7 @@
               <video controls playsinline muted preload="metadata" poster="assets/video/emden-map-review.webp">
                 <source src="assets/video/emden-map-review.mp4" type="video/mp4">
               </video>
-              <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Emden map zoom review.</strong> Summer camera zoom from the town market out to the surrounding river, fields, and woodland. Tentative campaign UI remains visible. 1440×810, 20.2 s.</figcaption>
+              <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Earlier Emden zoom.</strong> Summer view from the market to the river and woods. 1440×810, 20.2 s. <a href="#emden-zoom">Watch the updated 1080p zoom.</a></figcaption>
             </figure>
           </div>
         </div>
@@ -798,13 +886,13 @@
             </thead>
             <tbody>
               <tr>
-                <td>RTX 5060 Vulkan Pooled Frame Time (6 zoom tiers)</td>
+                <td>Earlier RTX 5060 Vulkan test (6 zoom tiers)</td>
                 <td class="mono">11.04 ms med / 15.77 ms p95</td>
                 <td class="mono">&lt;= 14.0 / 16.7 ms</td>
                 <td><span class="pass-pill">PASS</span></td>
               </tr>
               <tr>
-                <td>Closest Diorama Zoom (<code>ortho = 4.5</code>)</td>
+                <td>Earlier close-up test (<code>ortho = 4.5</code>)</td>
                 <td class="mono">7.50 ms med (~133 FPS)</td>
                 <td class="mono">&lt;= 14.0 ms</td>
                 <td><span class="pass-pill">PASS</span></td>
@@ -877,7 +965,10 @@
           </article>
         </div>
         <p class="section-desc" style="margin-top:1.5rem;">
-          A pasted note on a faster 3D feedback loop, from about 650 ms to about 11–16 ms, was judged useful and deferred until after the current iteration. Long persistent threads lost the reasons behind earlier decisions after repeated compression, so later work used a short checkpoint and one directing agent with Python batch work. On 1 January the sector thread was told to hold. Later candidates did not replace G12.
+          A pasted note on a faster 3D feedback loop, from about 650 ms to about 11–16 ms, was judged useful and deferred until after the current iteration. Long persistent threads lost the reasons behind earlier decisions after repeated compression, so later work used a short checkpoint and one directing agent with Python batch work. On 1 January, work on the sectors paused. G12 remained the official playable map.
+        </p>
+        <p class="section-desc">
+          The <a href="#regional-map">Emden experiment</a> led to a separate change in how the game draws the landscape at a distance. The first attempt repeated similar roof shapes. Scaling down the close-up scene preserved the streets and field boundaries. To reduce repeating bands of fog, we rendered the first 616 tiles again, then added 1,331 new tiles. We compared 14 camera positions in both July and January. The gallery above shows eight of the 28 pairs.
         </p>
         <p class="section-desc">
           No early capture could be tied to a Kimi session, so none is labeled as Kimi work. The 30 December handover found that G80 had not visibly rebuilt Caen's layout. The two gameplay captures below are from the subsequent sector reconstruction on 1 January 2027, at different locations and zoom levels; the last frame is the latest candidate, G222.
