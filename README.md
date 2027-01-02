@@ -28,7 +28,7 @@ The English archers at Crécy used to wear the same helmet and coat all along th
 <details>
 <summary>Count the archers and inspect the other battles</summary>
 
-The rear camera at Crécy showed **1,480 English longbow figures**. The closest 280 included 56 of each model. We also found five distinct shapes among the 400 in the middle distance and the 800 farther away. These figures describe the selected camera view.
+For the rear view at Crécy, Godot submitted **1,480 English longbow figures** for drawing. The 280 at high detail included 56 of each model. All five shapes also appeared among the 400 at medium detail and 800 at low detail. Godot draws groups together, so these counts include some men outside the frame.
 
 | Poitiers · 1356 | Gascony · Campaign encounter |
 | --- | --- |
