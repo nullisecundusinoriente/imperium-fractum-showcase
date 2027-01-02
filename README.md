@@ -4,11 +4,43 @@
 
 > **Work-in-Progress Prototype.** This showcase presents Imperium Fractum during active development. All maps, units, animations, recordings, audio, interfaces, and demos are prototype material and may change.
 
-**[Campaign map](#regional-landscapes)** · [Standalone browser sandbox](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#sandbox) · [Unit animation tests](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
+**[Battlefield](#among-the-archers-at-crécy)** · **[Campaign map](#regional-landscapes)** · [Standalone browser sandbox](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#sandbox) · [Unit animation tests](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#animations) · [Listen to the audio evolution](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#soundtrack) · [Open verification tools](#running-locally)
 
 **Imperium Fractum** is an independent historical grand-strategy and real-time medieval warfare game set in 1328, built in **Godot 4.3 (Vulkan Forward+)** with Blender Cycles OPTIX for 3D asset baking. This repository shows how **Grok Build** and several AI models were used to build the game, and how independent verification keeps that output reliable.
 
 > **Scope:** Core game source code, the simulation engine, and the full historical database remain private; this repository contains only public showcase media, a small selection of sample assets and music, and standalone open-source pipeline tooling.
+
+## Among the archers at Crécy
+
+`Work-in-Progress Prototype` · 2 January 2027 · Godot 4.3
+
+**[Drag the divider across the English line](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#battlefield)** · [Watch the shield study](https://nullisecundusinoriente.github.io/imperium-fractum-showcase/#shield-study)
+
+The English archers at Crécy used to wear the same helmet and coat all along the line. Five models were in the collection, but the battle renderer drew one shape for all five. You can now pick out a green hood, a white surcoat or a red tunic as you move along the ranks.
+
+| Earlier deployment | Current deployment |
+| --- | --- |
+| [![Earlier view behind the English archers, with identical red cowls and helmets](assets/media/battlefield/crecy-rear-earlier.webp)](assets/media/battlefield/crecy-rear-earlier.webp) | [![The same camera now shows five different English longbow models](assets/media/battlefield/crecy-rear-current.webp)](assets/media/battlefield/crecy-rear-current.webp) |
+| [![One archer repeated in five positions in a studio view](assets/media/battlefield/archers-earlier.webp)](assets/media/battlefield/archers-earlier.webp) | [![The five longbow models side by side on the inspection ground](assets/media/battlefield/archers-current.webp)](assets/media/battlefield/archers-current.webp) |
+
+*The battle views use the same historical scenario, camera and opening moment. The lower pair isolates the five archers for inspection. Open any image to see the full frame.*
+
+<details>
+<summary>Count the archers and inspect the other battles</summary>
+
+For the rear view at Crécy, Godot submitted **1,480 English longbow figures** for drawing. The 280 at high detail included 56 of each model. All five shapes also appeared among the 400 at medium detail and 800 at low detail. Godot draws groups together, so these counts include some men outside the frame.
+
+| Poitiers · 1356 | Gascony · Campaign encounter |
+| --- | --- |
+| [![Archers on the ridge in the historical battle of Poitiers](assets/media/battlefield/poitiers.webp)](assets/media/battlefield/poitiers.webp) | [![Armoured troops, a standard and a baggage train on the field in Gascony](assets/media/battlefield/gascony.webp)](assets/media/battlefield/gascony.webp) |
+
+- **Crécy, from the front** · [Earlier](assets/media/battlefield/crecy-front-earlier.webp) · [Current](assets/media/battlefield/crecy-front-current.webp)
+- **Five spearmen** · [Original equipment](assets/media/battlefield/spears-original.webp) · [After the armoury issued coats of plates and pavises](assets/media/battlefield/spears-issued.webp)
+- **Raised guard** · [Open the silent film](assets/video/spear-shield-study.mp4) · 720p, 30 seconds. This slow animation study switches shields at 15 seconds.
+
+The art library has 510 appearances across 102 source sets. We checked the five appearances on 106 deployment combinations, including mounted and dismounted troops. Some units share sets, and some designs are held in reserve.
+
+</details>
 
 ## Regional landscapes
 
@@ -277,7 +309,7 @@ flowchart LR
   D -->|defect remains| C
 ```
 
-**Generation.** Historical reference and concept images come first. Mesh generation then produces the model. The recorded unit path is concept image, then 3D generation, then Blender refinement. The battle roster documented for this pipeline is 102 units and 510 variants. Regional strategy-map kits are shown on the QA sheets already published here, including 21 regional town and farmstead kits.
+**Generation.** Historical reference and concept images come first. Mesh generation then produces the model. The recorded unit path is concept image, then 3D generation, then Blender refinement. The art library contains 102 source sets and 510 appearances. Shared kits and reserve sets are included. Regional strategy-map kits are shown on the QA sheets already published here, including 21 regional town and farmstead kits.
 
 **Repair.** December animation work found defects that only show up in close inspection: a crossbow wrist facing the wrong direction, a forearm that needed to move forward, broken wrists and elbows, joints twisted past a possible range, and guards that intersected the chest. Corrections were checked again on the rendered pose. A helmet comparison in the repair set shows the same kind of before-and-after close-up review. Delivery checks also separated structural validity from visual approval: a delivered mesh could be complete as a file and still fail on faceting, gaps, detached foliage, or coarse detail.
 
@@ -304,7 +336,7 @@ The same habits show up in map, model, and music work.
 - **Blind comparison.** Map changes were judged on matched gameplay cameras. Music takes were judged under neutral labels. A repeated prompt could score well once and fail the next time, so one success was not treated as a stable method.
 - **Human and machine listeners disagree.** Automated music review rejected 20 of 23 clips, including both takes kept by ear. Those machine reviews were demoted to advisory. An outside visual opinion could name a map problem, but it could not prove that a later edit had fixed it.
 - **Rules need a source.** On the map, a two-attempt limit written for one round was later applied across earlier rounds and blocked land from a new reconstruction. The correction separated a direct directive, historical evidence, an engineering assumption, and a temporary constraint. A rule written into a handover or a script was not treated as proof of the original decision.
-- **Scale changes the method.** Settlement-by-settlement map repair did not cover the world. The later plan used 1,036 settlement sectors and 7,360 rural grids. The unit pipeline was organized around 102 units and 510 variants. The later music collector held 1,085 audio files. Small pilots were measured before a wider batch: one four-region land pilot redistributed about 0.13% of the analysed land.
+- **Scale changes the method.** Settlement-by-settlement map repair did not cover the world. The later plan used 1,036 settlement sectors and 7,360 rural grids. The unit pipeline was organized around 102 source sets and 510 variants. The later music collector held 1,085 audio files. Small pilots were measured before a wider batch: one four-region land pilot redistributed about 0.13% of the analysed land.
 
 ## Verification Engineering & Anti-Hallucination Guardrails
 
@@ -430,7 +462,7 @@ Captures from the 1 January 2027 map reconstruction. Each caption names the buil
 These results were recorded for the December 2026 captures in this showcase:
 
 - **Earlier six-zoom test.** On an RTX 5060 Laptop GPU, the Vulkan map recorded an 11.04 ms pooled median across six zoom levels and 7.50 ms at the closest diorama zoom.
-- **Scale:** The unit pipeline produced 510 variants across 102 units. The forest LOD approach supports roughly 18,000 trees on the strategy map.
+- **Scale:** The unit pipeline produced 510 variants across 102 source sets. The forest LOD approach supports roughly 18,000 trees on the strategy map.
 
 ## Repository Contents
 

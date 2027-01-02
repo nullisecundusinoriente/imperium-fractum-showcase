@@ -464,6 +464,231 @@ select:focus-visible {
   }
 }
 
+/* ---------- In-engine battlefield comparison ---------- */
+#battlefield,
+#shield-study {
+  scroll-margin-top: 5.5rem;
+}
+
+#battlefield {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.field-proof {
+  padding: clamp(0.55rem, 1.25vw, 1rem);
+}
+
+.field-switch:not([hidden]),
+.field-proof figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.field-switch {
+  margin-bottom: 0.85rem;
+}
+
+.field-switch [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.28rem;
+}
+
+.field-switch button {
+  font: 600 0.86rem/1.3 var(--font-body);
+  color: var(--ink-secondary);
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--gold-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  cursor: pointer;
+}
+
+.field-switch button:hover,
+.field-enlarge:hover {
+  border-color: var(--gold-primary);
+}
+
+.field-switch button[aria-pressed="true"] {
+  background: var(--gold-bright);
+  color: var(--bg-obsidian);
+}
+
+#fieldHelp,
+.field-method,
+.field-proof figcaption,
+.field-visits figcaption {
+  color: var(--ink-secondary);
+  font-size: 0.91rem;
+}
+
+#fieldHelp {
+  font-size: 0.82rem;
+}
+
+.field-proof .field-stage {
+  aspect-ratio: 5 / 2;
+  --split: 42%;
+  isolation: isolate;
+}
+
+/* Both views use the same window on the ranks, between the deployment prompt
+   and the command bar. The links beneath the viewer retain the full HUD. */
+.field-stage:not([data-field-view="archers"]):not([data-field-view="spears"]) img {
+  height: 196%;
+  top: -71%;
+}
+
+.field-stage .compare-badge[hidden] {
+  display: none;
+}
+
+.field-proof figcaption {
+  padding: 0.95rem 0.3rem 0.1rem;
+}
+
+.field-reading {
+  display: grid;
+  flex: 1 1 29rem;
+  gap: 0.2rem;
+}
+
+.field-reading strong,
+.field-visits strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.field-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.field-links a {
+  padding-block: 0.35rem;
+}
+
+.field-status {
+  color: var(--gold-bright);
+  margin: 0.65rem 0.3rem 0;
+}
+
+.field-status:empty {
+  display: none;
+}
+
+.field-method {
+  margin-block: 0.45rem 1.25rem;
+}
+
+.field-method summary {
+  cursor: pointer;
+  color: var(--gold-bright);
+  padding: 0.7rem 0;
+  width: fit-content;
+}
+
+.field-method p {
+  max-width: 76ch;
+  margin: 0 auto 1rem 0;
+}
+
+.field-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.field-counts b {
+  font: 600 1rem var(--font-mono);
+  color: var(--gold-bright);
+  margin-right: 0.3rem;
+}
+
+.field-visits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.65rem);
+}
+
+.field-visits figure {
+  margin: 0;
+}
+
+.field-visits :is(img, video) {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.field-enlarge,
+.field-visits video {
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-dim);
+  overflow: hidden;
+}
+
+.field-enlarge {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.field-enlarge::after {
+  content: "↗";
+  position: absolute;
+  inset: 0.65rem 0.65rem auto auto;
+  line-height: 1;
+  padding: 0.35rem;
+  background: rgba(12,14,18,0.85);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius-sm);
+}
+
+.field-visits figcaption {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 1210px) {
+  .nav-links .nav-hide-md { display: none; }
+}
+
+@media (max-width: 780px) {
+  .field-visits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #shield-study { grid-column: 1 / -1; }
+}
+
+@media (max-width: 540px) {
+  .field-visits { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; }
+}
+
+@container (max-width: 43rem) {
+  .field-switch [role="group"] {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .field-switch { gap: 0.5rem; margin-bottom: 0.65rem; }
+  .field-switch button { font-size: 0.81rem; padding: 0.4rem; }
+  .field-proof .field-stage { aspect-ratio: 1.45; }
+  .field-stage:is([data-field-view="archers"], [data-field-view="spears"]) {
+    aspect-ratio: 2 / 1;
+  }
+  .field-stage:is([data-field-view="archers"], [data-field-view="spears"]) img {
+    object-fit: contain;
+    background: #8c857b;
+  }
+  .field-proof figcaption { gap: 0.35rem; }
+}
+
 /* ---------- Regional campaign map ---------- */
 #regional-map {
   scroll-margin-top: 4rem;
