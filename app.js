@@ -42,6 +42,103 @@ async function closeTopLayer(dialog) {
 }
 
 /* ---------- Before / After Slider ---------- */
+function initBattlefield() {
+  const panel = document.getElementById("fieldComparison");
+  if (!panel) return;
+  const stage = panel.querySelector(".field-stage");
+  const range = panel.querySelector("input");
+  const status = panel.querySelector(".field-status");
+  const controls = panel.querySelector(".field-switch");
+  const buttons = controls.querySelectorAll("button");
+  const badges = stage.querySelectorAll(".compare-badge");
+  const links = panel.querySelectorAll(".field-links a");
+  const title = panel.querySelector(".field-reading strong");
+  const description = panel.querySelector(".field-reading span");
+  const views = {
+    rear: {
+      key: "crecy-rear", title: title.textContent, description: description.textContent,
+      alt: Array.from(stage.querySelectorAll("img"), (img) => img.alt),
+    },
+    front: {
+      key: "crecy-front", title: "Crécy · Facing the English line",
+      description: "Find the standard bearer near the centre. Compare the rows of archers on either side of it.",
+      alt: ["Earlier front rank of archers in matching coats.", "The same rank with a mix of padded coats, mail and helmets."],
+    },
+    archers: {
+      key: "archers", title: "Longbowmen · Equipment study",
+      description: "Five archers in the same pose. The different hoods, helmets and coat lengths are easier to see against a plain background.",
+      alt: ["One English longbow model repeated five times.", "Five English longbow models standing side by side."],
+    },
+    spears: {
+      key: "spears", title: "Spearmen · A change of kit",
+      description: "Follow the man at the far left. The armoury issues coats of plates and taller shields. The men keep their spears.",
+      files: ["original", "issued"], labels: ["Original kit", "Issued kit"],
+      alt: ["Five spearmen before the equipment order.", "The same five men with reinforced arms and tall blue pavises."],
+    },
+  };
+
+  function divide() {
+    const percent = range.valueAsNumber;
+    stage.style.setProperty("--split", percent + "%");
+    badges[0].hidden = percent < 28;
+    badges[1].hidden = percent > 72;
+    range.setAttribute("aria-label", "Reveal " + badges[0].textContent.toLowerCase() + " view");
+    range.setAttribute("aria-valuetext", percent + "% " + badges[0].textContent + ", " +
+      (100 - percent) + "% " + badges[1].textContent);
+  }
+
+  // Keep the last complete pair on screen until both images from the next view decode.
+  let request = 0;
+  async function show(id) {
+    const version = ++request;
+    const view = views[id];
+    const labels = view.labels || ["Earlier", "Current"];
+    const files = view.files || ["earlier", "current"];
+    panel.setAttribute("aria-busy", "true");
+    status.textContent = "Loading " + view.title + "…";
+    try {
+      const images = await Promise.all(files.map(async (file, i) => {
+        const img = new Image();
+        img.className = i ? "compare-after" : "compare-before";
+        img.alt = view.alt[i];
+        img.src = "./assets/media/battlefield/" + view.key + "-" + file + ".webp";
+        await img.decode();
+        return img;
+      }));
+      if (version !== request) return;
+      if (images[0].naturalWidth !== images[1].naturalWidth ||
+          images[0].naturalHeight !== images[1].naturalHeight) throw new Error("Unmatched views");
+      stage.querySelectorAll("img").forEach((old, i) => old.replaceWith(images[i]));
+      stage.dataset.fieldView = id;
+      title.textContent = view.title;
+      description.textContent = view.description;
+      buttons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.field === id)));
+      links.forEach((link, i) => {
+        link.href = images[i].src;
+        link.textContent = labels[i] + " ↗";
+        badges[i].textContent = labels[i];
+      });
+      divide();
+      status.textContent = "";
+      stage.hidden = false;
+    } catch {
+      if (version !== request) return;
+      status.textContent = "Could not load both views. Select the view again to retry.";
+      if (!Array.from(stage.querySelectorAll("img")).every((img) => img.naturalWidth)) stage.hidden = true;
+    } finally {
+      if (version === request) panel.removeAttribute("aria-busy");
+    }
+  }
+
+  range.addEventListener("input", divide);
+  buttons.forEach((btn) => btn.addEventListener("click", () => show(btn.dataset.field)));
+  controls.hidden = false;
+  range.hidden = false;
+  stage.querySelector(".compare-handle").hidden = false;
+  divide();
+  show("rear");
+}
+
 function initCompareSlider() {
   const figure = document.getElementById("mapComparison");
   if (!figure) return;
@@ -213,13 +310,17 @@ function initGalleryAndLightbox() {
   const closeBtn = document.getElementById("lightboxCloseBtn");
   if (!dialog || !imgEl || !titleEl || !captionEl) return;
 
-  document.querySelectorAll(".shot-trigger").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const src = trigger.getAttribute("data-full-src");
+  document.querySelectorAll(".shot-trigger, .field-enlarge").forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      if (trigger.tagName === "A") {
+        if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+      }
+      const src = trigger.getAttribute("data-full-src") || trigger.getAttribute("href");
       const title = trigger.getAttribute("data-title") || "Showcase Capture";
-      const caption = trigger.getAttribute("data-caption") || "";
+      const caption = trigger.getAttribute("data-caption") || trigger.closest("figure")?.querySelector("figcaption span")?.textContent || "";
       imgEl.src = src || "";
-      imgEl.alt = title;
+      imgEl.alt = trigger.querySelector("img")?.alt || title;
       titleEl.textContent = title;
       captionEl.textContent = caption;
       dialog.removeAttribute("data-closing");
@@ -258,6 +359,7 @@ function initGalleryAndLightbox() {
 document.addEventListener("DOMContentLoaded", () => {
   initSiteConfigBindings();
   initCompareSlider();
+  initBattlefield();
   initGalleryAndLightbox();
   initSandbox1328();
 });

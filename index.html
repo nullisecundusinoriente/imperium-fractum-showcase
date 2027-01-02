@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imperium Fractum — Work-in-Progress Prototype — 1328 Historical Grand Strategy &amp; Multi-Agent Engineering Showcase</title>
-  <meta name="description" content="Compare summer and winter views of the 1328 campaign map, watch a Godot zoom from Emden’s market to the river, and explore the standalone browser sandbox.">
-  <meta property="og:title" content="Imperium Fractum — Living 1328 3D Strategy Map &amp; Open Demo">
-  <meta property="og:description" content="Follow the river through Rouen or trace the canals of Venice. Compare the original and updated regional map in July and January, then watch the Emden zoom in Godot.">
+  <meta name="description" content="Compare the English archers at Crécy, watch a spearman change shields, explore the campaign map across seasons and try the browser sandbox.">
+  <meta property="og:title" content="Imperium Fractum — From the campaign map to the field at Crécy">
+  <meta property="og:description" content="Step behind the English bowmen at Crécy, follow the river through Rouen and see how the seasons change the campaign map.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nullisecundusinoriente.github.io/imperium-fractum-showcase/assets/media/landscape/rouen-july-regional.webp">
 
@@ -24,6 +24,7 @@
         <span>Imperium Fractum</span>
       </a>
       <ul class="nav-links">
+        <li><a href="#battlefield">Battles</a></li>
         <li><a href="#regional-map">Campaign map</a></li>
         <li class="nav-hide-sm"><a href="#before-after">Recordings</a></li>
         <li><a href="#sandbox">Sandbox</a></li>
@@ -31,7 +32,7 @@
         <li class="nav-hide-sm"><a href="#gallery">Gallery</a></li>
         <li class="nav-hide-sm"><a href="#soundtrack">Audio</a></li>
         <li class="nav-hide-sm"><a href="#architecture">Tooling</a></li>
-        <li class="nav-hide-sm"><a href="#map-methodology">Map method</a></li>
+        <li class="nav-hide-sm nav-hide-md"><a href="#map-methodology">Map method</a></li>
         <li>
           <a class="nav-pill" href="https://github.com/nullisecundusinoriente/imperium-fractum-showcase" target="_blank" rel="noopener noreferrer">
             GitHub ↗
@@ -66,13 +67,13 @@
           <strong>This showcase presents a Work-in-Progress Prototype.</strong> Visuals, animations, audio, and interfaces are still in development and may change.
         </p>
         <p class="hero-lead">
-          <strong>Imperium Fractum</strong> is a medieval grand strategy game with real-time battles. The campaign opens on 1 January 1328. Explore its roads, rivers and ports from street level to a regional view.
+          <strong>Imperium Fractum</strong> is a medieval grand strategy game with real-time battles. The campaign opens on 1 January 1328. Follow the roads and rivers across the campaign map, then stand among the archers as the armies take the field.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#regional-map">Compare the campaign map</a>
+          <a class="btn btn-primary" href="#battlefield">See the ranks at Crécy</a>
+          <a class="btn btn-secondary" href="#regional-map">Compare the campaign map</a>
           <a class="btn btn-secondary" href="#sandbox">Play 1328 Browser Sandbox</a>
-          <a class="btn btn-secondary" href="#animations">Watch Animation Tests</a>
         </div>
 
         <div class="metrics-strip" aria-label="Map and unit figures">
@@ -81,8 +82,8 @@
             <span class="metric-label">Regional campaign map · 7,788 images across four seasons</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">510 / 510</span>
-            <span class="metric-label">Sculpted 3D VAT2 unit variants across 102 medieval units</span>
+            <span class="metric-value">510 appearances</span>
+            <span class="metric-label">Five looks in each of 102 source sets, including shared and reserve designs</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">21 Kits</span>
@@ -92,6 +93,82 @@
             <span class="metric-value">17,994</span>
             <span class="metric-label">Zero-ball organic Thomas-cluster trees + 8×8 impostors</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== THE FIELD AT CRÉCY ==================== -->
+    <section class="section" id="battlefield" aria-labelledby="battleHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="wip-section-head"><span class="section-kicker">Battlefield · 2 January 2027</span><span class="wip-badge">Work-in-Progress Prototype</span></div>
+            <h2 id="battleHeading">Among the archers at Crécy</h2>
+            <p class="section-desc">Look for the green hood, then follow the red and white coats along the line. The English archers used to share one model. Now five different figures stand together in the same formation.</p>
+          </div>
+          <a class="btn btn-secondary" href="#shield-study">Watch the shield study ↓</a>
+        </div>
+
+        <figure class="compare-shell field-proof" id="fieldComparison">
+          <div class="field-switch" hidden>
+            <div role="group" aria-label="Battlefield comparison">
+              <button type="button" data-field="rear" aria-pressed="true">Behind the line</button>
+              <button type="button" data-field="front" aria-pressed="false">From the front</button>
+              <button type="button" data-field="archers" aria-pressed="false">Five archers</button>
+              <button type="button" data-field="spears" aria-pressed="false">Issuing shields</button>
+            </div>
+            <span id="fieldHelp">Drag the divider or use the arrow keys.</span>
+          </div>
+          <div class="compare-stage field-stage">
+            <img class="compare-before" src="./assets/media/battlefield/crecy-rear-earlier.webp" alt="Earlier Crécy deployment from behind, with rows of identical helmets and red cowls." width="1920" height="1080" decoding="async">
+            <img class="compare-after" src="./assets/media/battlefield/crecy-rear-current.webp" alt="Current Crécy deployment from the same camera, with a mix of hoods, helmets and coats." width="1920" height="1080" decoding="async">
+            <span class="compare-badge left" aria-hidden="true">Earlier</span>
+            <span class="compare-badge right" aria-hidden="true">Current</span>
+            <div class="compare-divider" aria-hidden="true"><span class="compare-handle" hidden>↔</span></div>
+            <input class="compare-range" type="range" min="0" max="100" value="42" aria-label="Reveal the earlier view" aria-describedby="fieldHelp" hidden>
+          </div>
+          <figcaption>
+            <div class="field-reading" aria-live="polite" aria-atomic="true">
+              <strong>Crécy · 1346</strong>
+              <span>The nearest 280 archers include 56 of each model. Look at the backs of their helmets and the cut of their coats.</span>
+            </div>
+            <div class="field-links">
+              <a href="./assets/media/battlefield/crecy-rear-earlier.webp" target="_blank" rel="noopener">Earlier ↗</a>
+              <a href="./assets/media/battlefield/crecy-rear-current.webp" target="_blank" rel="noopener">Current ↗</a>
+            </div>
+          </figcaption>
+          <p class="field-status" role="status"></p>
+          <noscript><p>More views of the <a href="./assets/media/battlefield/crecy-front-current.webp">front rank</a>, <a href="./assets/media/battlefield/archers-current.webp">five archers</a> and <a href="./assets/media/battlefield/spears-issued.webp">re-equipped spearmen</a>.</p></noscript>
+        </figure>
+
+        <details class="field-method">
+          <summary>How we counted the archers</summary>
+          <p>Both builds loaded the historical battle from the Godot title screen. We paused before the first simulation step, selected the same company and matched the camera. The earlier build used one mesh for all five archer identities. In the current build, the renderer submitted five distinct shapes at each distance.</p>
+          <div class="field-counts">
+            <span><b>280</b> nearby</span><span><b>400</b> middle distance</span><span><b>800</b> distant</span>
+          </div>
+          <p>These are the 1,480 English longbow figures visible from the rear camera. The count changes with the view. The inspection lineups isolate equipment in the studio. The spearmen show their original kit and a later issue of armour and shields in the same build.</p>
+        </details>
+
+        <div class="field-visits">
+          <figure>
+            <a href="./assets/media/battlefield/poitiers.webp" class="field-enlarge" aria-label="Enlarge the Poitiers formation" data-title="Poitiers · 1356">
+              <img src="./assets/media/battlefield/poitiers.webp" width="1920" height="1080" loading="lazy" alt="English troops on a ridge at Poitiers, with archers in the foreground and a standard behind them.">
+            </a>
+            <figcaption><strong>Poitiers · 1356</strong><span>From the front, watch the different helmets break up the line on the ridge.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="./assets/media/battlefield/gascony.webp" class="field-enlarge" aria-label="Enlarge the Gascony encounter" data-title="Gascony · Campaign encounter">
+              <img src="./assets/media/battlefield/gascony.webp" width="1920" height="1080" loading="lazy" alt="A line of armoured men beneath a blue standard with carts on the open field behind them.">
+            </a>
+            <figcaption><strong>Gascony · Campaign encounter</strong><span>Two armies met at the border in a test campaign. The baggage wagons are visible behind the formation.</span></figcaption>
+          </figure>
+          <figure id="shield-study">
+            <video controls playsinline muted preload="none" poster="./assets/media/battlefield/shield-study.webp" aria-label="Silent study of a spearman raising two shields">
+              <source src="./assets/video/spear-shield-study.mp4" type="video/mp4">
+            </video>
+            <figcaption><strong>Spear and shield · 30 seconds</strong><span>A slow inspection of the same raised guard. Watch the forearm turn under the larger shield at 15 seconds.</span><a href="./assets/video/spear-shield-study.mp4">Open silent film ↗</a></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -238,25 +315,25 @@
           </div>
           <div class="review-demo-grid">
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/longbow-formation-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/longbow-formation-review.webp">
                 <source src="assets/video/longbow-formation-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Longbow formation march.</strong> Five-second review of fifteen English longbowmen on an inspection ground, used to check that appearance variants stay consistent while the formation moves. 1440×638, 5.0 s.</figcaption>
             </figure>
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/summer-map-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/summer-map-review.webp">
                 <source src="assets/video/summer-map-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Summer map-tour review.</strong> Seasonal camera tour from a map-reconstruction review, showing summer terrain, forests, and fields. Tentative campaign UI remains visible. 1280×720, 28.0 s.</figcaption>
             </figure>
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/winter-map-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/winter-map-review.webp">
                 <source src="assets/video/winter-map-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Winter map-tour review.</strong> The matching winter tour from the same map-reconstruction review, recorded to compare seasonal ground cover against the summer pass. Near the beginning and end, an unfinished parchment strip remains along the far right map boundary, and the far-zoom seasonal transition still shows green ground; winter ground cover appears at close zoom. Tentative campaign UI remains visible. 1280×720, 28.0 s.</figcaption>
             </figure>
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/emden-map-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/emden-map-review.webp">
                 <source src="assets/video/emden-map-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Earlier Emden zoom.</strong> Summer view from the market to the river and woods. 1440×810, 20.2 s. <a href="#emden-zoom">Watch the updated 1080p zoom.</a></figcaption>
@@ -394,25 +471,25 @@
         <div class="review-demo anim-demo">
           <div class="review-demo-grid anim-demo-grid">
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/cavalry-mounted-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/cavalry-mounted-review.webp">
                 <source src="assets/video/cavalry-mounted-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Mounted rider.</strong> Cavalry close-up used to check the rider seated on the horse, with a couched lance and a raised sword. Trimmed to the mounted portion. 1280×720, 6.5 s.</figcaption>
             </figure>
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/crossbow-closeup-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/crossbow-closeup-review.webp">
                 <source src="assets/video/crossbow-closeup-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Crossbowman.</strong> Close-up review of shoulder carry, kneeling load, level hold, and aim. 1280×720, 13.8 s.</figcaption>
             </figure>
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/longsword-footwork-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/longsword-footwork-review.webp">
                 <source src="assets/video/longsword-footwork-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Longsword footwork.</strong> Melee animation review with the same motion shown from the front and in profile, including cuts, thrusts, and the return to guard. 1440×810, 19.9 s.</figcaption>
             </figure>
             <figure class="review-demo-card">
-              <video controls playsinline muted preload="metadata" poster="assets/video/field-line-review.webp">
+              <video controls playsinline muted preload="none" poster="assets/video/field-line-review.webp">
                 <source src="assets/video/field-line-review.mp4" type="video/mp4">
               </video>
               <figcaption><span class="wip-badge wip-card-label">Work-in-Progress Prototype</span> <strong>Field line.</strong> Formation review of crossbowmen and spearmen advancing and settling on the line. 1280×720, 19.3 s.</figcaption>
@@ -744,7 +821,7 @@
         <div class="arch-grid">
           <article class="arch-card">
             <h3>Generation</h3>
-            <p>Concept images precede 3D generation and Blender refinement. The documented battle roster is 102 units and 510 variants. The regional QA sheet shows 21 town and farmstead kits.</p>
+            <p>Concept images precede 3D generation and Blender refinement. The art library includes 510 appearances in 102 source sets. Some units share a set. The regional QA sheet shows 21 town and farmstead kits.</p>
           </article>
           <article class="arch-card">
             <h3>Repair</h3>
@@ -792,7 +869,7 @@
           </article>
           <article class="arch-card">
             <h3>Scale</h3>
-            <p>The later map plan used 1,036 settlement sectors and 7,360 rural grids. The unit pipeline used 102 units and 510 variants. The later music collector held 1,085 audio files. One four-region land pilot redistributed about 0.13% of the analysed land.</p>
+            <p>The later map plan used 1,036 settlement sectors and 7,360 rural grids. The unit pipeline produced 510 variants in 102 source sets. The later music collector held 1,085 audio files. One four-region land pilot redistributed about 0.13% of the analysed land.</p>
           </article>
         </div>
       </div>
